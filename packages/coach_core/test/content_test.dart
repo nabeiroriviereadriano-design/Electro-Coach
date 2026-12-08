@@ -19,8 +19,8 @@ void main() {
   final lib = loadReal();
 
   test('le référentiel est complet', () {
-    expect(lib.notions.length, 175);
-    expect(lib.notions.where((n) => n.inProgramme).length, 163);
+    expect(lib.notions.length, 189);
+    expect(lib.notions.where((n) => n.inProgramme).length, 178);
     expect(lib.byId['M-CV-X2']!.inProgramme, isFalse);
     expect(lib.byId['S-PR-08']!.status, NotionStatus.toDecide);
   });
@@ -93,7 +93,7 @@ void main() {
   group('couverture', () {
     test('le contenu de démonstration n\'est pas « conforme » (non relu)', () {
       final c = computeCoverage(lib);
-      expect(c.total, 163);
+      expect(c.total, 178);
       expect(c.count(CoverageState.conform), 0);
       expect(c.ratio, 0);
       final s = c.items.firstWhere((i) => i.notion.id == 'S-EL-10');

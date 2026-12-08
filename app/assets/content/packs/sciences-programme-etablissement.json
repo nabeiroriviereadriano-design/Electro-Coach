@@ -1,0 +1,1774 @@
+{
+ "id": "sciences-programme-etablissement",
+ "courses": [
+  {
+   "id": "C-EL-16",
+   "notions": [
+    "S-EL-16"
+   ],
+   "title": "Triphasé déséquilibré",
+   "validated": false,
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Un récepteur triphasé est **déséquilibré** quand ses trois impédances ne sont pas identiques (charges monophasées réparties sur les phases, éclairage, prises). Les trois courants n'ont plus la même valeur efficace ni des déphasages de 120°."
+    },
+    {
+     "type": "formula",
+     "tex": "\\underline{I_1} = \\frac{\\underline{V_1}}{\\underline{Z_1}} \\quad \\underline{I_2} = \\frac{\\underline{V_2}}{\\underline{Z_2}} \\quad \\underline{I_3} = \\frac{\\underline{V_3}}{\\underline{Z_3}} \\qquad \\underline{I_N} = \\underline{I_1} + \\underline{I_2} + \\underline{I_3}",
+     "title": "Étoile avec neutre"
+    },
+    {
+     "type": "text",
+     "text": "Avec neutre, chaque récepteur reste sous sa tension simple (230 V) ; le neutre ramène la différence des courants. Si le neutre est coupé, le point neutre du récepteur se déplace : certaines phases reçoivent une tension supérieure à 230 V (risque de destruction des appareils)."
+    },
+    {
+     "type": "formula",
+     "tex": "P = P_1 + P_2 + P_3 \\qquad Q = Q_1 + Q_2 + Q_3",
+     "title": "Puissances (phase par phase)"
+    },
+    {
+     "type": "text",
+     "text": "Exemple (charges résistives) : 10 A, 10 A et 4 A : $I_N = |10 + 10a + 4a^2|$ avec $a = e^{j120°}$, soit 6 A."
+    },
+    {
+     "type": "warning",
+     "text": "Le conducteur neutre ne doit jamais être protégé seul ni coupé avant les phases.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "id": "C-EL-17",
+   "notions": [
+    "S-EL-17"
+   ],
+   "title": "Régimes transitoires RC et RL",
+   "validated": false,
+   "blocks": [
+    {
+     "type": "formula",
+     "tex": "RC\\frac{du_C}{dt} + u_C = E \\qquad \\frac{L}{R}\\frac{di}{dt} + i = \\frac{E}{R}",
+     "title": "Équations (fermeture sur une source E)"
+    },
+    {
+     "type": "table",
+     "rows": [
+      [
+       "Circuit",
+       "τ",
+       "Charge (de 0)",
+       "Décharge"
+      ],
+      [
+       "RC",
+       "$RC$",
+       "$u_C = E(1 - e^{-t/\\tau})$",
+       "$u_C = U_0e^{-t/\\tau}$"
+      ],
+      [
+       "RL",
+       "$L/R$",
+       "$i = \\dfrac ER(1 - e^{-t/\\tau})$",
+       "$i = I_0e^{-t/\\tau}$"
+      ]
+     ]
+    },
+    {
+     "type": "plot",
+     "var": "t",
+     "from": 0,
+     "to": 5,
+     "title": "Réponses d'un premier ordre (τ = 1 s)",
+     "xLabel": "",
+     "yLabel": "",
+     "samples": 240,
+     "curves": [
+      {
+       "expr": "1 - exp(-t)",
+       "label": "charge"
+      },
+      {
+       "expr": "exp(-t)",
+       "label": "décharge"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "La tension aux bornes d'un condensateur et le courant dans une bobine sont **continus** : ils ne peuvent pas sauter à la commutation. En revanche $i_C$ et $u_L$ peuvent varier brusquement."
+    },
+    {
+     "type": "text",
+     "text": "Ouvrir brutalement un circuit inductif force $di/dt$ très grand, donc $u_L = L\\,di/dt$ énorme : étincelle aux contacts. D'où la **diode de roue libre** sur les bobines de relais et de contacteurs."
+    },
+    {
+     "type": "tip",
+     "text": "Au bout de $5\\tau$, le régime permanent est atteint à moins de 1 % près.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "id": "C-MO-10",
+   "notions": [
+    "S-MO-10"
+   ],
+   "title": "Redressement commandé à thyristors",
+   "validated": false,
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Un **thyristor** conduit quand il est polarisé en direct ET qu'il reçoit une impulsion sur sa gâchette ; il se bloque quand son courant s'annule. L'**angle de retard à l'amorçage** α (compté à partir de l'instant où une diode aurait commencé à conduire) règle la tension de sortie."
+    },
+    {
+     "type": "formula",
+     "tex": "\\langle u\\rangle = \\frac{2V\\sqrt2}{\\pi}\\cos\\alpha \\;\\text{(pont mono complet, conduction continue)} \\qquad \\langle u\\rangle = \\frac{3U\\sqrt2}{\\pi}\\cos\\alpha \\;\\text{(pont triphasé)}",
+     "title": "Valeur moyenne"
+    },
+    {
+     "type": "text",
+     "text": "Pour α < 90°, ⟨u⟩ > 0 : la puissance va du réseau vers la charge (**redresseur**). Pour α > 90°, ⟨u⟩ < 0 : avec une charge capable de fournir de l'énergie (MCC qui freine), la puissance remonte vers le réseau (**onduleur assisté**)."
+    },
+    {
+     "type": "text",
+     "text": "Exemple : pont triphasé sur 400 V, α = 30° : $\\langle u\\rangle = 1{,}35 \\times 400 \\times 0{,}866 \\approx 468$ V."
+    },
+    {
+     "type": "tip",
+     "text": "Usage : variateurs de MCC de forte puissance, chargeurs industriels, électrolyse.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "id": "C-MO-11",
+   "notions": [
+    "S-MO-11"
+   ],
+   "title": "Onduleurs",
+   "validated": false,
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Un **onduleur** en pont (4 interrupteurs en monophasé, 6 en triphasé) fabrique une tension alternative à partir d'une source continue $E$, à fréquence réglable."
+    },
+    {
+     "type": "formula",
+     "tex": "U = E \\qquad U_1 = \\frac{4E}{\\pi\\sqrt2} \\approx 0{,}9E",
+     "title": "Commande pleine onde : valeur efficace et fondamental"
+    },
+    {
+     "type": "text",
+     "text": "En **commande pleine onde**, la tension est un créneau ±E : riche en harmoniques (3, 5, 7…). En **MLI** (modulation de largeur d'impulsions), les interrupteurs commutent à haute fréquence avec un rapport cyclique qui suit une sinusoïde : le fondamental est réglable en amplitude et en fréquence, et les harmoniques sont rejetés vers la fréquence de découpage, faciles à filtrer (l'inductance du moteur suffit souvent)."
+    },
+    {
+     "type": "text",
+     "text": "Usages : variateurs de vitesse (sortie), onduleurs photovoltaïques, alimentations sans interruption."
+    },
+    {
+     "type": "warning",
+     "text": "Les fronts raides de la MLI provoquent des perturbations CEM : câbles blindés, filtres.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "id": "C-MO-12",
+   "notions": [
+    "S-MO-12"
+   ],
+   "title": "Gradateurs",
+   "validated": false,
+   "blocks": [
+    {
+     "type": "text",
+     "text": "Un **gradateur** (deux thyristors tête-bêche ou un triac) règle la puissance d'une charge alternative sans changer la fréquence."
+    },
+    {
+     "type": "table",
+     "rows": [
+      [
+       "Commande",
+       "Principe",
+       "Usage"
+      ],
+      [
+       "angle de phase",
+       "on retarde l'amorçage de α à chaque alternance",
+       "variateur de lumière, démarreur progressif"
+      ],
+      [
+       "trains d'ondes",
+       "on laisse passer n_on périodes entières sur n",
+       "chauffage (forte inertie thermique)"
+      ]
+     ]
+    },
+    {
+     "type": "formula",
+     "tex": "P = \\frac{n_{on}}{n}P_{max} \\;\\text{(trains d'ondes)} \\qquad P = P_{max}\\left(1 - \\frac{\\alpha}{\\pi} + \\frac{\\sin 2\\alpha}{2\\pi}\\right) \\;\\text{(angle de phase, charge R)}",
+     "title": "Puissance transmise"
+    },
+    {
+     "type": "text",
+     "text": "Exemple : four de 6 kW en trains d'ondes, 3 périodes sur 10 : 1,8 kW."
+    },
+    {
+     "type": "tip",
+     "text": "Les trains d'ondes ne déforment pas le courant (pas d'harmoniques, commutation au zéro de tension) mais créent du papillotement sur l'éclairage voisin.",
+     "title": ""
+    }
+   ]
+  },
+  {
+   "id": "C-MA-07",
+   "notions": [
+    "S-CV-07"
+   ],
+   "title": "Machine synchrone",
+   "validated": false,
+   "blocks": [
+    {
+     "type": "formula",
+     "tex": "n = \\frac{60f}{p}",
+     "title": "Vitesse de synchronisme (p : paires de pôles) : le rotor tourne exactement à cette vitesse"
+    },
+    {
+     "type": "text",
+     "text": "Le rotor (inducteur) porte des aimants ou un enroulement alimenté en continu (excitation). En **alternateur**, il induit dans le stator des f.é.m. de fréquence $f = pn/60$ : c'est la machine des centrales. En **moteur**, alimentée par un onduleur, elle tourne à vitesse imposée par la fréquence (servomoteurs, véhicules électriques, compresseurs)."
+    },
+    {
+     "type": "formula",
+     "tex": "\\underline{V} = \\underline{E} - jX\\underline{I} \\;\\text{(alternateur, R négligée)} \\qquad E = k\\,n\\,I_e",
+     "title": "Modèle de Behn-Eschenburg (par phase)"
+    },
+    {
+     "type": "text",
+     "text": "Le courant d'excitation $I_e$ règle $E$. Couplée à un réseau, une machine **surexcitée** fournit de la puissance réactive ; **sous-excitée**, elle en absorbe."
+    },
+    {
+     "type": "text",
+     "text": "Exemple : alternateur 4 pôles à 50 Hz : 1500 tr/min ; E = 250 V, X = 2 Ω, I = 20 A en phase avec V : $V = \\sqrt{E^2 - (XI)^2} = \\sqrt{62\\,500 - 1600} \\approx 247$ V."
+    }
+   ]
+  },
+  {
+   "id": "C-DY-06",
+   "notions": [
+    "S-DY-06"
+   ],
+   "title": "Fonction de transfert et diagramme de Bode",
+   "validated": false,
+   "blocks": [
+    {
+     "type": "formula",
+     "tex": "\\underline{H}(j\\omega) = \\frac{\\underline{S}}{\\underline{E}} = \\frac{K}{1 + j\\omega\\tau}",
+     "title": "Premier ordre (passe-bas)"
+    },
+    {
+     "type": "formula",
+     "tex": "G_{dB} = 20\\log|\\underline{H}| = 20\\log K - 10\\log\\left(1 + (\\omega\\tau)^2\\right) \\qquad \\varphi = -\\arctan(\\omega\\tau)",
+     "title": "Gain et phase"
+    },
+    {
+     "type": "text",
+     "text": "Le **diagramme de Bode** trace le gain (dB) et la phase en fonction de ω en échelle logarithmique. Asymptotes : gain constant $20\\log K$ pour $\\omega \\ll 1/\\tau$ ; pente −20 dB/décade au-delà. À la **pulsation de coupure** $\\omega_c = 1/\\tau$ : gain $20\\log K - 3$ dB et phase −45°."
+    },
+    {
+     "type": "plot",
+     "var": "t",
+     "from": -2,
+     "to": 2,
+     "title": "Bode en gain — abscisse : log ω",
+     "xLabel": "",
+     "yLabel": "",
+     "samples": 240,
+     "curves": [
+      {
+       "expr": "20*log(1/sqrt(1 + (10^t)^2))",
+       "label": "gain (dB), K = 1, τ = 1 s"
+      },
+      {
+       "expr": "-20*max(t, 0)",
+       "label": "asymptotes"
+      }
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Exemple : filtre RC, R = 1 kΩ, C = 1 µF : $\\omega_c = 1000$ rad/s ($f_c \\approx 159$ Hz)."
+    }
+   ]
+  },
+  {
+   "id": "C-DY-07",
+   "notions": [
+    "S-DY-07"
+   ],
+   "title": "Systèmes asservis : stabilité et correction",
+   "validated": false,
+   "blocks": [
+    {
+     "type": "formula",
+     "tex": "H_{BF}(p) = \\frac{H_{BO}(p)}{1 + H_{BO}(p)}",
+     "title": "Boucle fermée à retour unitaire"
+    },
+    {
+     "type": "formula",
+     "tex": "\\varepsilon_s = \\frac{1}{1 + K} \\;\\text{(échelon unité, }H_{BO}\\text{ de gain statique K sans intégration)}",
+     "title": "Erreur statique"
+    },
+    {
+     "type": "text",
+     "text": "Augmenter le gain $K$ réduit l'erreur statique et accélère la réponse, mais diminue la **marge de phase** : la réponse oscille de plus en plus, jusqu'à l'instabilité."
+    },
+    {
+     "type": "formula",
+     "tex": "M_\\varphi = 180° + \\varphi_{BO}(\\omega_0) \\quad\\text{où}\\quad |H_{BO}(j\\omega_0)| = 1 \\;(0\\ \\mathrm{dB})",
+     "title": "Marge de phase (on vise environ 45°)"
+    },
+    {
+     "type": "table",
+     "rows": [
+      [
+       "Correcteur",
+       "Effet"
+      ],
+      [
+       "P (gain)",
+       "rapidité ↑, erreur ↓ sans l'annuler, stabilité ↓"
+      ],
+      [
+       "PI (intégrateur)",
+       "annule l'erreur statique ; ralentit et déstabilise si mal réglé"
+      ],
+      [
+       "PID",
+       "ajoute une anticipation : améliore la marge de phase"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "text": "Exemple : $H_{BO} = \\dfrac{9}{1 + 0{,}1p}$ : $\\varepsilon_s = 1/10 = 10\\ \\%$ ; la boucle fermée est un premier ordre de gain 0,9 et de constante de temps 0,01 s."
+    }
+   ]
+  },
+  {
+   "id": "C-CH-04",
+   "notions": [
+    "S-CH-04"
+   ],
+   "title": "Corrosion et protections",
+   "validated": false,
+   "blocks": [
+    {
+     "type": "text",
+     "text": "La **corrosion** d'un métal est son **oxydation** : il perd des électrons et passe à l'état d'ions (rouille du fer). Elle demande un oxydant (dioxygène, eau) et un électrolyte (humidité, sel)."
+    },
+    {
+     "type": "formula",
+     "tex": "\\mathrm{Fe \\to Fe^{2+} + 2e^-} \\qquad \\mathrm{O_2 + 2H_2O + 4e^- \\to 4HO^-}",
+     "title": "Corrosion du fer en milieu humide"
+    },
+    {
+     "type": "text",
+     "text": "**Corrosion galvanique** : deux métaux différents en contact dans un électrolyte forment une pile ; le plus **réducteur** (zinc < fer < cuivre) est l'anode et se corrode. Exemple : une cosse cuivre serrée sur une barre en aluminium sans précaution."
+    },
+    {
+     "type": "table",
+     "rows": [
+      [
+       "Protection",
+       "Principe"
+      ],
+      [
+       "peinture, vernis, gaine",
+       "isole le métal de l'oxydant"
+      ],
+      [
+       "galvanisation (zinc)",
+       "le zinc protège même rayé : il se corrode à la place du fer"
+      ],
+      [
+       "anode sacrificielle",
+       "bloc de zinc ou magnésium relié à la structure (cuves, bateaux)"
+      ],
+      [
+       "courant imposé",
+       "un générateur rend la structure cathode (canalisations enterrées)"
+      ]
+     ]
+    },
+    {
+     "type": "warning",
+     "text": "Une connexion corrodée a une résistance qui augmente : échauffement, point chaud à la caméra thermique, risque d'incendie.",
+     "title": ""
+    }
+   ]
+  }
+ ],
+ "examples": [],
+ "exercises": [
+  {
+   "id": "X-EL-16-a",
+   "notions": [
+    "S-EL-16"
+   ],
+   "title": "Courant de neutre",
+   "difficulty": 3,
+   "validated": false,
+   "params": {
+    "I1": {
+     "unit": "",
+     "values": [
+      10,
+      16,
+      20
+     ]
+    },
+    "I2": {
+     "unit": "",
+     "values": [
+      5,
+      10,
+      12
+     ]
+    },
+    "I3": {
+     "unit": "",
+     "values": [
+      0,
+      4,
+      8
+     ]
+    }
+   },
+   "vars": {
+    "IN": "I1 + I2*exp(-j*rad(120)) + I3*exp(j*rad(120))"
+   },
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un récepteur étoile avec neutre (charges résistives) sous 230/400 V absorbe [[I1]] A, [[I2]] A et [[I3]] A dans les phases 1, 2, 3."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Courant dans le neutre (A) ?",
+     "answer": "abs(IN)",
+     "unit": "A",
+     "tolerance": 0.02,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Puissance active totale (W) ?",
+     "answer": "230*(I1 + I2 + I3)",
+     "unit": "W",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "choice",
+     "prompt": "Si le neutre est coupé :",
+     "choices": [
+      "les tensions aux bornes des récepteurs se déséquilibrent",
+      "rien ne change",
+      "tous les courants s'annulent"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "I_N = I₁ + I₂∠−120° + I₃∠120° (courants en phase avec leurs tensions).",
+   "method": "Somme complexe des courants de phase.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\underline{I_N} \\approx$ [[=IN:3]], soit [[=abs(IN):3|A]] ; $P = 230 \\times [[=I1+I2+I3]] =$ [[=230*(I1+I2+I3)|W]]."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-16-b",
+   "notions": [
+    "S-EL-16"
+   ],
+   "title": "Puissances d'un récepteur déséquilibré",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "P1": {
+     "unit": "",
+     "values": [
+      2000,
+      3000
+     ]
+    },
+    "P2": {
+     "unit": "",
+     "values": [
+      1000,
+      1500
+     ]
+    },
+    "Q3": {
+     "unit": "",
+     "values": [
+      500,
+      1000
+     ]
+    },
+    "P3": {
+     "unit": "",
+     "values": [
+      800,
+      1200
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Phase 1 : chauffage [[P1]] W. Phase 2 : chauffage [[P2]] W. Phase 3 : moteur monophasé [[P3]] W et [[Q3]] var."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Puissance active totale (W) ?",
+     "answer": "P1 + P2 + P3",
+     "unit": "W",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Puissance réactive totale (var) ?",
+     "answer": "Q3",
+     "unit": "var",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "numeric",
+     "prompt": "Courant dans la phase 3 (A) ?",
+     "answer": "sqrt(P3^2 + Q3^2)/230",
+     "unit": "A",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "On additionne les puissances phase par phase.",
+   "method": "Boucherot phase par phase, puis I₃ = S₃/V.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P =$ [[=P1+P2+P3|W]] ; $Q =$ [[Q3]] var ; $I_3 = \\sqrt{P_3^2 + Q_3^2}/230 \\approx$ [[=sqrt(P3^2+Q3^2)/230:3|A]]."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-17-a",
+   "notions": [
+    "S-EL-17"
+   ],
+   "title": "Charge d'un condensateur",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "R": {
+     "unit": "Ω",
+     "values": [
+      1000.0,
+      4700.0,
+      10000.0
+     ]
+    },
+    "C": {
+     "unit": "F",
+     "values": [
+      1e-05,
+      4.7e-05,
+      0.0001
+     ]
+    },
+    "E": {
+     "unit": "",
+     "values": [
+      12,
+      24
+     ]
+    }
+   },
+   "vars": {
+    "tau": "R*C"
+   },
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un condensateur $C =$ [[C]] initialement déchargé est chargé à travers $R =$ [[R]] par une source de [[E]] V fermée à $t = 0$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Constante de temps (s) ?",
+     "answer": "tau",
+     "unit": "s",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Tension $u_C$ à $t = \\tau$ (V) ?",
+     "answer": "E*(1 - exp(-1))",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "numeric",
+     "prompt": "Courant juste après la fermeture (A) ?",
+     "answer": "E/R",
+     "unit": "A",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q4",
+     "kind": "numeric",
+     "prompt": "Durée pour atteindre 99 % de E (s) ?",
+     "answer": "-tau*ln(0.01)",
+     "unit": "s",
+     "tolerance": 0.02,
+     "sig": 3
+    }
+   ],
+   "hint": "u_C ne saute pas : à t = 0⁺, u_C = 0 et i = E/R.",
+   "method": "u_C = E(1 − e^(−t/τ)).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\tau =$ [[=tau|s]] ; $u_C(\\tau) \\approx$ [[=E*(1-exp(-1)):3|V]] ; $i(0^+) = E/R =$ [[=E/R|A]] ; 99 % au bout de $\\tau\\ln 100 \\approx$ [[=-tau*ln(0.01):3|s]]."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-17-b",
+   "notions": [
+    "S-EL-17"
+   ],
+   "title": "Bobine de contacteur",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "L": {
+     "unit": "",
+     "values": [
+      0.5,
+      1,
+      2
+     ]
+    },
+    "R": {
+     "unit": "",
+     "values": [
+      50,
+      100,
+      200
+     ]
+    },
+    "E": {
+     "unit": "",
+     "values": [
+      24,
+      48
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "La bobine d'un contacteur ($L =$ [[L]] H, $R =$ [[R]] Ω) est alimentée sous [[E]] V continus."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Constante de temps (ms) ?",
+     "answer": "1000*L/R",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Courant en régime permanent (A) ?",
+     "answer": "E/R",
+     "unit": "A",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "numeric",
+     "prompt": "Énergie stockée dans la bobine (J) ?",
+     "answer": "0.5*L*(E/R)^2",
+     "unit": "J",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q4",
+     "kind": "choice",
+     "prompt": "À l'ouverture, pour éviter la surtension, on place :",
+     "choices": [
+      "une diode de roue libre en parallèle",
+      "un fusible en série",
+      "un condensateur en série"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "τ = L/R.",
+   "method": "Premier ordre RL ; énergie ½LI².",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\tau = [[=1000*L/R:3]]$ ms ; $I = [[=E/R:3]]$ A ; $W =$ [[=0.5*L*(E/R)^2:3|J]], dissipée par la diode de roue libre à l'ouverture."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-10-a",
+   "notions": [
+    "S-MO-10"
+   ],
+   "title": "Pont triphasé à thyristors",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "U": {
+     "unit": "",
+     "values": [
+      230,
+      400
+     ]
+    },
+    "al": {
+     "unit": "",
+     "values": [
+      0,
+      30,
+      60,
+      120
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un pont triphasé complet à thyristors est alimenté sous [[U]] V entre phases, angle de retard α = [[al]]° (conduction continue)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur moyenne de la tension de sortie (V) ?",
+     "answer": "3*U*sqrt(2)/pi*cos(rad(al))",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Le convertisseur fonctionne-t-il en onduleur assisté (puissance renvoyée au réseau) ?",
+     "choices": [
+      "Oui",
+      "Non"
+     ],
+     "correct": 0,
+     "correctExpr": "1 - (gt(al, 90))"
+    }
+   ],
+   "hint": "⟨u⟩ = (3U√2/π) cos α.",
+   "method": "Valeur moyenne d'un pont triphasé commandé.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\langle u\\rangle = 1{,}35 \\times [[U]] \\times \\cos [[al]]° \\approx$ [[=3*U*sqrt(2)/pi*cos(rad(al)):3|V]] ; négative pour α > 90° : onduleur assisté."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-10-b",
+   "notions": [
+    "S-MO-10"
+   ],
+   "title": "Régler la vitesse d'une MCC",
+   "difficulty": 3,
+   "validated": false,
+   "params": {
+    "V": {
+     "unit": "",
+     "values": [
+      230
+     ]
+    },
+    "U": {
+     "unit": "",
+     "values": [
+      120,
+      150,
+      180
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un pont monophasé complet à thyristors, alimenté sous [[V]] V, doit fournir [[U]] V moyens à l'induit d'une MCC."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Tension moyenne maximale (α = 0) (V) ?",
+     "answer": "2*V*sqrt(2)/pi",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Angle de retard nécessaire (°) ?",
+     "answer": "deg(acos(U*pi/(2*V*sqrt(2))))",
+     "unit": "°",
+     "tolerance": 0.02,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "choice",
+     "prompt": "Un thyristor se bloque :",
+     "choices": [
+      "quand son courant s'annule",
+      "dès qu'on supprime l'impulsion de gâchette",
+      "quand la tension est maximale"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "cos α = U/U₀.",
+   "method": "Inverser ⟨u⟩ = U₀ cos α.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$U_0 = 2V\\sqrt2/\\pi \\approx$ [[=2*V*sqrt(2)/pi:3|V]] ; $\\cos\\alpha = [[U]]/U_0$, $\\alpha \\approx$ [[=deg(acos(U*pi/(2*V*sqrt(2)))):3]]°."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-11-a",
+   "notions": [
+    "S-MO-11"
+   ],
+   "title": "Onduleur pleine onde",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "E": {
+     "unit": "",
+     "values": [
+      48,
+      300,
+      560
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un onduleur monophasé en pont, commande pleine onde, est alimenté sous $E =$ [[E]] V."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur efficace de la tension de sortie (V) ?",
+     "answer": "E",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Valeur efficace du fondamental (V) ?",
+     "answer": "4*E/(pi*sqrt(2))",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "numeric",
+     "prompt": "Valeur efficace de l'harmonique 3 (V) ?",
+     "answer": "4*E/(3*pi*sqrt(2))",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Créneau ±E : Uₙ = 4E/(nπ√2) pour n impair.",
+   "method": "Décomposition en série de Fourier d'un créneau.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$U = E = [[E]]$ V ; $U_1 \\approx$ [[=4*E/(pi*sqrt(2)):3|V]] ; $U_3 \\approx$ [[=4*E/(3*pi*sqrt(2)):3|V]]."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-11-b",
+   "notions": [
+    "S-MO-11"
+   ],
+   "title": "MLI",
+   "difficulty": 1,
+   "validated": false,
+   "params": {},
+   "vars": {},
+   "constraints": [],
+   "statement": [],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "En MLI, les harmoniques de la tension sont rejetés :",
+     "choices": [
+      "vers la fréquence de découpage",
+      "vers 50 Hz",
+      "vers le continu"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "La MLI permet de régler :",
+     "choices": [
+      "l'amplitude et la fréquence du fondamental",
+      "seulement la fréquence",
+      "seulement la tension continue d'entrée"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q3",
+     "kind": "choice",
+     "prompt": "La sortie d'un variateur de vitesse pour moteur asynchrone est :",
+     "choices": [
+      "un onduleur",
+      "un gradateur",
+      "un redresseur"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Découpage haute fréquence à rapport cyclique variable.",
+   "method": "Principe de la MLI.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Harmoniques autour de la fréquence de découpage ; fondamental réglable en amplitude et fréquence ; onduleur en sortie de variateur."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-12-a",
+   "notions": [
+    "S-MO-12"
+   ],
+   "title": "Gradateur à trains d'ondes",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "Pm": {
+     "unit": "",
+     "values": [
+      2000,
+      6000,
+      9000
+     ]
+    },
+    "on": {
+     "unit": "",
+     "values": [
+      2,
+      3,
+      5,
+      7
+     ]
+    },
+    "n": {
+     "unit": "",
+     "values": [
+      10
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un four de [[Pm]] W est commandé par un gradateur à trains d'ondes : [[on]] périodes de conduction sur [[n]]."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Puissance moyenne (W) ?",
+     "answer": "Pm*on/n",
+     "unit": "W",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Ce mode de commande convient surtout aux charges :",
+     "choices": [
+      "à forte inertie thermique",
+      "d'éclairage",
+      "très rapides"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "P = (n_on/n) P_max.",
+   "method": "Rapport de conduction.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P = [[Pm]] \\times [[on]]/[[n]] =$ [[=Pm*on/n|W]]."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-12-b",
+   "notions": [
+    "S-MO-12"
+   ],
+   "title": "Gradateur à angle de phase",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "Pm": {
+     "unit": "",
+     "values": [
+      1000,
+      2000
+     ]
+    },
+    "al": {
+     "unit": "",
+     "values": [
+      45,
+      90,
+      135
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une charge résistive de [[Pm]] W (à pleine onde) est commandée par un gradateur à angle de phase, α = [[al]]°."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Puissance transmise (W) ?",
+     "answer": "Pm*(1 - rad(al)/pi + sin(2*rad(al))/(2*pi))",
+     "unit": "W",
+     "tolerance": 0.02,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Avec cette commande, le courant absorbé :",
+     "choices": [
+      "est déformé (harmoniques)",
+      "reste sinusoïdal",
+      "est continu"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "P = Pmax(1 − α/π + sin 2α/(2π)).",
+   "method": "α en radians dans la formule.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P \\approx$ [[=Pm*(1-rad(al)/pi+sin(2*rad(al))/(2*pi)):3|W]] ; le courant est haché : harmoniques."
+    }
+   ]
+  },
+  {
+   "id": "X-MA-07-a",
+   "notions": [
+    "S-CV-07"
+   ],
+   "title": "Vitesse d'une machine synchrone",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "p": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    "f": {
+     "unit": "",
+     "values": [
+      50,
+      60
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une machine synchrone a [[p]] paire(s) de pôles et fonctionne à [[f]] Hz."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Vitesse de rotation (tr/min) ?",
+     "answer": "60*f/p",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "À fréquence fixe, sa vitesse :",
+     "choices": [
+      "ne dépend pas de la charge",
+      "diminue avec la charge",
+      "augmente avec la charge"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "n = 60f/p.",
+   "method": "Le rotor tourne au synchronisme.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$n = 60 \\times [[f]]/[[p]] = [[=60*f/p]]$ tr/min, quelle que soit la charge (pas de glissement)."
+    }
+   ]
+  },
+  {
+   "id": "X-MA-07-b",
+   "notions": [
+    "S-CV-07"
+   ],
+   "title": "Alternateur : modèle de Behn-Eschenburg",
+   "difficulty": 3,
+   "validated": false,
+   "params": {
+    "E": {
+     "unit": "",
+     "values": [
+      240,
+      250,
+      260
+     ]
+    },
+    "X": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    },
+    "I": {
+     "unit": "",
+     "values": [
+      10,
+      20,
+      30
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [
+    "E > X*I"
+   ],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un alternateur (par phase) : f.é.m. $E =$ [[E]] V, réactance synchrone $X =$ [[X]] Ω, résistance négligée. Il débite [[I]] A sur une charge résistive (I en phase avec V)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Tension aux bornes d'une phase (V) ?",
+     "answer": "sqrt(E^2 - (X*I)^2)",
+     "unit": "V",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Puissance active fournie (trois phases) (W) ?",
+     "answer": "3*I*sqrt(E^2 - (X*I)^2)",
+     "unit": "W",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "choice",
+     "prompt": "Pour qu'un alternateur couplé au réseau fournisse de l'énergie réactive, on le :",
+     "choices": [
+      "surexcite",
+      "sous-excite",
+      "freine"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "E = V + jXI avec V et I en phase : E² = V² + (XI)².",
+   "method": "Diagramme de Fresnel rectangle.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$V = \\sqrt{E^2 - (XI)^2} \\approx$ [[=sqrt(E^2-(X*I)^2):4|V]] ; $P = 3VI \\approx$ [[=3*I*sqrt(E^2-(X*I)^2):3|W]]."
+    }
+   ]
+  },
+  {
+   "id": "X-DY-06-a",
+   "notions": [
+    "S-DY-06"
+   ],
+   "title": "Gain et phase d'un premier ordre",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "K": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      10
+     ]
+    },
+    "tau": {
+     "unit": "",
+     "values": [
+      0.01,
+      0.1,
+      1
+     ]
+    },
+    "k": {
+     "unit": "",
+     "values": [
+      0.1,
+      1,
+      10
+     ]
+    }
+   },
+   "vars": {
+    "w": "k/tau"
+   },
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$\\underline H(j\\omega) = \\dfrac{[[K]]}{1 + j\\omega \\times [[tau]]}$. On étudie $\\omega = [[k]]/\\tau$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Pulsation de coupure (rad/s) ?",
+     "answer": "1/tau",
+     "unit": "rad/s",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Gain en dB à cette pulsation ω ?",
+     "answer": "20*log(K/sqrt(1 + k^2))",
+     "unit": "",
+     "tolerance": 0.02,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "numeric",
+     "prompt": "Phase (°) ?",
+     "answer": "-deg(atan(k))",
+     "unit": "°",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "G = 20 log K − 10 log(1 + (ωτ)²) ; φ = −arctan(ωτ).",
+   "method": "Module et argument d'un premier ordre.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\omega_c = 1/\\tau =$ [[=1/tau|rad/s]] ; $G \\approx$ [[=20*log(K/sqrt(1+k^2)):3]] dB ; $\\varphi \\approx$ [[=-deg(atan(k)):3]]°."
+    }
+   ]
+  },
+  {
+   "id": "X-DY-06-b",
+   "notions": [
+    "S-DY-06"
+   ],
+   "title": "Filtre RC",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "R": {
+     "unit": "Ω",
+     "values": [
+      1000.0,
+      10000.0
+     ]
+    },
+    "C": {
+     "unit": "F",
+     "values": [
+      1e-07,
+      1e-06
+     ]
+    },
+    "f": {
+     "unit": "",
+     "values": [
+      50,
+      1000,
+      10000
+     ]
+    }
+   },
+   "vars": {
+    "x": "2*pi*f*R*C"
+   },
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un filtre passe-bas RC ($R =$ [[R]], $C =$ [[C]]) reçoit une tension sinusoïdale de fréquence [[f]] Hz."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Fréquence de coupure (Hz) ?",
+     "answer": "1/(2*pi*R*C)",
+     "unit": "Hz",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Atténuation en dB (gain) à [[f]] Hz ?",
+     "answer": "-10*log(1 + x^2)",
+     "unit": "",
+     "tolerance": 0.03,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "choice",
+     "prompt": "Au-delà de la coupure, la pente asymptotique est :",
+     "choices": [
+      "−20 dB/décade",
+      "−40 dB/décade",
+      "0 dB/décade"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "H = 1/(1 + jRCω).",
+   "method": "f_c = 1/(2πRC).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$f_c \\approx$ [[=1/(2*pi*R*C):3|Hz]] ; à [[f]] Hz : $G \\approx$ [[=-10*log(1+x^2):3]] dB."
+    }
+   ]
+  },
+  {
+   "id": "X-DY-07-a",
+   "notions": [
+    "S-DY-07"
+   ],
+   "title": "Erreur statique en boucle fermée",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "K": {
+     "unit": "",
+     "values": [
+      1,
+      4,
+      9,
+      19,
+      99
+     ]
+    },
+    "tau": {
+     "unit": "",
+     "values": [
+      0.1,
+      0.5,
+      2
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un système de fonction de transfert en boucle ouverte $H_{BO} = \\dfrac{[[K]]}{1 + [[tau]]p}$ est bouclé avec un retour unitaire."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Erreur statique pour un échelon unité (en %) ?",
+     "answer": "100/(1 + K)",
+     "unit": "%",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Gain statique en boucle fermée ?",
+     "answer": "K/(1 + K)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "numeric",
+     "prompt": "Constante de temps en boucle fermée (s) ?",
+     "answer": "tau/(1 + K)",
+     "unit": "s",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q4",
+     "kind": "choice",
+     "prompt": "Pour annuler l'erreur statique, on ajoute :",
+     "choices": [
+      "une action intégrale",
+      "une action dérivée",
+      "un gain plus faible"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "H_BF = K/(1 + K + τp).",
+   "method": "Mettre H_BF sous forme canonique.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$H_{BF} = \\dfrac{[[K]]/[[=1+K]]}{1 + \\frac{[[tau]]}{[[=1+K]]}p}$ : erreur [[=100/(1+K):3]] %, gain [[=K/(1+K):3]], τ_BF ≈ [[=tau/(1+K):3|s]]."
+    }
+   ]
+  },
+  {
+   "id": "X-DY-07-b",
+   "notions": [
+    "S-DY-07"
+   ],
+   "title": "Marge de phase",
+   "difficulty": 3,
+   "validated": false,
+   "params": {
+    "K": {
+     "unit": "",
+     "values": [
+      10,
+      20,
+      50
+     ]
+    },
+    "t1": {
+     "unit": "",
+     "values": [
+      1
+     ]
+    },
+    "t2": {
+     "unit": "",
+     "values": [
+      0.1,
+      0.05
+     ]
+    }
+   },
+   "vars": {
+    "w0": "sqrt(K)/sqrt(t1*t2)"
+   },
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Pour un système du second ordre $H_{BO} = \\dfrac{[[K]]}{(1 + p)(1 + [[t2]]p)}$, on admet qu'au voisinage de la pulsation où $|H_{BO}| = 1$, on a $\\omega_0 \\approx \\sqrt{[[K]]/[[t2]]}$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur approchée de $\\omega_0$ (rad/s) ?",
+     "answer": "w0",
+     "unit": "rad/s",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Phase de $H_{BO}$ en $\\omega_0$ (°) ?",
+     "answer": "-deg(atan(w0)) - deg(atan(t2*w0))",
+     "unit": "°",
+     "tolerance": 0.02,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "numeric",
+     "prompt": "Marge de phase (°) ?",
+     "answer": "180 - deg(atan(w0)) - deg(atan(t2*w0))",
+     "unit": "°",
+     "tolerance": 0.03,
+     "sig": 3
+    },
+    {
+     "id": "q4",
+     "kind": "choice",
+     "prompt": "Si on augmente K, la marge de phase :",
+     "choices": [
+      "diminue",
+      "augmente",
+      "ne change pas"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "φ = −arctan(ω) − arctan(τ₂ω).",
+   "method": "M_φ = 180° + φ(ω₀).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\omega_0 \\approx$ [[=w0:3|rad/s]] ; $\\varphi \\approx$ [[=-deg(atan(w0))-deg(atan(t2*w0)):3]]° ; marge ≈ [[=180-deg(atan(w0))-deg(atan(t2*w0)):3]]°."
+    }
+   ]
+  },
+  {
+   "id": "X-CH-04-a",
+   "notions": [
+    "S-CH-04"
+   ],
+   "title": "Comprendre la corrosion",
+   "difficulty": 1,
+   "validated": false,
+   "params": {},
+   "vars": {},
+   "constraints": [],
+   "statement": [],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "La corrosion d'un métal est :",
+     "choices": [
+      "une oxydation",
+      "une réduction",
+      "une fusion"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Fer et zinc en contact dans l'eau salée : le métal corrodé est",
+     "choices": [
+      "le zinc",
+      "le fer",
+      "aucun des deux"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q3",
+     "kind": "choice",
+     "prompt": "Une anode sacrificielle protège une cuve en acier car :",
+     "choices": [
+      "elle s'oxyde à la place de l'acier",
+      "elle isole la cuve de l'eau",
+      "elle refroidit la cuve"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Le métal le plus réducteur est corrodé.",
+   "method": "Pile de corrosion galvanique.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Oxydation ; zinc plus réducteur que le fer : il est corrodé ; l'anode sacrificielle s'oxyde à la place de la structure."
+    }
+   ]
+  },
+  {
+   "id": "X-CH-04-b",
+   "notions": [
+    "S-CH-04"
+   ],
+   "title": "Masse de métal corrodé",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "I": {
+     "unit": "",
+     "values": [
+      0.01,
+      0.05,
+      0.1
+     ]
+    },
+    "j": {
+     "unit": "",
+     "values": [
+      30,
+      365
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un courant de corrosion de [[I]] A circule pendant [[j]] jours sur une pièce en fer ($\\mathrm{Fe \\to Fe^{2+} + 2e^-}$ ; $M = 55{,}8$ g/mol ; $F = 96\\,500$ C/mol)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Charge électrique échangée (C) ?",
+     "answer": "I*j*86400",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Masse de fer corrodé (g) ?",
+     "answer": "I*j*86400/(2*96500)*55.8",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "choice",
+     "prompt": "Une connexion électrique corrodée :",
+     "choices": [
+      "chauffe davantage",
+      "chauffe moins",
+      "conduit mieux"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "n(e⁻) = Q/F ; n(Fe) = n(e⁻)/2.",
+   "method": "Loi de Faraday de l'électrolyse.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$Q =$ [[=I*j*86400:3]] C ; $m = \\dfrac{Q}{2F} \\times 55{,}8 \\approx$ [[=I*j*86400/(2*96500)*55.8:3]] g."
+    }
+   ]
+  }
+ ]
+}

@@ -23,7 +23,7 @@ Paramètres > Applications. Le désinstalleur propose de garder ou d'effacer la 
 
 ## État (v0.1.0 — socle technique)
 
-- Référentiel complet : 175 lignes, **163 notions au programme** (`app/assets/content/notions.json`,
+- Référentiel complet : 189 lignes, **178 notions au programme** (référentiel + programme de l'établissement) (`app/assets/content/notions.json`,
   exporté du classeur de couverture).
 - Moteur d'exercices : valeurs tirées au hasard, réponses numériques avec unité et préfixe SI
   (`4,7 kΩ`), réponses complexes (`3 + j4`, `5∠53°`), QCM, indice, méthode, corrigé.

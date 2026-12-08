@@ -1,5 +1,12 @@
 # Nouveautés
 
+## 0.4.0
+
+- Programme de l'établissement intégré : 15 notions ajoutées, avec cours et exercices corrigés (178 notions au programme, 372 exercices).
+- Maths : transformation de Laplace (table, propriétés, valeurs initiale et finale, résolution d'équations différentielles, fonction de transfert), statistique descriptive et régression, estimation et intervalles de confiance, développements limités.
+- Sciences appliquées : triphasé déséquilibré et courant de neutre, régimes transitoires RC et RL, redressement commandé à thyristors, onduleurs (pleine onde, MLI), gradateurs, machine synchrone, diagrammes de Bode, stabilité et correction des systèmes asservis, corrosion.
+- Répartition 1re / 2e année alignée sur ton programme (batteries et corrosion en 2e année, transitoires en 1re année).
+
 ## 0.3.0
 
 - Programme complet : les 163 notions au programme (maths et sciences appliquées) ont un cours et au moins deux exercices à corrigé automatique, soit 163 cours et 342 exercices dont les énoncés changent à chaque tirage.

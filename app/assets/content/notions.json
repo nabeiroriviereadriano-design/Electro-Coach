@@ -559,14 +559,14 @@
    "domain": "Fonctions d'une variable réelle",
    "chapter": "Approximation locale",
    "title": "Développement limité en 0, tangente par DL (« étude locale »)",
-   "year": null,
-   "status": "Hors programme",
+   "year": 2,
+   "status": "Non développé",
    "skills": "",
    "formulas": "",
    "prerequisites": [],
-   "reference": "Arrêté du 4 juin 2013, annexe I – module Fonctions d'une variable réelle ; Référentiel BTS ET (arrêté du 21/02/2020 mod.), organisation des études – maths",
+   "reference": "Programme de l'établissement (transmis par l'étudiant le 08/12/2026)",
    "inventoryChecked": true,
-   "remark": "Exclu pour le BTS ET"
+   "remark": "Réintégré : figure au programme de l'établissement"
   },
   {
    "id": "M-FV-X2",
@@ -1277,6 +1277,92 @@
    "remark": ""
   },
   {
+   "id": "M-LA-01",
+   "subject": "Mathématiques",
+   "domain": "Transformation de Laplace",
+   "chapter": "Définition",
+   "title": "Transformée de Laplace : définition, transformées usuelles, linéarité",
+   "year": 2,
+   "status": "Non développé",
+   "skills": "Calculer la transformée d'un échelon, d'une rampe, d'une exponentielle, d'un sinus ou cosinus ; utiliser la linéarité et une table",
+   "formulas": "L[f](p) = ∫₀^∞ f(t)e^(−pt) dt ; L[U(t)] = 1/p ; L[t] = 1/p² ; L[e^(−at)] = 1/(p + a)",
+   "prerequisites": [
+    "M-CI-05",
+    "M-FV-04"
+   ],
+   "reference": "Programme de l'établissement (transmis par l'étudiant le 08/12/2026)",
+   "inventoryChecked": true,
+   "remark": "Ajouté d'après le programme de l'établissement"
+  },
+  {
+   "id": "M-LA-02",
+   "subject": "Mathématiques",
+   "domain": "Transformation de Laplace",
+   "chapter": "Propriétés",
+   "title": "Dérivation, retard, théorèmes de la valeur initiale et finale",
+   "year": 2,
+   "status": "Non développé",
+   "skills": "Transformer une dérivée avec conditions initiales ; traduire un retard ; obtenir les valeurs initiale et finale sans revenir au temporel",
+   "formulas": "L[f'] = pF(p) − f(0⁺) ; L[f(t − τ)U(t − τ)] = e^(−τp)F(p) ; lim f(t) (t→∞) = lim pF(p) (p→0)",
+   "prerequisites": [
+    "M-LA-01"
+   ],
+   "reference": "Programme de l'établissement (transmis par l'étudiant le 08/12/2026)",
+   "inventoryChecked": true,
+   "remark": "Ajouté d'après le programme de l'établissement"
+  },
+  {
+   "id": "M-LA-03",
+   "subject": "Mathématiques",
+   "domain": "Transformation de Laplace",
+   "chapter": "Applications",
+   "title": "Transformée inverse, résolution d'équations différentielles, fonction de transfert",
+   "year": 2,
+   "status": "Non développé",
+   "skills": "Décomposer en éléments simples ; retrouver l'original ; résoudre une équation différentielle linéaire ; écrire H(p) = S(p)/E(p) d'un système",
+   "formulas": "1/(p(1 + τp)) → 1 − e^(−t/τ) ; H(p) = K/(1 + τp)",
+   "prerequisites": [
+    "M-LA-02",
+    "M-ED-01"
+   ],
+   "reference": "Programme de l'établissement (transmis par l'étudiant le 08/12/2026)",
+   "inventoryChecked": true,
+   "remark": "Ajouté d'après le programme de l'établissement"
+  },
+  {
+   "id": "M-ST-01",
+   "subject": "Mathématiques",
+   "domain": "Statistique et estimation",
+   "chapter": "Statistique descriptive",
+   "title": "Statistique descriptive à une et deux variables",
+   "year": 1,
+   "status": "Non développé",
+   "skills": "Calculer moyenne, médiane, quartiles, écart type ; tracer un nuage de points ; ajuster par moindres carrés",
+   "formulas": "x̄ = Σxᵢ/n ; σ² = Σ(xᵢ − x̄)²/n ; a = cov(x, y)/V(x), b = ȳ − a x̄",
+   "prerequisites": [],
+   "reference": "Programme de l'établissement (transmis par l'étudiant le 08/12/2026)",
+   "inventoryChecked": true,
+   "remark": "Ajouté d'après le programme de l'établissement"
+  },
+  {
+   "id": "M-ST-02",
+   "subject": "Mathématiques",
+   "domain": "Statistique et estimation",
+   "chapter": "Estimation",
+   "title": "Estimation ponctuelle et intervalle de confiance",
+   "year": 2,
+   "status": "Non développé",
+   "skills": "Estimer une moyenne ou une proportion à partir d'un échantillon ; construire et interpréter un intervalle de confiance à 95 %",
+   "formulas": "[x̄ − 1,96 s/√n ; x̄ + 1,96 s/√n] ; [f − 1,96√(f(1 − f)/n) ; f + 1,96√(f(1 − f)/n)]",
+   "prerequisites": [
+    "M-ST-01",
+    "M-P1-06"
+   ],
+   "reference": "Programme de l'établissement (transmis par l'étudiant le 08/12/2026)",
+   "inventoryChecked": true,
+   "remark": "Ajouté d'après le programme de l'établissement"
+  },
+  {
    "id": "S-DE-01",
    "subject": "Sciences appliquées",
    "domain": "Démarche expérimentale",
@@ -1815,6 +1901,42 @@
    "reference": "Référentiel BTS ET (arrêté du 21/02/2020 mod.), programme de physique-chimie – Comportement dynamique des systèmes linéaires",
    "inventoryChecked": true,
    "remark": ""
+  },
+  {
+   "id": "S-DY-06",
+   "subject": "Sciences appliquées",
+   "domain": "Comportement dynamique des systèmes linéaires",
+   "chapter": "Analyse fréquentielle",
+   "title": "Fonction de transfert et diagramme de Bode",
+   "year": 2,
+   "status": "Non développé",
+   "skills": "Écrire la fonction de transfert d'un premier ordre ; calculer gain en dB et phase ; tracer le diagramme asymptotique ; pulsation de coupure",
+   "formulas": "H(jω) = K/(1 + jωτ) ; G_dB = 20 log|H| ; ω_c = 1/τ ; −20 dB/décade",
+   "prerequisites": [
+    "S-DY-01",
+    "M-NC-04"
+   ],
+   "reference": "Programme de l'établissement (transmis par l'étudiant le 08/12/2026)",
+   "inventoryChecked": true,
+   "remark": "Ajouté d'après le programme de l'établissement"
+  },
+  {
+   "id": "S-DY-07",
+   "subject": "Sciences appliquées",
+   "domain": "Comportement dynamique des systèmes linéaires",
+   "chapter": "Systèmes asservis",
+   "title": "Stabilité et correction des systèmes asservis",
+   "year": 2,
+   "status": "Non développé",
+   "skills": "Fonction de transfert en boucle fermée ; erreur statique ; marge de phase ; effet d'un correcteur P ou PI",
+   "formulas": "H_BF = H_BO/(1 + H_BO) ; ε_s = 1/(1 + K) ; marge de phase = 180° + φ(ω₀ dB)",
+   "prerequisites": [
+    "S-DY-06",
+    "S-PR-07"
+   ],
+   "reference": "Programme de l'établissement (transmis par l'étudiant le 08/12/2026)",
+   "inventoryChecked": true,
+   "remark": "Ajouté d'après le programme de l'établissement"
   },
   {
    "id": "S-EL-01",
@@ -2410,6 +2532,94 @@
    "remark": ""
   },
   {
+   "id": "S-EL-16",
+   "subject": "Sciences appliquées",
+   "domain": "Énergie et électricité",
+   "chapter": "Régime sinusoïdal",
+   "title": "Réseau triphasé déséquilibré : courant de neutre, puissances",
+   "year": 1,
+   "status": "Non développé",
+   "skills": "Calculer les courants de ligne d'un récepteur étoile déséquilibré avec neutre ; calculer le courant de neutre ; évaluer les puissances phase par phase ; rôle du neutre",
+   "formulas": "I_N = I₁ + I₂ + I₃ (complexes) ; P = P₁ + P₂ + P₃",
+   "prerequisites": [
+    "S-EL-11",
+    "M-NC-04"
+   ],
+   "reference": "Programme de l'établissement (transmis par l'étudiant le 08/12/2026)",
+   "inventoryChecked": true,
+   "remark": "Ajouté d'après le programme de l'établissement"
+  },
+  {
+   "id": "S-EL-17",
+   "subject": "Sciences appliquées",
+   "domain": "Énergie et électricité",
+   "chapter": "Régimes transitoires",
+   "title": "Régimes transitoires des circuits RC et RL (commutation)",
+   "year": 1,
+   "status": "Non développé",
+   "skills": "Établir l'équation d'un circuit RC ou RL ; déterminer la constante de temps ; tracer charge et décharge ; continuité de u_C et de i_L ; surtension à l'ouverture d'un circuit inductif",
+   "formulas": "τ = RC ; τ = L/R ; u_C(t) = E(1 − e^(−t/τ)) ; i(t) = (E/R)e^(−t/τ)",
+   "prerequisites": [
+    "S-EL-04",
+    "M-ED-01"
+   ],
+   "reference": "Programme de l'établissement (transmis par l'étudiant le 08/12/2026)",
+   "inventoryChecked": true,
+   "remark": "Ajouté d'après le programme de l'établissement"
+  },
+  {
+   "id": "S-MO-10",
+   "subject": "Sciences appliquées",
+   "domain": "Énergie et électricité",
+   "chapter": "Modulation de l'énergie électrique",
+   "title": "Redressement commandé à thyristors",
+   "year": 2,
+   "status": "Non développé",
+   "skills": "Décrire l'amorçage d'un thyristor ; relier angle de retard et valeur moyenne ; fonctionnement en onduleur assisté",
+   "formulas": "Pont complet mono : ⟨u⟩ = (2V√2/π) cos α ; tri : ⟨u⟩ = (3U√2/π) cos α",
+   "prerequisites": [
+    "S-MO-03"
+   ],
+   "reference": "Programme de l'établissement (transmis par l'étudiant le 08/12/2026)",
+   "inventoryChecked": true,
+   "remark": "Ajouté d'après le programme de l'établissement"
+  },
+  {
+   "id": "S-MO-11",
+   "subject": "Sciences appliquées",
+   "domain": "Énergie et électricité",
+   "chapter": "Modulation de l'énergie électrique",
+   "title": "Onduleurs : pleine onde et MLI",
+   "year": 2,
+   "status": "Non développé",
+   "skills": "Décrire un onduleur en pont ; tracer la tension pleine onde ; principe de la MLI ; fondamental et harmoniques",
+   "formulas": "Pleine onde : U = E ; fondamental U₁ = 4E/(π√2)",
+   "prerequisites": [
+    "S-MO-03",
+    "M-SF-03"
+   ],
+   "reference": "Programme de l'établissement (transmis par l'étudiant le 08/12/2026)",
+   "inventoryChecked": true,
+   "remark": "Ajouté d'après le programme de l'établissement"
+  },
+  {
+   "id": "S-MO-12",
+   "subject": "Sciences appliquées",
+   "domain": "Énergie et électricité",
+   "chapter": "Modulation de l'énergie électrique",
+   "title": "Gradateurs",
+   "year": 2,
+   "status": "Non développé",
+   "skills": "Décrire un gradateur à angle de phase et à trains d'ondes ; calculer la puissance transmise",
+   "formulas": "Trains d'ondes : P = (n_on/n) P_max",
+   "prerequisites": [
+    "S-MO-02"
+   ],
+   "reference": "Programme de l'établissement (transmis par l'étudiant le 08/12/2026)",
+   "inventoryChecked": true,
+   "remark": "Ajouté d'après le programme de l'établissement"
+  },
+  {
    "id": "S-ME-01",
    "subject": "Sciences appliquées",
    "domain": "Énergie et mécanique",
@@ -2636,6 +2846,23 @@
    "remark": ""
   },
   {
+   "id": "S-CH-04",
+   "subject": "Sciences appliquées",
+   "domain": "Énergie et chimie",
+   "chapter": "Corrosion",
+   "title": "Corrosion des métaux et protections",
+   "year": 2,
+   "status": "Non développé",
+   "skills": "Interpréter la corrosion comme une oxydation ; corrosion galvanique entre deux métaux ; protections : peinture, galvanisation, anode sacrificielle, courant imposé",
+   "formulas": "Fe → Fe²⁺ + 2e⁻ ; le métal le plus réducteur est corrodé",
+   "prerequisites": [
+    "S-CH-01"
+   ],
+   "reference": "Programme de l'établissement (transmis par l'étudiant le 08/12/2026)",
+   "inventoryChecked": true,
+   "remark": "Ajouté d'après le programme de l'établissement"
+  },
+  {
    "id": "S-RA-01",
    "subject": "Sciences appliquées",
    "domain": "Énergie et rayonnement",
@@ -2845,6 +3072,24 @@
    "reference": "Référentiel BTS ET (arrêté du 21/02/2020 mod.), programme de physique-chimie – Les convertisseurs électromécaniques",
    "inventoryChecked": true,
    "remark": ""
+  },
+  {
+   "id": "S-CV-07",
+   "subject": "Sciences appliquées",
+   "domain": "Convertisseurs électromécaniques",
+   "chapter": "Machine synchrone",
+   "title": "Machine synchrone : alternateur et moteur",
+   "year": 2,
+   "status": "Non développé",
+   "skills": "Relier vitesse, fréquence et pôles ; modèle de Behn-Eschenburg ; diagramme de Fresnel ; rôle de l'excitation ; moteur synchrone à aimants",
+   "formulas": "n = 60f/p ; V = E − jXI ; P = 3VI cos φ",
+   "prerequisites": [
+    "S-CV-01",
+    "S-EL-09"
+   ],
+   "reference": "Programme de l'établissement (transmis par l'étudiant le 08/12/2026)",
+   "inventoryChecked": true,
+   "remark": "Ajouté d'après le programme de l'établissement"
   },
   {
    "id": "S-PR-01",

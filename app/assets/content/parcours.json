@@ -1,5 +1,5 @@
 {
-  "note": "Répartition par défaut des notions sans année officielle (physique-chimie, compétences transversales). Proposition à valider : modifiable dans Réglages > Répartition.",
+  "note": "Répartition par défaut des notions sans année officielle, alignée sur le programme de l'établissement (1re : électricité, réseaux, transitoires, mécanique, thermique, rayonnement ; 2e : convertisseurs, machines, systèmes linéaires, qualité de l'énergie, batteries, corrosion). Modifiable dans Réglages > Répartition.",
   "defaults": {
     "Compétences mathématiques transversales": 1,
     "Démarche expérimentale": 1,
@@ -15,10 +15,11 @@
     "Énergie et électricité / Lignes de distribution": 2,
     "Énergie et électricité / Qualité de l'énergie électrique": 2,
     "Énergie et mécanique": 1,
-    "Énergie et chimie": 1,
+    "Énergie et chimie": 2,
     "Énergie et rayonnement": 1,
     "Comportement dynamique des systèmes linéaires": 2,
     "Convertisseurs électromécaniques": 2,
-    "Maîtrise des procédés": 2
+    "Maîtrise des procédés": 2,
+    "Énergie et électricité / Régimes transitoires": 1
   }
 }

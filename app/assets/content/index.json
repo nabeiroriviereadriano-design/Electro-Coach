@@ -6,6 +6,7 @@
   "packs/maths-vectoriel-fonctions.json",
   "packs/maths-fourier-integrales-equadiff.json",
   "packs/maths-probabilites-algorithmique.json",
+  "packs/maths-programme-etablissement.json",
   "packs/problemes-2e-annee.json",
   "packs/sciences-demarche-incertitudes.json",
   "packs/sciences-energie.json",
@@ -14,6 +15,7 @@
   "packs/sciences-qualite-machines.json",
   "packs/sciences-mecanique.json",
   "packs/sciences-chimie-rayonnement.json",
-  "packs/sciences-dynamique-procedes.json"
+  "packs/sciences-dynamique-procedes.json",
+  "packs/sciences-programme-etablissement.json"
  ]
 }

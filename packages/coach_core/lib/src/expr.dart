@@ -362,7 +362,7 @@ class _Tok {
 Expr parseExpr(String src, {bool userInput = false}) {
   if (userInput) src = normalizeUserInput(src);
   final toks = _tokenize(src, userInput);
-  final p = _Parser(toks);
+  final p = _Parser(toks, user: userInput);
   final e = p.parseTop();
   if (p.peek.t != _T.end) throw ExprError('Symbole inattendu : « ${p.peek.s} »');
   return e;
@@ -371,8 +371,8 @@ Expr parseExpr(String src, {bool userInput = false}) {
 const _sup = {'⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-', '⁺': '+'};
 
 /// Réécrit les écritures courantes d'un étudiant en syntaxe d'expression :
-/// exposants (10⁻³ → 10^(-3)), « 4,7x10^3 » ou « 4,7 X 10^3 » (× écrit avec x),
-/// angle polaire sans unité (5∠30 → 5∠30°, en degrés comme en BTS).
+/// exposants (10⁻³ → 10^(-3)), « 4,7x10^3 » ou « 4,7 X 10^3 » (× écrit avec x).
+/// L'angle polaire sans unité (5∠30) est lu en degrés par l'analyseur.
 String normalizeUserInput(String src) {
   var s = src.trim();
   // exposants en exposant typographique
@@ -380,17 +380,6 @@ String normalizeUserInput(String src) {
   // « x » ou « X » utilisé comme signe multiplier entre deux nombres
   s = s.replaceAllMapped(RegExp(r'(\d|\))\s*[xX]\s*(?=\d|\()'), (m) => '${m.group(1)}*');
   // « 2 pi », « 2π » ok ; « Ans » reste une variable
-  // angle polaire sans unité : degrés par défaut
-  final k = s.indexOf('∠');
-  if (k >= 0) {
-    final rhs = s.substring(k + 1);
-    final r = rhs.trim();
-    if (r.endsWith('rad')) {
-      s = '${s.substring(0, k + 1)}(${r.substring(0, r.length - 3).trim()})';
-    } else if (!rhs.contains('°') && !rhs.contains('pi') && !rhs.contains('π')) {
-      s = '${s.substring(0, k + 1)}($r)°';
-    }
-  }
   return s;
 }
 
@@ -514,8 +503,11 @@ List<_Tok> _tokenize(String src, bool user) {
 }
 
 class _Parser {
-  _Parser(this.toks);
+  _Parser(this.toks, {this.user = false});
   final List<_Tok> toks;
+
+  /// Saisie d'étudiant : angle polaire sans unité lu en degrés.
+  final bool user;
   var i = 0;
 
   _Tok get peek => toks[i];
@@ -523,15 +515,27 @@ class _Parser {
 
   bool _isOp(String s) => peek.t == _T.op && peek.s == s;
 
-  Expr parseTop() {
-    var a = parseAdd();
-    if (_isOp('∠')) {
+  Expr parseTop() => parseAdd();
+
+  static bool _hasDegree(Expr e) {
+    if (e is _Neg) return _hasDegree(e.a);
+    return e is _Bin && e.op == '*' && e.b is _Num && ((e.b as _Num).v.re - math.pi / 180).abs() < 1e-15;
+  }
+
+  /// Angle après ∠ : nombre signé, parenthèse, avec « ° » ou « rad » facultatif.
+  Expr parseAngle() {
+    var a = parseUnary();
+    if (peek.t == _T.ident && peek.s == 'rad') {
       next();
-      final b = parseAdd();
-      a = _Bin('∠', a, b);
+      return a;
+    }
+    if (user && !_hasDegree(a) && !a.variables.any((v) => v == 'pi' || v == 'π') && !_mentionsPi(a)) {
+      a = _Bin('*', a, _Num(const Complex(math.pi / 180)));
     }
     return a;
   }
+
+  static bool _mentionsPi(Expr e) => e.tex().contains(r'\pi');
 
   Expr parseAdd() {
     var a = parseMul();
@@ -586,6 +590,11 @@ class _Parser {
     while (_isOp('°')) {
       next();
       e = _Bin('*', e, _Num(const Complex(math.pi / 180)));
+    }
+    // forme polaire : module ∠ angle (le ∠ s'applique au seul terme qui précède)
+    if (_isOp('∠')) {
+      next();
+      e = _Bin('∠', e, parseAngle());
     }
     return e;
   }

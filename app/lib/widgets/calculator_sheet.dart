@@ -88,9 +88,9 @@ class _CalculatorPanelState extends State<CalculatorPanel> {
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
           Row(children: [
-            const Text('Calculatrice', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
-            const Spacer(),
+            const Expanded(child: Text('Calculatrice', overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 17, fontWeight: FontWeight.w600))),
             SegmentedButton<bool>(
+              style: const ButtonStyle(visualDensity: VisualDensity.compact, tapTargetSize: MaterialTapTargetSize.shrinkWrap),
               segments: const [ButtonSegment(value: true, label: Text('DEG')), ButtonSegment(value: false, label: Text('RAD'))],
               selected: {c.degrees},
               showSelectedIcon: false,

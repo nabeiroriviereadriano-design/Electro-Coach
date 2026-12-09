@@ -1,0 +1,4049 @@
+{
+ "id": "maths-complements-2",
+ "courses": [],
+ "examples": [],
+ "exercises": [
+  {
+   "id": "X-FV-01-c",
+   "notions": [
+    "M-FV-01"
+   ],
+   "title": "Valeurs de fonctions usuelles",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "x": {
+     "unit": "",
+     "values": [
+      0.5,
+      2,
+      4,
+      9
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On prend $x = [[x]]$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$\\ln x$ ?",
+     "answer": "ln(x)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "$e^{-x}$ ?",
+     "answer": "exp(-x)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "numeric",
+     "prompt": "$\\sqrt x$ ?",
+     "answer": "sqrt(x)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Calculatrice : ln, eˣ, √.",
+   "method": "Évaluer chaque fonction.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\ln [[x]] \\approx$ [[=ln(x):3]], $e^{-[[x]]} \\approx$ [[=exp(-x):3]], $\\sqrt{[[x]]} \\approx$ [[=sqrt(x):3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-FV-01-d",
+   "notions": [
+    "M-FV-01"
+   ],
+   "title": "Sommet d'une parabole",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      -2,
+      -1,
+      1,
+      3
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      4,
+      -6,
+      8
+     ]
+    },
+    "c": {
+     "unit": "",
+     "values": [
+      1,
+      5,
+      -3
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$f(x) = [[a]]x^2 + ([[b]])x + ([[c]])$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Abscisse du sommet ?",
+     "answer": "-b/(2*a)",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Ordonnée du sommet ?",
+     "answer": "c - b^2/(4*a)",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "choice",
+     "prompt": "Le sommet est un :",
+     "choices": [
+      "extremum",
+      "point d'inflexion",
+      "zéro"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "x = −b/(2a).",
+   "method": "Forme canonique.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$x_S = [[=-b/(2*a):3]]$, $y_S = [[=c-b^2/(4*a):3]]$ (maximum si a < 0, minimum si a > 0)."
+    }
+   ]
+  },
+  {
+   "id": "X-FV-01-e",
+   "notions": [
+    "M-FV-01"
+   ],
+   "title": "Équations avec ln et exp",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "k": {
+     "unit": "",
+     "values": [
+      2,
+      5,
+      10,
+      0.5
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Résoudre les équations suivantes."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$e^x = [[k]]$ : $x$ ?",
+     "answer": "ln(k)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "$\\ln x = [[k]]$ : $x$ ?",
+     "answer": "exp(k)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "ln et exp sont réciproques.",
+   "method": "Appliquer ln ou exp aux deux membres.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$x = \\ln [[k]] \\approx$ [[=ln(k):3]] ; $x = e^{[[k]]} \\approx$ [[=exp(k):3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-FV-02-c",
+   "notions": [
+    "M-FV-02"
+   ],
+   "title": "Capteur de température 0-10 V",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "tmin": {
+     "unit": "",
+     "values": [
+      -20,
+      0
+     ]
+    },
+    "tmax": {
+     "unit": "",
+     "values": [
+      100,
+      150,
+      200
+     ]
+    },
+    "u": {
+     "unit": "",
+     "values": [
+      2.5,
+      4,
+      7.5
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un transmetteur délivre 0 V à [[tmin]] °C et 10 V à [[tmax]] °C (loi affine). On mesure [[u]] V."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Pente (°C/V) ?",
+     "answer": "(tmax - tmin)/10",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Température mesurée (°C) ?",
+     "answer": "tmin + u*(tmax - tmin)/10",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "θ = θmin + u × (θmax − θmin)/10.",
+   "method": "Fonction affine passant par deux points.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Pente [[=(tmax-tmin)/10]] °C/V ; $\\theta = [[=tmin+u*(tmax-tmin)/10]]$ °C."
+    }
+   ]
+  },
+  {
+   "id": "X-FV-02-d",
+   "notions": [
+    "M-FV-02"
+   ],
+   "title": "Droite par deux points",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "x1": {
+     "unit": "",
+     "values": [
+      0,
+      1,
+      2
+     ]
+    },
+    "y1": {
+     "unit": "",
+     "values": [
+      3,
+      -1,
+      5
+     ]
+    },
+    "x2": {
+     "unit": "",
+     "values": [
+      4,
+      5,
+      6
+     ]
+    },
+    "y2": {
+     "unit": "",
+     "values": [
+      11,
+      7,
+      -3
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une droite passe par $([[x1]] ; [[y1]])$ et $([[x2]] ; [[y2]])$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Coefficient directeur ?",
+     "answer": "(y2 - y1)/(x2 - x1)",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Ordonnée à l'origine ?",
+     "answer": "y1 - x1*(y2 - y1)/(x2 - x1)",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "a = Δy/Δx.",
+   "method": "Puis b = y₁ − a x₁.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$a = [[=(y2-y1)/(x2-x1):3]]$, $b = [[=y1-x1*(y2-y1)/(x2-x1):3]]$."
+    }
+   ]
+  },
+  {
+   "id": "X-FV-02-e",
+   "notions": [
+    "M-FV-02"
+   ],
+   "title": "Corriger un capteur décalé",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "o": {
+     "unit": "",
+     "values": [
+      0.2,
+      -0.3,
+      0.5
+     ]
+    },
+    "g": {
+     "unit": "",
+     "values": [
+      0.98,
+      1.02,
+      1.05
+     ]
+    },
+    "m": {
+     "unit": "",
+     "values": [
+      5,
+      12,
+      20
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un capteur affiche $m = [[g]]x + ([[o]])$ où $x$ est la vraie valeur. Il affiche [[m]]."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Vraie valeur $x$ ?",
+     "answer": "(m - o)/g",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Offset (valeur affichée pour $x = 0$) ?",
+     "answer": "o",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    }
+   ],
+   "hint": "Inverser la fonction affine.",
+   "method": "x = (m − o)/g.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$x = \\dfrac{[[m]] - ([[o]])}{[[g]]} \\approx$ [[=(m-o)/g:4]]."
+    }
+   ]
+  },
+  {
+   "id": "X-FV-03-c",
+   "notions": [
+    "M-FV-03"
+   ],
+   "title": "Rapport de puissances en dB",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "r": {
+     "unit": "",
+     "values": [
+      2,
+      10,
+      100,
+      0.5,
+      0.01
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Le rapport de puissances $P_2/P_1$ vaut [[r]]."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Gain en dB ($10\\log$) ?",
+     "answer": "10*log(r)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "G = 10 log(P₂/P₁).",
+   "method": "Logarithme décimal.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$G = 10\\log [[r]] \\approx$ [[=10*log(r):3]] dB."
+    }
+   ]
+  },
+  {
+   "id": "X-FV-03-d",
+   "notions": [
+    "M-FV-03"
+   ],
+   "title": "Du dB au rapport",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "G": {
+     "unit": "",
+     "values": [
+      -20,
+      -3,
+      6,
+      20,
+      40
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un amplificateur a un gain en tension de [[G]] dB ($G = 20\\log(U_2/U_1)$)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Rapport $U_2/U_1$ ?",
+     "answer": "10^(G/20)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "U₂/U₁ = 10^(G/20).",
+   "method": "Inverse du logarithme décimal.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$U_2/U_1 = 10^{[[G]]/20} \\approx$ [[=10^(G/20):3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-FV-03-e",
+   "notions": [
+    "M-FV-03"
+   ],
+   "title": "Décades",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "f1": {
+     "unit": "",
+     "values": [
+      10,
+      50,
+      100
+     ]
+    },
+    "n": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Sur un axe logarithmique, on part de [[f1]] Hz et on avance de [[n]] décade(s)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Fréquence atteinte (Hz) ?",
+     "answer": "f1*10^n",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 6
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "log de cette fréquence ?",
+     "answer": "log(f1) + n",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "Une décade = ×10.",
+   "method": "log(f × 10ⁿ) = log f + n.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$f = [[f1]] \\times 10^{[[n]]} = [[=f1*10^n]]$ Hz."
+    }
+   ]
+  },
+  {
+   "id": "X-FV-04-c",
+   "notions": [
+    "M-FV-04"
+   ],
+   "title": "Dérivée d'une composée",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      2,
+      3,
+      5
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      1,
+      -2,
+      4
+     ]
+    },
+    "x": {
+     "unit": "",
+     "values": [
+      0,
+      1,
+      2
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$f(x) = ([[a]]x + ([[b]]))^3$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$f'([[x]])$ ?",
+     "answer": "3*a*(a*x + b)^2",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "(uⁿ)' = n u' uⁿ⁻¹.",
+   "method": "Formule de dérivation d'une puissance.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$f'(x) = 3 \\times [[a]] \\times ([[a]]x + ([[b]]))^2$, soit [[=3*a*(a*x+b)^2]] en $x = [[x]]$."
+    }
+   ]
+  },
+  {
+   "id": "X-FV-04-d",
+   "notions": [
+    "M-FV-04"
+   ],
+   "title": "Dérivée de ln u",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      4
+     ]
+    },
+    "c": {
+     "unit": "",
+     "values": [
+      1,
+      3,
+      5
+     ]
+    },
+    "x": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$f(x) = \\ln([[a]]x^2 + [[c]])$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$f'([[x]])$ ?",
+     "answer": "2*a*x/(a*x^2 + c)",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "(ln u)' = u'/u.",
+   "method": "u = ax² + c, u' = 2ax.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$f'(x) = \\dfrac{2 \\times [[a]]x}{[[a]]x^2 + [[c]]}$, soit [[=2*a*x/(a*x^2+c):3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-FV-04-e",
+   "notions": [
+    "M-FV-04"
+   ],
+   "title": "Courant de charge",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "E": {
+     "unit": "",
+     "values": [
+      12,
+      24,
+      48
+     ]
+    },
+    "tau": {
+     "unit": "",
+     "values": [
+      0.5,
+      1,
+      2
+     ]
+    },
+    "t": {
+     "unit": "",
+     "values": [
+      0,
+      1
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$u(t) = [[E]](1 - e^{-t/[[tau]]})$ ; le courant est proportionnel à $u'(t)$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$u'([[t]])$ (V/s) ?",
+     "answer": "E/tau*exp(-t/tau)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "(e^(kt))' = k e^(kt).",
+   "method": "Dériver le terme exponentiel.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$u'(t) = \\dfrac{[[E]]}{[[tau]]}e^{-t/[[tau]]}$, soit [[=E/tau*exp(-t/tau):3]] V/s."
+    }
+   ]
+  },
+  {
+   "id": "X-FV-05-c",
+   "notions": [
+    "M-FV-05"
+   ],
+   "title": "Maximum d'une puissance",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "E": {
+     "unit": "",
+     "values": [
+      12,
+      24
+     ]
+    },
+    "r": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      4
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un générateur ($E =$ [[E]] V, $r =$ [[r]] Ω) alimente $R$ : $P(R) = \\dfrac{E^2 R}{(R + r)^2}$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur de R qui rend P maximale (Ω) ?",
+     "answer": "r",
+     "unit": "Ω",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Puissance maximale (W) ?",
+     "answer": "E^2/(4*r)",
+     "unit": "W",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "P'(R) s'annule pour R = r.",
+   "method": "Étude du signe de la dérivée.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P'(R) = E^2\\dfrac{r - R}{(R + r)^3}$ s'annule en $R = r$ ; $P_{max} = E^2/(4r) = [[=E^2/(4*r)]]$ W."
+    }
+   ]
+  },
+  {
+   "id": "X-FV-05-d",
+   "notions": [
+    "M-FV-05"
+   ],
+   "title": "Sens de variation",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      -12,
+      -6,
+      9
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$f(x) = x^3 + [[a]]x^2 + ([[b]])x$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$f'(1)$ ?",
+     "answer": "3 + 2*a + b",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "$f$ est-elle croissante au voisinage de 1 ?",
+     "choices": [
+      "Oui",
+      "Non"
+     ],
+     "correct": 0,
+     "correctExpr": "1 - (gt(3 + 2*a + b, 0))"
+    }
+   ],
+   "hint": "f croissante là où f' > 0.",
+   "method": "Signe de la dérivée.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$f'(x) = 3x^2 + [[=2*a]]x + ([[b]])$, $f'(1) = [[=3+2*a+b]]$."
+    }
+   ]
+  },
+  {
+   "id": "X-FV-05-e",
+   "notions": [
+    "M-FV-05"
+   ],
+   "title": "Rendement maximal",
+   "difficulty": 3,
+   "validated": false,
+   "params": {
+    "P0": {
+     "unit": "",
+     "values": [
+      200,
+      300
+     ]
+    },
+    "k": {
+     "unit": "",
+     "values": [
+      0.02,
+      0.05
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Le rendement d'un transformateur en fonction de la puissance fournie $x$ (W) est $\\eta(x) = \\dfrac{x}{x + [[P0]] + [[k]]\\times10^{-3}x^2}$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Puissance x pour laquelle η est maximal (W) ?",
+     "answer": "sqrt(P0/(k*1e-3))",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Le rendement est maximal quand pertes fer = pertes cuivre.",
+   "method": "Annuler la dérivée : P₀ = k x².",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$x = \\sqrt{[[P0]]/([[k]] \\times 10^{-3})} \\approx$ [[=sqrt(P0/(k*1e-3)):3]] W."
+    }
+   ]
+  },
+  {
+   "id": "X-FV-06-c",
+   "notions": [
+    "M-FV-06"
+   ],
+   "title": "Balayage",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "k": {
+     "unit": "",
+     "values": [
+      2,
+      3,
+      5,
+      7
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On cherche $x > 0$ tel que $x^2 = [[k]]$ par balayage avec un pas de 0,1."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Plus grande valeur du balayage telle que $x^2 < [[k]]$ ?",
+     "answer": "round(sqrt(k) - 0.05, 1)",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Valeur exacte ?",
+     "answer": "sqrt(k)",
+     "unit": "",
+     "tolerance": 0.002,
+     "sig": 4
+    }
+   ],
+   "hint": "Teste 1 ; 1,1 ; 1,2 …",
+   "method": "Encadrer la solution entre deux valeurs successives.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\sqrt{[[k]]} \\approx$ [[=sqrt(k):4]], encadré au dixième par [[=round(sqrt(k)-0.05,1)]] et [[=round(sqrt(k)-0.05,1)+0.1]]."
+    }
+   ]
+  },
+  {
+   "id": "X-FV-06-d",
+   "notions": [
+    "M-FV-06"
+   ],
+   "title": "Une itération de Newton",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "k": {
+     "unit": "",
+     "values": [
+      2,
+      5,
+      10
+     ]
+    },
+    "x0": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Newton pour $f(x) = x^2 - [[k]]$ : $x_{n+1} = x_n - \\dfrac{f(x_n)}{f'(x_n)}$, avec $x_0 = [[x0]]$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$x_1$ ?",
+     "answer": "x0 - (x0^2 - k)/(2*x0)",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "f'(x) = 2x.",
+   "method": "Appliquer la formule une fois.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$x_1 = [[x0]] - \\dfrac{[[=x0^2-k]]}{[[=2*x0]]} \\approx$ [[=x0-(x0^2-k)/(2*x0):4]]."
+    }
+   ]
+  },
+  {
+   "id": "X-FV-06-e",
+   "notions": [
+    "M-FV-06"
+   ],
+   "title": "Nombre d'étapes de dichotomie",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "L": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      4
+     ]
+    },
+    "p": {
+     "unit": "",
+     "values": [
+      0.01,
+      0.001
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On part d'un intervalle de longueur [[L]] et on veut une précision de [[p]]."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Longueur après 10 étapes ?",
+     "answer": "L/2^10",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Nombre minimal d'étapes pour atteindre la précision ?",
+     "answer": "round(ln(L/p)/ln(2) + 0.4999)",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    }
+   ],
+   "hint": "Chaque étape divise la longueur par 2.",
+   "method": "L/2ⁿ ≤ p ⇔ n ≥ log₂(L/p).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Après n étapes : $L/2^n$ ; il faut $n \\geq \\log_2([[L]]/[[p]])$, soit [[=round(ln(L/p)/ln(2)+0.4999)]] étapes."
+    }
+   ]
+  },
+  {
+   "id": "X-FV-07-c",
+   "notions": [
+    "M-FV-07"
+   ],
+   "title": "Asymptote horizontale",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      2,
+      3,
+      5
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      1,
+      4
+     ]
+    },
+    "c": {
+     "unit": "",
+     "values": [
+      1,
+      2
+     ]
+    },
+    "d": {
+     "unit": "",
+     "values": [
+      3,
+      5
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$f(x) = \\dfrac{[[a]]x + [[b]]}{[[c]]x + [[d]]}$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Asymptote horizontale $y = $ ?",
+     "answer": "a/c",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Asymptote verticale $x = $ ?",
+     "answer": "-d/c",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "En l'infini, seuls les termes de plus haut degré comptent.",
+   "method": "Limite en ±∞ et valeur interdite.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$y = [[a]]/[[c]]$ et $x = -[[d]]/[[c]]$."
+    }
+   ]
+  },
+  {
+   "id": "X-FV-07-d",
+   "notions": [
+    "M-FV-07"
+   ],
+   "title": "Asymptote oblique",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      2,
+      3
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      1,
+      -4
+     ]
+    },
+    "c": {
+     "unit": "",
+     "values": [
+      1,
+      5
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$f(x) = [[a]]x + ([[b]]) + \\dfrac{[[c]]}{x}$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Coefficient directeur de l'asymptote oblique ?",
+     "answer": "a",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Ordonnée à l'origine de l'asymptote ?",
+     "answer": "b",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "numeric",
+     "prompt": "Écart $f(x) - (ax + b)$ pour $x = 100$ ?",
+     "answer": "c/100",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "c/x → 0 en l'infini.",
+   "method": "Identifier la partie affine.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Asymptote $y = [[a]]x + ([[b]])$ ; écart $[[c]]/x$."
+    }
+   ]
+  },
+  {
+   "id": "X-FV-07-e",
+   "notions": [
+    "M-FV-07"
+   ],
+   "title": "Température finale",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "t0": {
+     "unit": "",
+     "values": [
+      20,
+      25
+     ]
+    },
+    "dt": {
+     "unit": "",
+     "values": [
+      40,
+      60,
+      80
+     ]
+    },
+    "tau": {
+     "unit": "",
+     "values": [
+      10,
+      20
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$\\theta(t) = [[t0]] + [[dt]](1 - e^{-t/[[tau]]})$ (t en min)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Limite de θ quand t → +∞ (°C) ?",
+     "answer": "t0 + dt",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "La courbe admet :",
+     "choices": [
+      "une asymptote horizontale",
+      "une asymptote verticale",
+      "une asymptote oblique"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "e^(−t/τ) → 0.",
+   "method": "Limite en +∞.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\theta \\to [[=t0+dt]]$ °C : asymptote horizontale (régime permanent)."
+    }
+   ]
+  },
+  {
+   "id": "X-FV-08-c",
+   "notions": [
+    "M-FV-08"
+   ],
+   "title": "Limites usuelles",
+   "difficulty": 1,
+   "validated": false,
+   "params": {},
+   "vars": {},
+   "constraints": [],
+   "statement": [],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "$\\lim_{x\\to+\\infty} \\dfrac{\\ln x}{x}$ :",
+     "choices": [
+      "0",
+      "+∞",
+      "1"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "$\\lim_{x\\to+\\infty} x e^{-x}$ :",
+     "choices": [
+      "0",
+      "+∞",
+      "−∞"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q3",
+     "kind": "choice",
+     "prompt": "$\\lim_{x\\to 0^+} \\ln x$ :",
+     "choices": [
+      "−∞",
+      "0",
+      "1"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "L'exponentielle l'emporte sur les puissances, qui l'emportent sur ln.",
+   "method": "Croissances comparées.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "0 ; 0 ; −∞."
+    }
+   ]
+  },
+  {
+   "id": "X-FV-08-d",
+   "notions": [
+    "M-FV-08"
+   ],
+   "title": "Limite d'un polynôme",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      -2,
+      -1,
+      3
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      5,
+      -7
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$f(x) = [[a]]x^3 + ([[b]])x^2 + 1$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "$\\lim_{x\\to+\\infty} f(x)$ :",
+     "choices": [
+      "+∞",
+      "−∞",
+      "0"
+     ],
+     "correct": 0,
+     "correctExpr": "lt(a, 0)"
+    }
+   ],
+   "hint": "Terme de plus haut degré.",
+   "method": "Le signe de a décide.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Même limite que $[[a]]x^3$."
+    }
+   ]
+  },
+  {
+   "id": "X-FV-08-e",
+   "notions": [
+    "M-FV-08"
+   ],
+   "title": "Limite d'une composée",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "k": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$f(x) = e^{-[[k]]/x}$ pour $x > 0$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$\\lim_{x\\to+\\infty} f(x)$ ?",
+     "answer": "1",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "$\\lim_{x\\to 0^+} f(x)$ ?",
+     "answer": "0",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    }
+   ],
+   "hint": "−k/x → 0 en +∞ et → −∞ en 0⁺.",
+   "method": "Limite de u puis de eᵘ.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "En +∞ : $e^0 = 1$ ; en 0⁺ : $e^{-\\infty} = 0$."
+    }
+   ]
+  },
+  {
+   "id": "X-FV-09-c",
+   "notions": [
+    "M-FV-09"
+   ],
+   "title": "Gain d'un filtre en basse fréquence",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "K": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      5
+     ]
+    },
+    "tau": {
+     "unit": "",
+     "values": [
+      0.001,
+      0.01
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$\\underline H(j\\omega) = \\dfrac{[[K]]}{1 + j\\omega \\times [[tau]]}$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Limite de $|\\underline H|$ quand ω → 0 ?",
+     "answer": "K",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Limite quand ω → +∞ ?",
+     "answer": "0",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    }
+   ],
+   "hint": "ω → 0 : dénominateur → 1.",
+   "method": "Limites d'une fraction rationnelle en ω.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$[[K]]$ en basse fréquence, 0 en haute fréquence : passe-bas."
+    }
+   ]
+  },
+  {
+   "id": "X-FV-09-d",
+   "notions": [
+    "M-FV-09"
+   ],
+   "title": "Passe-haut",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "tau": {
+     "unit": "",
+     "values": [
+      0.001,
+      0.01
+     ]
+    },
+    "w": {
+     "unit": "",
+     "values": [
+      10,
+      100,
+      1000
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$\\underline H(j\\omega) = \\dfrac{j\\omega \\times [[tau]]}{1 + j\\omega \\times [[tau]]}$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$|\\underline H|$ pour ω = [[w]] rad/s ?",
+     "answer": "w*tau/sqrt(1 + (w*tau)^2)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Ce filtre est :",
+     "choices": [
+      "un passe-haut",
+      "un passe-bas",
+      "un coupe-bande"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "|jx/(1 + jx)| = x/√(1 + x²).",
+   "method": "Module d'une fraction de complexes.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$|\\underline H| \\approx$ [[=w*tau/sqrt(1+(w*tau)^2):3]] ; tend vers 1 en haute fréquence."
+    }
+   ]
+  },
+  {
+   "id": "X-FV-09-e",
+   "notions": [
+    "M-FV-09"
+   ],
+   "title": "Fraction rationnelle complexe",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "R": {
+     "unit": "",
+     "values": [
+      10,
+      50
+     ]
+    },
+    "L": {
+     "unit": "",
+     "values": [
+      0.1,
+      0.5
+     ]
+    },
+    "w": {
+     "unit": "",
+     "values": [
+      100,
+      314
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Impédance d'une bobine réelle en parallèle avec R : $\\underline Z = \\dfrac{jL\\omega R}{R + jL\\omega}$ ($R =$ [[R]] Ω, $L =$ [[L]] H, ω = [[w]] rad/s)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "complex",
+     "prompt": "$\\underline Z$ ?",
+     "answer": "j*L*w*R/(R + j*L*w)",
+     "tolerance": 0.01,
+     "sig": 3,
+     "polar": false
+    }
+   ],
+   "hint": "Multiplier par le conjugué.",
+   "method": "Calcul complexe.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\underline Z \\approx$ [[=j*L*w*R/(R+j*L*w):3]] Ω."
+    }
+   ]
+  },
+  {
+   "id": "X-DL-01-c",
+   "notions": [
+    "M-FV-X1"
+   ],
+   "title": "Tangente par DL",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$f(x) = e^{[[a]]x}$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Coefficient de $x$ dans le DL d'ordre 1 en 0 ?",
+     "answer": "a",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Coefficient de $x^2$ dans le DL d'ordre 2 ?",
+     "answer": "a^2/2",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "e^u ≈ 1 + u + u²/2 avec u = ax.",
+   "method": "Substitution dans le DL de eˣ.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$e^{[[a]]x} \\approx 1 + [[a]]x + [[=a^2/2]]x^2$ ; tangente $y = 1 + [[a]]x$."
+    }
+   ]
+  },
+  {
+   "id": "X-DL-01-d",
+   "notions": [
+    "M-FV-X1"
+   ],
+   "title": "Approximation de racine",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "x": {
+     "unit": "",
+     "values": [
+      0.02,
+      0.05,
+      0.1
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On approche $\\sqrt{1 + x}$ par $1 + x/2$ pour $x = [[x]]$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur approchée ?",
+     "answer": "1 + x/2",
+     "unit": "",
+     "tolerance": 0.0001,
+     "sig": 6
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Erreur relative (%) ?",
+     "answer": "100*abs(1 + x/2 - sqrt(1 + x))/sqrt(1 + x)",
+     "unit": "",
+     "tolerance": 0.05,
+     "sig": 3
+    }
+   ],
+   "hint": "L'erreur est de l'ordre de x²/8.",
+   "method": "Comparer avec la calculatrice.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "[[=1+x/2:6]] contre [[=sqrt(1+x):6]] (écart ≈ [[=100*abs(1+x/2-sqrt(1+x))/sqrt(1+x):2]] %)."
+    }
+   ]
+  },
+  {
+   "id": "X-DL-01-e",
+   "notions": [
+    "M-FV-X1"
+   ],
+   "title": "Petits angles",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "d": {
+     "unit": "",
+     "values": [
+      2,
+      5,
+      10
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Pour un angle de [[d]]°, on utilise $\\sin x \\approx x$ et $\\cos x \\approx 1 - x^2/2$ (x en radians)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "x (rad) ?",
+     "answer": "rad(d)",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 4
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Approximation de cos x ?",
+     "answer": "1 - rad(d)^2/2",
+     "unit": "",
+     "tolerance": 0.0001,
+     "sig": 6
+    }
+   ],
+   "hint": "x = d × π/180.",
+   "method": "DL d'ordre 2.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$x \\approx$ [[=rad(d):4]] rad ; $\\cos x \\approx$ [[=1-rad(d)^2/2:6]] (exact : [[=cos(rad(d)):6]])."
+    }
+   ]
+  },
+  {
+   "id": "X-FM-01-c",
+   "notions": [
+    "M-FM-01"
+   ],
+   "title": "Angle d'une pente",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "h": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      5
+     ]
+    },
+    "l": {
+     "unit": "",
+     "values": [
+      10,
+      20,
+      50
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une rampe monte de [[h]] m sur [[l]] m à l'horizontale."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Angle de la pente (°) ?",
+     "answer": "deg(atan(h/l))",
+     "unit": "°",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "tan α = h/l.",
+   "method": "α = arctan(h/l).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\alpha = \\arctan([[h]]/[[l]]) \\approx$ [[=deg(atan(h/l)):3]]°."
+    }
+   ]
+  },
+  {
+   "id": "X-FM-01-d",
+   "notions": [
+    "M-FM-01"
+   ],
+   "title": "Facteur de puissance et tangente",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "P": {
+     "unit": "",
+     "values": [
+      1000,
+      5000
+     ]
+    },
+    "Q": {
+     "unit": "",
+     "values": [
+      500,
+      750,
+      2000
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une installation absorbe P = [[P]] W et Q = [[Q]] var."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "tan φ ?",
+     "answer": "Q/P",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "φ (°) ?",
+     "answer": "deg(atan(Q/P))",
+     "unit": "°",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "numeric",
+     "prompt": "cos φ ?",
+     "answer": "cos(atan(Q/P))",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "tan φ = Q/P.",
+   "method": "φ = arctan(Q/P).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\tan\\varphi = [[=Q/P:3]]$, $\\varphi \\approx$ [[=deg(atan(Q/P)):3]]°, $\\cos\\varphi \\approx$ [[=cos(atan(Q/P)):3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-FM-01-e",
+   "notions": [
+    "M-FM-01"
+   ],
+   "title": "Propriétés de arctan",
+   "difficulty": 1,
+   "validated": false,
+   "params": {},
+   "vars": {},
+   "constraints": [],
+   "statement": [],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "arctan est définie sur :",
+     "choices": [
+      "ℝ tout entier",
+      "[−1 ; 1]",
+      "]0 ; +∞["
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Ses valeurs sont comprises entre :",
+     "choices": [
+      "−π/2 et π/2",
+      "0 et π",
+      "−1 et 1"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q3",
+     "kind": "choice",
+     "prompt": "arctan(1) vaut :",
+     "choices": [
+      "π/4",
+      "π/2",
+      "1"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "tan(π/4) = 1.",
+   "method": "Propriétés de la fonction réciproque.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Définie sur ℝ, à valeurs dans ]−π/2 ; π/2[, arctan 1 = π/4."
+    }
+   ]
+  },
+  {
+   "id": "X-FM-02-c",
+   "notions": [
+    "M-FM-02"
+   ],
+   "title": "Période de sin(ωt + φ)",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "w": {
+     "unit": "",
+     "values": [
+      100,
+      314,
+      1000,
+      2000
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$u(t) = 10\\sin([[w]]t + 0{,}5)$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Période (s) ?",
+     "answer": "2*pi/w",
+     "unit": "s",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Fréquence (Hz) ?",
+     "answer": "w/(2*pi)",
+     "unit": "Hz",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "T = 2π/ω.",
+   "method": "Fonction x ↦ f(ax + b).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$T = 2\\pi/[[w]] \\approx$ [[=2*pi/w:3|s]] ; $f \\approx$ [[=w/(2*pi):3|Hz]]."
+    }
+   ]
+  },
+  {
+   "id": "X-FM-02-d",
+   "notions": [
+    "M-FM-02"
+   ],
+   "title": "Parité",
+   "difficulty": 1,
+   "validated": false,
+   "params": {},
+   "vars": {},
+   "constraints": [],
+   "statement": [],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "$t \\mapsto \\cos(3t)$ est :",
+     "choices": [
+      "paire",
+      "impaire",
+      "ni paire ni impaire"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "$t \\mapsto t^3 - t$ est :",
+     "choices": [
+      "impaire",
+      "paire",
+      "ni paire ni impaire"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q3",
+     "kind": "choice",
+     "prompt": "$t \\mapsto \\sin t + 1$ est :",
+     "choices": [
+      "ni paire ni impaire",
+      "paire",
+      "impaire"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Compare f(−t) à f(t) et à −f(t).",
+   "method": "Définitions de la parité.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "cos(3t) paire ; t³ − t impaire ; sin t + 1 ni l'un ni l'autre."
+    }
+   ]
+  },
+  {
+   "id": "X-FM-02-e",
+   "notions": [
+    "M-FM-02"
+   ],
+   "title": "Décalage d'un signal",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "f": {
+     "unit": "",
+     "values": [
+      50,
+      100
+     ]
+    },
+    "d": {
+     "unit": "",
+     "values": [
+      1,
+      2.5,
+      5
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un signal de fréquence [[f]] Hz est retardé de [[d]] ms."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Déphasage correspondant (°) ?",
+     "answer": "360*f*d/1000",
+     "unit": "°",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "φ = 360° × Δt/T.",
+   "method": "Δt rapporté à la période.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\varphi = 360 \\times [[f]] \\times [[d]] \\times 10^{-3} =$ [[=360*f*d/1000:3]]°."
+    }
+   ]
+  },
+  {
+   "id": "X-FM-03-c",
+   "notions": [
+    "M-FM-03"
+   ],
+   "title": "Dérivée d'une sinusoïde",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "A": {
+     "unit": "",
+     "values": [
+      10,
+      325
+     ]
+    },
+    "w": {
+     "unit": "",
+     "values": [
+      100,
+      314
+     ]
+    },
+    "t": {
+     "unit": "",
+     "values": [
+      0,
+      0.002
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$u(t) = [[A]]\\cos([[w]]t)$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$u'([[t]])$ ?",
+     "answer": "-A*w*sin(w*t)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "(cos ωt)' = −ω sin ωt.",
+   "method": "Dérivée d'une sinusoïde.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$u'(t) = -[[A]] \\times [[w]] \\sin([[w]]t)$, soit [[=-A*w*sin(w*t):3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-FM-03-d",
+   "notions": [
+    "M-FM-03"
+   ],
+   "title": "Dérivée de arctan",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    },
+    "x": {
+     "unit": "",
+     "values": [
+      0,
+      1,
+      2
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$f(x) = \\arctan([[a]]x)$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$f'([[x]])$ ?",
+     "answer": "a/(1 + (a*x)^2)",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "(arctan u)' = u'/(1 + u²).",
+   "method": "Composée.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$f'(x) = \\dfrac{[[a]]}{1 + ([[a]]x)^2}$, soit [[=a/(1+(a*x)^2):3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-FM-03-e",
+   "notions": [
+    "M-FM-03"
+   ],
+   "title": "Dérivée de tan",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "x": {
+     "unit": "",
+     "values": [
+      0,
+      0.5,
+      1
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$f(x) = \\tan x$ (x en radians)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$f'([[x]])$ ?",
+     "answer": "1 + tan(x)^2",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "tan' = 1 + tan² = 1/cos².",
+   "method": "Formule de dérivation.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$f'([[x]]) = 1 + \\tan^2 [[x]] \\approx$ [[=1+tan(x)^2:3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-FM-04-c",
+   "notions": [
+    "M-FM-04"
+   ],
+   "title": "Coefficients d'une décomposition",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      4,
+      5,
+      6
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [
+    "a != b"
+   ],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$\\dfrac{1}{(x + [[a]])(x + [[b]])} = \\dfrac{A}{x + [[a]]} + \\dfrac{B}{x + [[b]]}$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "A ?",
+     "answer": "1/(b - a)",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "B ?",
+     "answer": "1/(a - b)",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "Multiplie par (x + a) puis prends x = −a.",
+   "method": "Méthode des pôles.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$A = \\dfrac{1}{[[b]] - [[a]]}$, $B = -A$."
+    }
+   ]
+  },
+  {
+   "id": "X-FM-04-d",
+   "notions": [
+    "M-FM-04"
+   ],
+   "title": "Décomposition avec pôle nul",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "K": {
+     "unit": "",
+     "values": [
+      1,
+      5,
+      10
+     ]
+    },
+    "a": {
+     "unit": "",
+     "values": [
+      2,
+      4,
+      5
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$\\dfrac{[[K]]}{p(p + [[a]])} = \\dfrac{A}{p} + \\dfrac{B}{p + [[a]]}$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "A ?",
+     "answer": "K/a",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "B ?",
+     "answer": "-K/a",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "A = lim pF(p) quand p → 0.",
+   "method": "Pôles simples.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$A = [[K]]/[[a]]$, $B = -[[K]]/[[a]]$."
+    }
+   ]
+  },
+  {
+   "id": "X-FM-04-e",
+   "notions": [
+    "M-FM-04"
+   ],
+   "title": "Partie entière",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      1,
+      2
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      3,
+      5
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$\\dfrac{x^2 + [[b]]}{x + [[a]]} = x + C + \\dfrac{D}{x + [[a]]}$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "C ?",
+     "answer": "-a",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "D ?",
+     "answer": "a^2 + b",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    }
+   ],
+   "hint": "Division euclidienne.",
+   "method": "x² + b = (x + a)(x − a) + a² + b.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$C = -[[a]]$, $D = [[=a^2+b]]$."
+    }
+   ]
+  },
+  {
+   "id": "X-SF-01-c",
+   "notions": [
+    "M-SF-01"
+   ],
+   "title": "Série géométrique de raison 1/2",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "q": {
+     "unit": "",
+     "values": [
+      0.5,
+      0.25,
+      0.1,
+      0.8
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$S = \\sum_{n=0}^{+\\infty} [[q]]^n$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur de S ?",
+     "answer": "1/(1 - q)",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Somme des 3 premiers termes ?",
+     "answer": "1 + q + q^2",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "Σqⁿ = 1/(1 − q) si |q| < 1.",
+   "method": "Formule de la série géométrique.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$S = 1/(1 - [[q]]) \\approx$ [[=1/(1-q):3]] ; trois termes : [[=1+q+q^2:3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-SF-01-d",
+   "notions": [
+    "M-SF-01"
+   ],
+   "title": "Convergence de Riemann",
+   "difficulty": 1,
+   "validated": false,
+   "params": {},
+   "vars": {},
+   "constraints": [],
+   "statement": [],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "$\\sum 1/n^2$ :",
+     "choices": [
+      "converge",
+      "diverge",
+      "ne peut pas être étudiée"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "$\\sum 1/n$ :",
+     "choices": [
+      "diverge",
+      "converge",
+      "vaut 1"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q3",
+     "kind": "choice",
+     "prompt": "$\\sum 1/n^{\\alpha}$ converge si :",
+     "choices": [
+      "α > 1",
+      "α ≥ 1",
+      "α > 0"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Série de Riemann.",
+   "method": "Critère α > 1.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Converge pour α > 1 : $\\sum 1/n^2$ converge, $\\sum 1/n$ diverge."
+    }
+   ]
+  },
+  {
+   "id": "X-SF-02-c",
+   "notions": [
+    "M-SF-02"
+   ],
+   "title": "Valeur d'un signal périodique",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "T": {
+     "unit": "",
+     "values": [
+      2,
+      4,
+      10
+     ]
+    },
+    "k": {
+     "unit": "",
+     "values": [
+      3,
+      7
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$f$ est périodique de période [[T]] et $f(t) = t$ sur $[0 ; [[T]][$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$f([[=T+1]])$ ?",
+     "answer": "1",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "$f([[=k*T+0.5]])$ ?",
+     "answer": "0.5",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    }
+   ],
+   "hint": "f(t + T) = f(t).",
+   "method": "Ramener t dans [0 ; T[.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "On retire un nombre entier de périodes : 1 et 0,5."
+    }
+   ]
+  },
+  {
+   "id": "X-SF-02-d",
+   "notions": [
+    "M-SF-02"
+   ],
+   "title": "Continuité par morceaux",
+   "difficulty": 1,
+   "validated": false,
+   "params": {},
+   "vars": {},
+   "constraints": [],
+   "statement": [],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Un créneau est :",
+     "choices": [
+      "continu par morceaux",
+      "continu partout",
+      "non périodique"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Aux instants de saut, la série de Fourier converge vers :",
+     "choices": [
+      "la moyenne des limites à gauche et à droite",
+      "la limite à droite",
+      "zéro"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Théorème de Dirichlet.",
+   "method": "Régularité des signaux.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Continu par morceaux ; convergence vers la demi-somme aux sauts."
+    }
+   ]
+  },
+  {
+   "id": "X-SF-02-e",
+   "notions": [
+    "M-SF-02"
+   ],
+   "title": "Signal en dents de scie",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "A": {
+     "unit": "",
+     "values": [
+      5,
+      10
+     ]
+    },
+    "T": {
+     "unit": "",
+     "values": [
+      0.01,
+      0.02
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$u(t) = \\dfrac{[[A]]}{[[T]]}t$ sur $[0 ; [[T]][$, périodique."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur moyenne ?",
+     "answer": "A/2",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Valeur efficace ?",
+     "answer": "A/sqrt(3)",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "Moyenne d'une rampe de 0 à A : A/2.",
+   "method": "⟨u²⟩ = A²/3.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\langle u\\rangle = [[=A/2]]$ ; $U = A/\\sqrt3 \\approx$ [[=A/sqrt(3):3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-SF-03-c",
+   "notions": [
+    "M-SF-03"
+   ],
+   "title": "Créneau 0/E",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "E": {
+     "unit": "",
+     "values": [
+      10,
+      24,
+      100
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un signal vaut $E =$ [[E]] sur la première demi-période et 0 sur la seconde."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$a_0$ (valeur moyenne) ?",
+     "answer": "E/2",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "$b_1$ ?",
+     "answer": "2*E/pi",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "numeric",
+     "prompt": "$b_2$ ?",
+     "answer": "0",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    }
+   ],
+   "hint": "C'est E/2 + un créneau ±E/2.",
+   "method": "bₙ = 2E/(nπ) pour n impair.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$a_0 = [[=E/2]]$, $b_1 = 2E/\\pi \\approx$ [[=2*E/pi:3]], $b_2 = 0$."
+    }
+   ]
+  },
+  {
+   "id": "X-SF-03-d",
+   "notions": [
+    "M-SF-03"
+   ],
+   "title": "Amplitudes des harmoniques",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "A": {
+     "unit": "",
+     "values": [
+      1,
+      5,
+      12
+     ]
+    },
+    "n": {
+     "unit": "",
+     "values": [
+      3,
+      5,
+      7,
+      9
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Pour un créneau impair d'amplitude [[A]] : $b_n = \\dfrac{4A}{n\\pi}$ (n impair)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$b_{[[n]]}$ ?",
+     "answer": "4*A/(n*pi)",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Rapport $b_{[[n]]}/b_1$ ?",
+     "answer": "1/n",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "Les harmoniques décroissent en 1/n.",
+   "method": "Formule donnée.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$b_{[[n]]} \\approx$ [[=4*A/(n*pi):3]], soit 1/[[n]] du fondamental."
+    }
+   ]
+  },
+  {
+   "id": "X-SF-04-c",
+   "notions": [
+    "M-SF-04"
+   ],
+   "title": "Symétries et coefficients",
+   "difficulty": 1,
+   "validated": false,
+   "params": {},
+   "vars": {},
+   "constraints": [],
+   "statement": [],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Pour une fonction paire :",
+     "choices": [
+      "bₙ = 0",
+      "aₙ = 0",
+      "a₀ = 0"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Pour une fonction impaire :",
+     "choices": [
+      "aₙ = 0 et a₀ = 0",
+      "bₙ = 0",
+      "tous les coefficients sont nuls"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q3",
+     "kind": "choice",
+     "prompt": "Un signal à symétrie de glissement (f(t + T/2) = −f(t)) n'a que :",
+     "choices": [
+      "des harmoniques impairs",
+      "des harmoniques pairs",
+      "une composante continue"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Paire = cosinus, impaire = sinus.",
+   "method": "Simplifications par symétrie.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Paire : bₙ = 0 ; impaire : aₙ = 0 ; glissement : rangs impairs seulement."
+    }
+   ]
+  },
+  {
+   "id": "X-SF-04-d",
+   "notions": [
+    "M-SF-04"
+   ],
+   "title": "Coefficient d'un signal pair",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "A": {
+     "unit": "",
+     "values": [
+      2,
+      5,
+      10
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Créneau pair de période 2π : $f = [[A]]$ pour $|t| < \\pi/2$, $-[[A]]$ ailleurs. On admet $a_n = \\dfrac{4A}{n\\pi}\\sin\\dfrac{n\\pi}{2}$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$a_1$ ?",
+     "answer": "4*A/pi",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "$a_3$ ?",
+     "answer": "-4*A/(3*pi)",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "numeric",
+     "prompt": "$b_1$ ?",
+     "answer": "0",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    }
+   ],
+   "hint": "sin(3π/2) = −1.",
+   "method": "Signal pair : seulement des aₙ.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$a_1 \\approx$ [[=4*A/pi:3]], $a_3 \\approx$ [[=-4*A/(3*pi):3]], $b_n = 0$."
+    }
+   ]
+  },
+  {
+   "id": "X-SF-04-e",
+   "notions": [
+    "M-SF-04"
+   ],
+   "title": "Valeur moyenne nulle",
+   "difficulty": 1,
+   "validated": false,
+   "params": {},
+   "vars": {},
+   "constraints": [],
+   "statement": [],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Un signal impair a une valeur moyenne :",
+     "choices": [
+      "nulle",
+      "positive",
+      "égale à son amplitude"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "$|\\sin t|$ est :",
+     "choices": [
+      "paire",
+      "impaire",
+      "ni l'un ni l'autre"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "L'intégrale d'une fonction impaire sur [−T/2 ; T/2] est nulle.",
+   "method": "Symétries.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Moyenne nulle ; |sin t| est paire."
+    }
+   ]
+  },
+  {
+   "id": "X-SF-05-c",
+   "notions": [
+    "M-SF-05"
+   ],
+   "title": "Somme partielle",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "A": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      5,
+      10
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Créneau impair d'amplitude [[A]] : $S_3(t) = \\dfrac{4A}{\\pi}\\left(\\sin t + \\dfrac{\\sin 3t}{3}\\right)$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$S_3(\\pi/2)$ ?",
+     "answer": "4*A/pi*(1 - 1/3)",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Écart avec la vraie valeur A ?",
+     "answer": "A - 4*A/pi*(2/3)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "sin(3π/2) = −1.",
+   "method": "Évaluer la somme partielle.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$S_3(\\pi/2) \\approx$ [[=4*A/pi*(2/3):4]] contre [[A]] : la somme partielle approche le créneau."
+    }
+   ]
+  },
+  {
+   "id": "X-SF-05-d",
+   "notions": [
+    "M-SF-05"
+   ],
+   "title": "Valeur au saut",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      0,
+      2,
+      -5
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      10,
+      6,
+      5
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un signal saute de [[a]] à [[b]] en $t_0$ et vérifie les conditions de Dirichlet."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur de la série de Fourier en $t_0$ ?",
+     "answer": "(a + b)/2",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    }
+   ],
+   "hint": "Demi-somme des limites.",
+   "method": "Théorème de Dirichlet.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\dfrac{[[a]] + [[b]]}{2} = [[=(a+b)/2]]$."
+    }
+   ]
+  },
+  {
+   "id": "X-SF-05-e",
+   "notions": [
+    "M-SF-05"
+   ],
+   "title": "Phénomène de Gibbs",
+   "difficulty": 1,
+   "validated": false,
+   "params": {},
+   "vars": {},
+   "constraints": [],
+   "statement": [],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Près d'un saut, les sommes partielles :",
+     "choices": [
+      "présentent un dépassement d'environ 9 % du saut",
+      "convergent sans oscillation",
+      "divergent"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Ajouter des harmoniques :",
+     "choices": [
+      "resserre les oscillations autour du saut",
+      "supprime le dépassement",
+      "fait disparaître le saut"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Le dépassement ne disparaît pas, il se concentre.",
+   "method": "Visualisation des sommes partielles.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Dépassement d'environ 9 % qui se resserre vers le saut."
+    }
+   ]
+  },
+  {
+   "id": "X-SF-06-c",
+   "notions": [
+    "M-SF-06"
+   ],
+   "title": "Taux d'harmoniques d'un créneau",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "A": {
+     "unit": "",
+     "values": [
+      5,
+      10,
+      24,
+      100
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Créneau ±[[A]] : valeur efficace [[A]], fondamental de valeur efficace $\\dfrac{4A}{\\pi\\sqrt2}$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur efficace des harmoniques (hors fondamental) ?",
+     "answer": "A*sqrt(1 - 8/pi^2)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "THD (%) ?",
+     "answer": "100*sqrt(1 - 8/pi^2)/(sqrt(8)/pi)",
+     "unit": "%",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "U² = U₁² + U_h².",
+   "method": "Parseval.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$U_h = A\\sqrt{1 - 8/\\pi^2} \\approx$ [[=A*sqrt(1-8/pi^2):3]] ; THD ≈ 48 %."
+    }
+   ]
+  },
+  {
+   "id": "X-CI-01-c",
+   "notions": [
+    "M-CI-01"
+   ],
+   "title": "Primitive d'un polynôme",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      2,
+      3,
+      6
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      1,
+      -4,
+      5
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$f(x) = [[a]]x^2 + ([[b]])$, $F$ primitive avec $F(0) = 0$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$F(1)$ ?",
+     "answer": "a/3 + b",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "$F(2)$ ?",
+     "answer": "a*8/3 + 2*b",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "Primitive de xⁿ : xⁿ⁺¹/(n + 1).",
+   "method": "F(x) = ax³/3 + bx.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$F(x) = \\dfrac{[[a]]}{3}x^3 + ([[b]])x$."
+    }
+   ]
+  },
+  {
+   "id": "X-CI-01-d",
+   "notions": [
+    "M-CI-01"
+   ],
+   "title": "Primitive de u'/u et u'eᵘ",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      2,
+      3
+     ]
+    },
+    "x": {
+     "unit": "",
+     "values": [
+      1,
+      2
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On cherche les primitives nulles en 0."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Primitive de $\\dfrac{2x}{x^2 + 1}$ en $x = [[x]]$ ?",
+     "answer": "ln(x^2 + 1)",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Primitive de $[[a]]e^{[[a]]x}$ en $x = [[x]]$ (nulle en 0) ?",
+     "answer": "exp(a*x) - 1",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "u'/u → ln u ; u'eᵘ → eᵘ.",
+   "method": "Reconnaître la forme.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\ln(x^2 + 1) \\approx$ [[=ln(x^2+1):3]] ; $e^{[[a]]x} - 1 \\approx$ [[=exp(a*x)-1:3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-CI-02-c",
+   "notions": [
+    "M-CI-02"
+   ],
+   "title": "Charge transportée",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "I0": {
+     "unit": "",
+     "values": [
+      2,
+      5,
+      10
+     ]
+    },
+    "tau": {
+     "unit": "",
+     "values": [
+      0.5,
+      1,
+      2
+     ]
+    },
+    "T": {
+     "unit": "",
+     "values": [
+      1,
+      3
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$i(t) = [[I0]]e^{-t/[[tau]]}$ A. La charge est $Q = \\int_0^{[[T]]} i(t)\\,dt$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Q (C) ?",
+     "answer": "I0*tau*(1 - exp(-T/tau))",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Primitive de e^(−t/τ) : −τ e^(−t/τ).",
+   "method": "F(T) − F(0).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$Q = [[I0]] \\times [[tau]](1 - e^{-[[T]]/[[tau]]}) \\approx$ [[=I0*tau*(1-exp(-T/tau)):3]] C."
+    }
+   ]
+  },
+  {
+   "id": "X-CI-02-d",
+   "notions": [
+    "M-CI-02"
+   ],
+   "title": "Linéarité et Chasles",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      2,
+      3
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      5,
+      7
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On sait que $\\int_0^1 f = [[a]]$ et $\\int_1^3 f = [[b]]$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$\\int_0^3 f$ ?",
+     "answer": "a + b",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "$\\int_0^1 4f$ ?",
+     "answer": "4*a",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "numeric",
+     "prompt": "$\\int_3^1 f$ ?",
+     "answer": "-b",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    }
+   ],
+   "hint": "Chasles et linéarité.",
+   "method": "Additivité des intégrales.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "[[=a+b]] ; [[=4*a]] ; $-[[b]]$."
+    }
+   ]
+  },
+  {
+   "id": "X-CI-03-c",
+   "notions": [
+    "M-CI-03"
+   ],
+   "title": "Aire entre une droite et une parabole",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Aire comprise entre $y = [[a]]x$ et $y = x^2$ pour $0 \\le x \\le [[a]]$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Aire (u.a.) ?",
+     "answer": "a^3/6",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "Aire = ∫(ax − x²)dx.",
+   "method": "Intégrer la différence (fonction du dessus − fonction du dessous).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\int_0^{[[a]]}([[a]]x - x^2)dx = [[a]]^3/6 \\approx$ [[=a^3/6:3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-CI-03-d",
+   "notions": [
+    "M-CI-03"
+   ],
+   "title": "Aire sous une exponentielle",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "k": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      0.5
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      4
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Aire sous $y = e^{-[[k]]x}$ entre 0 et [[b]]."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Aire ?",
+     "answer": "(1 - exp(-k*b))/k",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "Primitive : −e^(−kx)/k.",
+   "method": "F(b) − F(0).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\dfrac{1 - e^{-[[k]] \\times [[b]]}}{[[k]]} \\approx$ [[=(1-exp(-k*b))/k:3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-CI-03-e",
+   "notions": [
+    "M-CI-03"
+   ],
+   "title": "Aire d'une arche de sinus",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "A": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      5
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Aire sous $y = [[A]]\\sin x$ entre 0 et π."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Aire ?",
+     "answer": "2*A",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "∫₀^π sin = 2.",
+   "method": "Primitive −cos.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$[[A]] \\times 2 = [[=2*A]]$."
+    }
+   ]
+  },
+  {
+   "id": "X-CI-04-c",
+   "notions": [
+    "M-CI-04"
+   ],
+   "title": "Rectangles à gauche",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "n": {
+     "unit": "",
+     "values": [
+      2,
+      4
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On approche $\\int_0^1 x^2\\,dx$ par la méthode des rectangles à gauche avec [[n]] sous-intervalles."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur approchée ?",
+     "answer": "eq(n, 2)*(0 + 0.25)/2 + eq(n, 4)*(0 + 1/16 + 4/16 + 9/16)/4",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Valeur exacte ?",
+     "answer": "1/3",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "h × [f(0) + f(h) + …].",
+   "method": "Somme des aires des rectangles.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Approximation ≈ [[=eq(n,2)*(0.25)/2+eq(n,4)*(14/16)/4:3]], valeur exacte 1/3."
+    }
+   ]
+  },
+  {
+   "id": "X-CI-04-d",
+   "notions": [
+    "M-CI-04"
+   ],
+   "title": "Monte-Carlo",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "k": {
+     "unit": "",
+     "values": [
+      780,
+      790,
+      812
+     ]
+    },
+    "N": {
+     "unit": "",
+     "values": [
+      1000
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On tire [[N]] points au hasard dans le carré unité ; [[k]] tombent sous le quart de cercle $x^2 + y^2 \\le 1$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Estimation de l'aire du quart de disque ?",
+     "answer": "k/N",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Estimation de π ?",
+     "answer": "4*k/N",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "Aire ≈ proportion de points sous la courbe.",
+   "method": "Méthode de Monte-Carlo.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Aire ≈ [[=k/N]] ; π ≈ [[=4*k/N]]."
+    }
+   ]
+  },
+  {
+   "id": "X-CI-05-c",
+   "notions": [
+    "M-CI-05"
+   ],
+   "title": "Valeur moyenne d'un courant de charge",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "I0": {
+     "unit": "",
+     "values": [
+      5,
+      10
+     ]
+    },
+    "tau": {
+     "unit": "",
+     "values": [
+      1,
+      2
+     ]
+    },
+    "T": {
+     "unit": "",
+     "values": [
+      2,
+      5
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$i(t) = [[I0]]e^{-t/[[tau]]}$ sur $[0 ; [[T]]]$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur moyenne sur cet intervalle (A) ?",
+     "answer": "I0*tau*(1 - exp(-T/tau))/T",
+     "unit": "A",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Moyenne = intégrale / durée.",
+   "method": "(1/T)∫ i dt.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\langle i\\rangle \\approx$ [[=I0*tau*(1-exp(-T/tau))/T:3|A]]."
+    }
+   ]
+  },
+  {
+   "id": "X-CI-06-c",
+   "notions": [
+    "M-CI-06"
+   ],
+   "title": "Intégrale de x eˣ",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "b": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On calcule $I = \\int_0^{[[b]]} x e^x\\,dx$ par parties."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "I ?",
+     "answer": "(b - 1)*exp(b) + 1",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "u = x, v' = eˣ.",
+   "method": "∫uv' = [uv] − ∫u'v.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$I = [(x - 1)e^x]_0^{[[b]]} = [[=(b-1)*exp(b)+1:4]]$."
+    }
+   ]
+  },
+  {
+   "id": "X-CI-06-d",
+   "notions": [
+    "M-CI-06"
+   ],
+   "title": "Intégrale de x cos x",
+   "difficulty": 3,
+   "validated": false,
+   "params": {},
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$I = \\int_0^{\\pi/2} x\\cos x\\,dx$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "I ?",
+     "answer": "pi/2 - 1",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "u = x, v' = cos x.",
+   "method": "[x sin x] − ∫ sin x.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$I = [x\\sin x]_0^{\\pi/2} - \\int_0^{\\pi/2}\\sin x\\,dx = \\pi/2 - 1 \\approx 0{,}571$."
+    }
+   ]
+  },
+  {
+   "id": "X-CI-06-e",
+   "notions": [
+    "M-CI-06"
+   ],
+   "title": "Intégrale de ln",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "b": {
+     "unit": "",
+     "values": [
+      2,
+      3,
+      5
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$I = \\int_1^{[[b]]} \\ln x\\,dx$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "I ?",
+     "answer": "b*ln(b) - b + 1",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "u = ln x, v' = 1.",
+   "method": "Primitive x ln x − x.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$I = [x\\ln x - x]_1^{[[b]]} \\approx$ [[=b*ln(b)-b+1:3]]."
+    }
+   ]
+  }
+ ]
+}

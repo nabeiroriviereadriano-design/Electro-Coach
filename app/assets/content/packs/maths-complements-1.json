@@ -1,0 +1,3646 @@
+{
+ "id": "maths-complements-1",
+ "courses": [],
+ "examples": [],
+ "exercises": [
+  {
+   "id": "X-CN-01-c",
+   "notions": [
+    "M-CN-01"
+   ],
+   "title": "Résistances en parallèle (fractions)",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      2,
+      3,
+      4,
+      6
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      3,
+      4,
+      5,
+      12
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Deux résistances de [[a]] Ω et [[b]] Ω sont en parallèle : $\\dfrac1R = \\dfrac1{[[a]]} + \\dfrac1{[[b]]}$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur de $\\dfrac1R$ (fraction ou décimal) ?",
+     "answer": "1/a + 1/b",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Valeur de $R$ (Ω) ?",
+     "answer": "a*b/(a + b)",
+     "unit": "Ω",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "Réduis au même dénominateur ab.",
+   "method": "1/a + 1/b = (a + b)/(ab).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\dfrac1R = \\dfrac{[[a]] + [[b]]}{[[=a*b]]}$ donc $R = \\dfrac{[[=a*b]]}{[[=a+b]]} \\approx$ [[=a*b/(a+b):3|Ω]]."
+    }
+   ]
+  },
+  {
+   "id": "X-CN-01-d",
+   "notions": [
+    "M-CN-01"
+   ],
+   "title": "Fraction d'une puissance",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "P": {
+     "unit": "",
+     "values": [
+      1200,
+      3600,
+      6000
+     ]
+    },
+    "n": {
+     "unit": "",
+     "values": [
+      2,
+      3,
+      4
+     ]
+    },
+    "d": {
+     "unit": "",
+     "values": [
+      5,
+      7,
+      9
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [
+    "n < d"
+   ],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un atelier consomme [[P]] W ; l'éclairage en représente $\\dfrac{[[n]]}{[[d]]}$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Puissance de l'éclairage (W) ?",
+     "answer": "P*n/d",
+     "unit": "W",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Fraction restante (décimal) ?",
+     "answer": "1 - n/d",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "Prendre une fraction d'une quantité = multiplier.",
+   "method": "P × n/d ; reste 1 − n/d.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$[[P]] \\times \\dfrac{[[n]]}{[[d]]} \\approx$ [[=P*n/d:4|W]] ; reste $\\dfrac{[[=d-n]]}{[[d]]} \\approx$ [[=1-n/d:3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-CN-01-e",
+   "notions": [
+    "M-CN-01"
+   ],
+   "title": "Inverse et quotient de fractions",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      2,
+      3,
+      5
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      7,
+      8,
+      9
+     ]
+    },
+    "c": {
+     "unit": "",
+     "values": [
+      4,
+      5,
+      6
+     ]
+    },
+    "d": {
+     "unit": "",
+     "values": [
+      3,
+      7,
+      11
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On donne $A = \\dfrac{[[a]]}{[[b]]}$ et $B = \\dfrac{[[c]]}{[[d]]}$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$\\dfrac{A}{B}$ ?",
+     "answer": "(a/b)/(c/d)",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Inverse de $A$ ?",
+     "answer": "b/a",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "choice",
+     "prompt": "Une fraction est nulle quand :",
+     "choices": [
+      "son numérateur est nul",
+      "son dénominateur est nul",
+      "numérateur et dénominateur sont égaux"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Diviser par une fraction = multiplier par son inverse.",
+   "method": "A/B = A × d/c.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\dfrac AB = \\dfrac{[[a]] \\times [[d]]}{[[b]] \\times [[c]]} \\approx$ [[=(a/b)/(c/d):3]] ; $1/A = [[b]]/[[a]]$."
+    }
+   ]
+  },
+  {
+   "id": "X-CN-02-c",
+   "notions": [
+    "M-CN-02"
+   ],
+   "title": "Ordres de grandeur",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      2.2,
+      4.7,
+      6.8
+     ]
+    },
+    "k": {
+     "unit": "",
+     "values": [
+      -6,
+      -9,
+      3
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On écrit $x = [[a]] \\times 10^{[[k]]}$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$x^2$ ?",
+     "answer": "(a*10^k)^2",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "$\\dfrac{1}{x}$ ?",
+     "answer": "1/(a*10^k)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "(a × 10ᵏ)² = a² × 10²ᵏ.",
+   "method": "Calculer mantisses et exposants séparément.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$x^2 \\approx$ [[=(a*10^k)^2:3]] ; $1/x \\approx$ [[=1/(a*10^k):3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-CN-02-d",
+   "notions": [
+    "M-CN-02"
+   ],
+   "title": "Réactance en écriture scientifique",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "f": {
+     "unit": "",
+     "values": [
+      50,
+      1000,
+      10000
+     ]
+    },
+    "C": {
+     "unit": "F",
+     "values": [
+      1e-08,
+      1e-07,
+      1e-06
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un condensateur $C =$ [[C]] fonctionne à $f =$ [[f]] Hz."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Réactance $X = \\dfrac{1}{2\\pi f C}$ (Ω) ?",
+     "answer": "1/(2*pi*f*C)",
+     "unit": "Ω",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Écris C en puissance de 10 (n = 10⁻⁹, µ = 10⁻⁶).",
+   "method": "Puissances de 10 puis calculatrice.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$X = \\dfrac{1}{2\\pi \\times [[f]] \\times [[C]]} \\approx$ [[=1/(2*pi*f*C):3|Ω]]."
+    }
+   ]
+  },
+  {
+   "id": "X-CN-02-e",
+   "notions": [
+    "M-CN-02"
+   ],
+   "title": "Conversions de préfixes",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "m": {
+     "unit": "",
+     "values": [
+      1.5,
+      2.2,
+      4.7,
+      6.8
+     ]
+    },
+    "k": {
+     "unit": "",
+     "values": [
+      -6,
+      -3,
+      3,
+      6
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une grandeur vaut $[[m]] \\times 10^{[[k]]}$ dans l'unité de base."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur avec le préfixe milli (× 10⁻³ au-dessus) : nombre de milli-unités ?",
+     "answer": "m*10^k*1000",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Valeur avec le préfixe kilo : nombre de kilo-unités ?",
+     "answer": "m*10^k/1000",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "1 unité = 1000 milli-unités = 0,001 kilo-unité.",
+   "method": "Multiplier par 1000 pour passer en m, diviser par 1000 pour passer en k.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "En milli : [[=m*10^k*1000:3]] ; en kilo : [[=m*10^k/1000:3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-CN-03-c",
+   "notions": [
+    "M-CN-03"
+   ],
+   "title": "Pourcentage de pertes",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "Pa": {
+     "unit": "",
+     "values": [
+      2000,
+      5000,
+      8000
+     ]
+    },
+    "p": {
+     "unit": "",
+     "values": [
+      5,
+      8,
+      12,
+      15
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un moteur absorbe [[Pa]] W ; ses pertes représentent [[p]] % de la puissance absorbée."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Pertes (W) ?",
+     "answer": "Pa*p/100",
+     "unit": "W",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Puissance utile (W) ?",
+     "answer": "Pa*(1 - p/100)",
+     "unit": "W",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "p % de X = X × p/100.",
+   "method": "Pertes = Pa × p/100.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Pertes : [[=Pa*p/100]] W ; utile : [[=Pa*(1-p/100)]] W."
+    }
+   ]
+  },
+  {
+   "id": "X-CN-03-d",
+   "notions": [
+    "M-CN-03"
+   ],
+   "title": "Retrouver un pourcentage",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "n": {
+     "unit": "",
+     "values": [
+      12,
+      18,
+      27,
+      45
+     ]
+    },
+    "N": {
+     "unit": "",
+     "values": [
+      150,
+      200,
+      300
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Sur [[N]] disjoncteurs contrôlés, [[n]] présentent un défaut."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Proportion (décimal) ?",
+     "answer": "n/N",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Pourcentage ?",
+     "answer": "100*n/N",
+     "unit": "%",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "p = n/N.",
+   "method": "Proportion × 100 = pourcentage.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$p = [[n]]/[[N]] =$ [[=n/N:3]] soit [[=100*n/N:3]] %."
+    }
+   ]
+  },
+  {
+   "id": "X-CN-03-e",
+   "notions": [
+    "M-CN-03"
+   ],
+   "title": "Pour mille",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "m": {
+     "unit": "",
+     "values": [
+      2,
+      3,
+      5
+     ]
+    },
+    "N": {
+     "unit": "",
+     "values": [
+      5000,
+      20000,
+      40000
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Le taux de pannes d'un composant est de [[m]] ‰."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Nombre de pannes attendues sur [[N]] composants ?",
+     "answer": "m*N/1000",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Ce taux en pourcentage ?",
+     "answer": "m/10",
+     "unit": "%",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "1 ‰ = 1/1000 = 0,1 %.",
+   "method": "N × m/1000.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "[[=m*N/1000]] pannes ; [[m]] ‰ = [[=m/10]] %."
+    }
+   ]
+  },
+  {
+   "id": "X-CN-04-c",
+   "notions": [
+    "M-CN-04"
+   ],
+   "title": "Variation absolue et relative",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      120,
+      250,
+      400
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      138,
+      230,
+      460
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "La consommation passe de [[a]] kWh à [[b]] kWh."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Variation absolue (kWh) ?",
+     "answer": "b - a",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Taux d'évolution (%) ?",
+     "answer": "100*(b - a)/a",
+     "unit": "%",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "t = (V₂ − V₁)/V₁.",
+   "method": "Différence puis rapport à la valeur de départ.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Variation : [[=b-a]] kWh ; taux : [[=100*(b-a)/a:3]] %."
+    }
+   ]
+  },
+  {
+   "id": "X-CN-04-d",
+   "notions": [
+    "M-CN-04"
+   ],
+   "title": "Valeur de départ",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "v": {
+     "unit": "",
+     "values": [
+      115,
+      230,
+      345
+     ]
+    },
+    "t": {
+     "unit": "",
+     "values": [
+      15,
+      25,
+      -8
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Après une évolution de [[t]] %, un prix vaut [[v]] €."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Prix de départ (€) ?",
+     "answer": "v/(1 + t/100)",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "V₂ = V₁(1 + t) donc V₁ = V₂/(1 + t).",
+   "method": "Diviser par le coefficient multiplicateur.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$V_1 = \\dfrac{[[v]]}{1 + [[t]]/100} \\approx$ [[=v/(1+t/100):4]] €."
+    }
+   ]
+  },
+  {
+   "id": "X-CN-04-e",
+   "notions": [
+    "M-CN-04"
+   ],
+   "title": "Coefficient multiplicateur",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "t": {
+     "unit": "",
+     "values": [
+      -20,
+      -5,
+      3,
+      12,
+      40
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une grandeur évolue de [[t]] %."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Coefficient multiplicateur ?",
+     "answer": "1 + t/100",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "La grandeur diminue-t-elle ?",
+     "choices": [
+      "Oui",
+      "Non"
+     ],
+     "correct": 0,
+     "correctExpr": "1 - (lt(t, 0))"
+    }
+   ],
+   "hint": "CM = 1 + t/100.",
+   "method": "Un taux négatif donne CM < 1.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$CM = 1 + [[t]]/100 = [[=1+t/100]]$."
+    }
+   ]
+  },
+  {
+   "id": "X-CN-05-c",
+   "notions": [
+    "M-CN-05"
+   ],
+   "title": "Taux réciproque",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "t": {
+     "unit": "",
+     "values": [
+      10,
+      20,
+      25,
+      50
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un tarif augmente de [[t]] %."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Taux d'évolution nécessaire pour revenir au tarif initial (%) ?",
+     "answer": "100*(1/(1 + t/100) - 1)",
+     "unit": "%",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "Le CM réciproque est 1/CM.",
+   "method": "t' = 1/(1 + t) − 1.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$CM' = 1/[[=1+t/100]] \\approx$ [[=1/(1+t/100):4]], soit [[=100*(1/(1+t/100)-1):3]] %."
+    }
+   ]
+  },
+  {
+   "id": "X-CN-05-d",
+   "notions": [
+    "M-CN-05"
+   ],
+   "title": "Taux moyen",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "T": {
+     "unit": "",
+     "values": [
+      20,
+      30,
+      50
+     ]
+    },
+    "n": {
+     "unit": "",
+     "values": [
+      3,
+      4,
+      5
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une production augmente de [[T]] % en [[n]] ans."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Taux annuel moyen (%) ?",
+     "answer": "100*((1 + T/100)^(1/n) - 1)",
+     "unit": "%",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "(1 + t)ⁿ = 1 + T.",
+   "method": "t = (1 + T)^(1/n) − 1.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$t = [[=1+T/100]]^{1/[[n]]} - 1 \\approx$ [[=100*((1+T/100)^(1/n)-1):3]] %."
+    }
+   ]
+  },
+  {
+   "id": "X-CN-05-e",
+   "notions": [
+    "M-CN-05"
+   ],
+   "title": "Trois évolutions successives",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      10,
+      5,
+      20
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      -10,
+      -15
+     ]
+    },
+    "c": {
+     "unit": "",
+     "values": [
+      8,
+      12
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un prix évolue de [[a]] %, puis de [[b]] %, puis de [[c]] %."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Taux global (%) ?",
+     "answer": "100*((1 + a/100)*(1 + b/100)*(1 + c/100) - 1)",
+     "unit": "%",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Le taux global est égal à la somme des taux :",
+     "choices": [
+      "faux, les coefficients se multiplient",
+      "vrai",
+      "vrai seulement s'ils sont positifs"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "On multiplie les coefficients multiplicateurs.",
+   "method": "CM global = CM₁ × CM₂ × CM₃.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$CM = [[=1+a/100]] \\times [[=1+b/100]] \\times [[=1+c/100]] \\approx$ [[=(1+a/100)*(1+b/100)*(1+c/100):4]], soit [[=100*((1+a/100)*(1+b/100)*(1+c/100)-1):3]] %."
+    }
+   ]
+  },
+  {
+   "id": "X-CN-06-c",
+   "notions": [
+    "M-CN-06"
+   ],
+   "title": "Indice et évolution",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "I": {
+     "unit": "",
+     "values": [
+      85,
+      112,
+      127,
+      140
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Le prix du cuivre a pour indice [[I]] en 2026 (base 100 en 2020)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Évolution depuis 2020 (%) ?",
+     "answer": "I - 100",
+     "unit": "%",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Prix en 2026 si le prix 2020 était 8000 €/t (€/t) ?",
+     "answer": "80*I",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "Indice − 100 = taux en %.",
+   "method": "Valeur = valeur de base × I/100.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Évolution : [[=I-100]] % ; prix : [[=80*I]] €/t."
+    }
+   ]
+  },
+  {
+   "id": "X-CN-06-d",
+   "notions": [
+    "M-CN-06"
+   ],
+   "title": "Comparer deux indices",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "I1": {
+     "unit": "",
+     "values": [
+      105,
+      110,
+      120
+     ]
+    },
+    "I2": {
+     "unit": "",
+     "values": [
+      126,
+      132,
+      150
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Indices base 100 en 2020 : [[I1]] en 2023 et [[I2]] en 2026."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Évolution entre 2023 et 2026 (%) ?",
+     "answer": "100*(I2/I1 - 1)",
+     "unit": "%",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Peut-on dire que l'évolution vaut I2 − I1 points de pourcentage ?",
+     "choices": [
+      "non, il faut rapporter à I1",
+      "oui toujours",
+      "oui si la base est 100"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Rapport des indices.",
+   "method": "t = I₂/I₁ − 1.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$t = [[I2]]/[[I1]] - 1 \\approx$ [[=100*(I2/I1-1):3]] %."
+    }
+   ]
+  },
+  {
+   "id": "X-CN-06-e",
+   "notions": [
+    "M-CN-06"
+   ],
+   "title": "Changement de base",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      80,
+      90,
+      95
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      100
+     ]
+    },
+    "c": {
+     "unit": "",
+     "values": [
+      110,
+      120,
+      130
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Indices base 100 en 2022 : 2021 → [[a]], 2022 → [[b]], 2026 → [[c]]."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Indice de 2026 en base 100 en 2021 ?",
+     "answer": "100*c/a",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "Nouvel indice = 100 × ancien / ancien de la nouvelle base.",
+   "method": "Diviser par l'indice de la nouvelle année de base.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$100 \\times [[c]]/[[a]] \\approx$ [[=100*c/a:4]]."
+    }
+   ]
+  },
+  {
+   "id": "X-CN-07-c",
+   "notions": [
+    "M-CN-07"
+   ],
+   "title": "Mot de 8 bits d'un automate de mesure",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "n": {
+     "unit": "",
+     "values": [
+      37,
+      100,
+      173,
+      202,
+      255
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un capteur transmet la valeur décimale [[n]]."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "base",
+     "prompt": "Écris-la en binaire.",
+     "answer": "n",
+     "base": 2
+    },
+    {
+     "id": "q2",
+     "kind": "base",
+     "prompt": "Écris-la en hexadécimal.",
+     "answer": "n",
+     "base": 16
+    }
+   ],
+   "hint": "Divisions successives par 2 (ou 16).",
+   "method": "Lire les restes de bas en haut.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "[[n]] = [[=n|bin]]₂ = [[=n|hex]]₁₆."
+    }
+   ]
+  },
+  {
+   "id": "X-CN-07-d",
+   "notions": [
+    "M-CN-07"
+   ],
+   "title": "De l'hexadécimal au décimal",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "n": {
+     "unit": "",
+     "values": [
+      26,
+      58,
+      171,
+      240,
+      4095
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un registre contient [[=n|hex]] en hexadécimal."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur décimale ?",
+     "answer": "n",
+     "unit": "",
+     "tolerance": 0.0001,
+     "sig": 6
+    }
+   ],
+   "hint": "Chaque chiffre hexadécimal vaut 16 fois plus que celui de droite (A = 10 … F = 15).",
+   "method": "Somme des chiffres × puissances de 16.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "[[=n|hex]]₁₆ = [[n]]."
+    }
+   ]
+  },
+  {
+   "id": "X-CN-07-e",
+   "notions": [
+    "M-CN-07"
+   ],
+   "title": "Base 60 : durées",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "s": {
+     "unit": "",
+     "values": [
+      3725,
+      5400,
+      7384,
+      10000
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un essai d'échauffement dure [[s]] secondes."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Nombre d'heures entières ?",
+     "answer": "round(s/3600 - 0.4999)",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Durée en heures décimales ?",
+     "answer": "s/3600",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "1 h = 60 min = 3600 s.",
+   "method": "Divisions successives par 60.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "[[s]] s ≈ [[=s/3600:4]] h."
+    }
+   ]
+  },
+  {
+   "id": "X-CN-08-c",
+   "notions": [
+    "M-CN-08"
+   ],
+   "title": "Somme binaire",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      19,
+      45,
+      77,
+      100
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      13,
+      28,
+      50
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On additionne [[=a|bin]] et [[=b|bin]] (binaire)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "base",
+     "prompt": "Résultat en binaire ?",
+     "answer": "a + b",
+     "base": 2
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Résultat en décimal ?",
+     "answer": "a + b",
+     "unit": "",
+     "tolerance": 0.0001,
+     "sig": 6
+    }
+   ],
+   "hint": "1 + 1 = 10 (on pose 0, retenue 1).",
+   "method": "Addition colonne par colonne avec retenues.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "[[=a+b|bin]] = [[=a+b]]."
+    }
+   ]
+  },
+  {
+   "id": "X-CN-08-d",
+   "notions": [
+    "M-CN-08"
+   ],
+   "title": "Retenue sortante",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      200,
+      180,
+      130,
+      90
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      100,
+      60,
+      120,
+      40
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On additionne deux octets : [[=a|bin]] + [[=b|bin]]."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Le résultat dépasse-t-il 8 bits ?",
+     "choices": [
+      "Oui",
+      "Non"
+     ],
+     "correct": 0,
+     "correctExpr": "1 - (gt(a + b, 255))"
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Valeur décimale exacte de la somme ?",
+     "answer": "a + b",
+     "unit": "",
+     "tolerance": 0.0001,
+     "sig": 6
+    }
+   ],
+   "hint": "Un octet va jusqu'à 255.",
+   "method": "Comparer a + b à 255.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$[[a]] + [[b]] = [[=a+b]]$."
+    }
+   ]
+  },
+  {
+   "id": "X-CN-08-e",
+   "notions": [
+    "M-CN-08"
+   ],
+   "title": "Bits à 1",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "n": {
+     "unit": "",
+     "values": [
+      15,
+      31,
+      85,
+      128,
+      170
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On considère l'octet [[=n|bin]]."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur décimale ?",
+     "answer": "n",
+     "unit": "",
+     "tolerance": 0.0001,
+     "sig": 6
+    },
+    {
+     "id": "q2",
+     "kind": "base",
+     "prompt": "Valeur + 1 en binaire ?",
+     "answer": "n + 1",
+     "base": 2
+    }
+   ],
+   "hint": "Poids 128, 64, 32, 16, 8, 4, 2, 1.",
+   "method": "Additionner les poids des bits à 1.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "[[=n|bin]] = [[n]] ; +1 → [[=n+1|bin]]."
+    }
+   ]
+  },
+  {
+   "id": "X-CN-09-c",
+   "notions": [
+    "M-CN-09"
+   ],
+   "title": "Écrire en chiffres romains",
+   "difficulty": 1,
+   "validated": false,
+   "params": {},
+   "vars": {},
+   "constraints": [],
+   "statement": [],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "1987 s'écrit :",
+     "choices": [
+      "MCMLXXXVII",
+      "MDCCCCLXXXVII",
+      "MCMXXCVII"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "44 s'écrit :",
+     "choices": [
+      "XLIV",
+      "XXXXIIII",
+      "IVL"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q3",
+     "kind": "choice",
+     "prompt": "MMXXVI vaut :",
+     "choices": [
+      "2026",
+      "2024",
+      "2016"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Un symbole placé avant un plus grand se soustrait (IV = 4, XL = 40, CM = 900).",
+   "method": "Décomposer par milliers, centaines, dizaines, unités.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "1987 = M + CM + LXXX + VII ; 44 = XL + IV ; MMXXVI = 2026."
+    }
+   ]
+  },
+  {
+   "id": "X-CN-09-d",
+   "notions": [
+    "M-CN-09"
+   ],
+   "title": "Lire des chiffres romains",
+   "difficulty": 1,
+   "validated": false,
+   "params": {},
+   "vars": {},
+   "constraints": [],
+   "statement": [],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "XCIX vaut :",
+     "choices": [
+      "99",
+      "109",
+      "89"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "CDXC vaut :",
+     "choices": [
+      "490",
+      "590",
+      "410"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q3",
+     "kind": "choice",
+     "prompt": "MMMCMXCIX vaut :",
+     "choices": [
+      "3999",
+      "4999",
+      "3899"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Lis par groupes : C = 100, XC = 90, IX = 9.",
+   "method": "Ajouter les valeurs, retrancher quand un symbole précède un plus grand.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "XCIX = 90 + 9 ; CDXC = 400 + 90 ; MMMCMXCIX = 3000 + 900 + 90 + 9."
+    }
+   ]
+  },
+  {
+   "id": "X-CN-09-e",
+   "notions": [
+    "M-CN-09"
+   ],
+   "title": "Histoire de la numération",
+   "difficulty": 1,
+   "validated": false,
+   "params": {},
+   "vars": {},
+   "constraints": [],
+   "statement": [],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "La base 60 nous vient :",
+     "choices": [
+      "des Babyloniens (heures, minutes, degrés)",
+      "des Romains",
+      "des ordinateurs"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Le zéro comme chiffre est arrivé en Europe :",
+     "choices": [
+      "depuis l'Inde via le monde arabe",
+      "depuis Rome",
+      "avec l'informatique"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q3",
+     "kind": "choice",
+     "prompt": "Le système romain est :",
+     "choices": [
+      "additif, non positionnel",
+      "positionnel en base 10",
+      "en base 2"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Position = la valeur d'un chiffre dépend de sa place.",
+   "method": "Repères historiques.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Base 60 babylonienne ; chiffres indo-arabes et zéro ; système romain additif."
+    }
+   ]
+  },
+  {
+   "id": "X-NC-01-c",
+   "notions": [
+    "M-NC-01"
+   ],
+   "title": "Impédance d'un RL série",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "R": {
+     "unit": "",
+     "values": [
+      10,
+      20,
+      30
+     ]
+    },
+    "X": {
+     "unit": "",
+     "values": [
+      15,
+      25,
+      40
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une résistance $R =$ [[R]] Ω est en série avec une bobine de réactance $X =$ [[X]] Ω."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "complex",
+     "prompt": "Impédance $\\underline Z$ ?",
+     "answer": "R + j*X",
+     "tolerance": 0.01,
+     "sig": 3,
+     "polar": false
+    },
+    {
+     "id": "q2",
+     "kind": "complex",
+     "prompt": "Conjugué $\\overline{\\underline Z}$ ?",
+     "answer": "R - j*X",
+     "tolerance": 0.01,
+     "sig": 3,
+     "polar": false
+    }
+   ],
+   "hint": "Z = R + jX.",
+   "method": "Partie réelle = R, partie imaginaire = X.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\underline Z = [[R]] + j[[X]]$ ; conjugué $[[R]] - j[[X]]$."
+    }
+   ]
+  },
+  {
+   "id": "X-NC-01-d",
+   "notions": [
+    "M-NC-01"
+   ],
+   "title": "Impédances en parallèle",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "R": {
+     "unit": "",
+     "values": [
+      10,
+      20
+     ]
+    },
+    "X": {
+     "unit": "",
+     "values": [
+      10,
+      20,
+      30
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$\\underline{Z_1} = [[R]]$ Ω et $\\underline{Z_2} = j[[X]]$ Ω sont en parallèle."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "complex",
+     "prompt": "$\\underline Z = \\dfrac{\\underline{Z_1}\\,\\underline{Z_2}}{\\underline{Z_1} + \\underline{Z_2}}$ ?",
+     "answer": "R*j*X/(R + j*X)",
+     "tolerance": 0.01,
+     "sig": 3,
+     "polar": false
+    }
+   ],
+   "hint": "Multiplie par le conjugué du dénominateur.",
+   "method": "Quotient de complexes.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\underline Z \\approx$ [[=R*j*X/(R+j*X):3]] Ω."
+    }
+   ]
+  },
+  {
+   "id": "X-NC-02-c",
+   "notions": [
+    "M-NC-02"
+   ],
+   "title": "Discriminant et nature des racines",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "b": {
+     "unit": "",
+     "values": [
+      2,
+      4,
+      6
+     ]
+    },
+    "c": {
+     "unit": "",
+     "values": [
+      5,
+      13,
+      25
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [
+    "b^2 < 4*c"
+   ],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On résout $z^2 + [[b]]z + [[c]] = 0$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Discriminant Δ ?",
+     "answer": "b^2 - 4*c",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "complex",
+     "prompt": "Racine de partie imaginaire positive ?",
+     "answer": "(-b + j*sqrt(4*c - b^2))/2",
+     "tolerance": 0.01,
+     "sig": 3,
+     "polar": false
+    }
+   ],
+   "hint": "Δ < 0 : z = (−b ± j√(−Δ))/2.",
+   "method": "Formules du second degré.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\Delta = [[=b^2-4*c]]$ ; $z = \\dfrac{-[[b]] + j\\sqrt{[[=4*c-b^2]]}}{2}$."
+    }
+   ]
+  },
+  {
+   "id": "X-NC-02-d",
+   "notions": [
+    "M-NC-02"
+   ],
+   "title": "Racines réelles ou complexes",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "b": {
+     "unit": "",
+     "values": [
+      1,
+      3,
+      5
+     ]
+    },
+    "c": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      6,
+      10
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Équation $z^2 + [[b]]z + [[c]] = 0$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Les racines sont-elles complexes non réelles ?",
+     "choices": [
+      "Oui",
+      "Non"
+     ],
+     "correct": 0,
+     "correctExpr": "1 - (lt(b^2 - 4*c, 0))"
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Somme des racines ?",
+     "answer": "-b",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "numeric",
+     "prompt": "Produit des racines ?",
+     "answer": "c",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    }
+   ],
+   "hint": "Somme = −b/a, produit = c/a.",
+   "method": "Signe de Δ, relations coefficients-racines.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\Delta = [[=b^2-4*c]]$ ; somme $-[[b]]$, produit $[[c]]$."
+    }
+   ]
+  },
+  {
+   "id": "X-NC-03-c",
+   "notions": [
+    "M-NC-03"
+   ],
+   "title": "Affixe d'un vecteur",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      -3
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      2,
+      -1,
+      4
+     ]
+    },
+    "c": {
+     "unit": "",
+     "values": [
+      5,
+      -2,
+      0
+     ]
+    },
+    "d": {
+     "unit": "",
+     "values": [
+      3,
+      1,
+      -4
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$A$ a pour affixe $[[a]] + j([[b]])$ et $B$ a pour affixe $[[c]] + j([[d]])$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "complex",
+     "prompt": "Affixe du vecteur $\\overrightarrow{AB}$ ?",
+     "answer": "(c - a) + j*(d - b)",
+     "tolerance": 0.01,
+     "sig": 3,
+     "polar": false
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Longueur AB ?",
+     "answer": "sqrt((c - a)^2 + (d - b)^2)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "z(AB) = z_B − z_A.",
+   "method": "Différence des affixes, puis module.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$z_{AB} = [[=c-a]] + j([[=d-b]])$ ; $AB \\approx$ [[=sqrt((c-a)^2+(d-b)^2):3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-NC-03-d",
+   "notions": [
+    "M-NC-03"
+   ],
+   "title": "Milieu d'un segment",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      2,
+      4,
+      -2
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      1,
+      -3,
+      5
+     ]
+    },
+    "c": {
+     "unit": "",
+     "values": [
+      6,
+      0,
+      8
+     ]
+    },
+    "d": {
+     "unit": "",
+     "values": [
+      3,
+      7,
+      -1
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$z_A = [[a]] + j([[b]])$, $z_B = [[c]] + j([[d]])$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "complex",
+     "prompt": "Affixe du milieu de [AB] ?",
+     "answer": "(a + c)/2 + j*(b + d)/2",
+     "tolerance": 0.01,
+     "sig": 3,
+     "polar": false
+    }
+   ],
+   "hint": "Moyenne des affixes.",
+   "method": "z_I = (z_A + z_B)/2.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$z_I = [[=(a+c)/2]] + j([[=(b+d)/2]])$."
+    }
+   ]
+  },
+  {
+   "id": "X-NC-03-e",
+   "notions": [
+    "M-NC-03"
+   ],
+   "title": "Point sur une droite",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "k": {
+     "unit": "",
+     "values": [
+      -2,
+      1,
+      3
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On cherche les points $M$ d'affixe $z$ tels que $\\mathrm{Re}(z) = [[k]]$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Cet ensemble est :",
+     "choices": [
+      "une droite verticale",
+      "une droite horizontale",
+      "un cercle"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Le point d'affixe $[[k]] + 5j$ en fait-il partie ?",
+     "choices": [
+      "Oui",
+      "Non"
+     ],
+     "correct": 0,
+     "correctExpr": "1 - (1)"
+    }
+   ],
+   "hint": "Re(z) = abscisse.",
+   "method": "Abscisse fixée = droite parallèle à l'axe imaginaire.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Droite verticale d'équation $x = [[k]]$ ; $[[k]] + 5j$ y appartient."
+    }
+   ]
+  },
+  {
+   "id": "X-NC-04-c",
+   "notions": [
+    "M-NC-04"
+   ],
+   "title": "Forme exponentielle d'une impédance",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "R": {
+     "unit": "",
+     "values": [
+      30,
+      40,
+      60
+     ]
+    },
+    "X": {
+     "unit": "",
+     "values": [
+      -40,
+      30,
+      80
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$\\underline Z = [[R]] + j([[X]])$ Ω."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Module (Ω) ?",
+     "answer": "sqrt(R^2 + X^2)",
+     "unit": "Ω",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Argument (°) ?",
+     "answer": "deg(atan(X/R))",
+     "unit": "°",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "|Z| = √(R² + X²) ; arg = arctan(X/R) (R > 0).",
+   "method": "Passage algébrique → exponentielle.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$|\\underline Z| \\approx$ [[=sqrt(R^2+X^2):3|Ω]] ; $\\arg \\approx$ [[=deg(atan(X/R)):3]]°."
+    }
+   ]
+  },
+  {
+   "id": "X-NC-04-d",
+   "notions": [
+    "M-NC-04"
+   ],
+   "title": "Produit en forme exponentielle",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "r1": {
+     "unit": "",
+     "values": [
+      2,
+      5,
+      10
+     ]
+    },
+    "t1": {
+     "unit": "",
+     "values": [
+      30,
+      45,
+      60
+     ]
+    },
+    "r2": {
+     "unit": "",
+     "values": [
+      3,
+      4
+     ]
+    },
+    "t2": {
+     "unit": "",
+     "values": [
+      -20,
+      15,
+      90
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$z_1 = [[r1]]e^{j[[t1]]°}$ et $z_2 = [[r2]]e^{j([[t2]])°}$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Module de $z_1 z_2$ ?",
+     "answer": "r1*r2",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Argument de $z_1 z_2$ (°) ?",
+     "answer": "t1 + t2",
+     "unit": "°",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "numeric",
+     "prompt": "Module de $z_1/z_2$ ?",
+     "answer": "r1/r2",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "Modules multipliés, arguments ajoutés.",
+   "method": "Propriétés de la forme exponentielle.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$|z_1z_2| = [[=r1*r2]]$, $\\arg = [[=t1+t2]]°$ ; $|z_1/z_2| = [[=r1/r2:3]]$."
+    }
+   ]
+  },
+  {
+   "id": "X-NC-05-c",
+   "notions": [
+    "M-NC-05"
+   ],
+   "title": "Cercle de centre donné",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      -1
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      0,
+      3,
+      -2
+     ]
+    },
+    "k": {
+     "unit": "",
+     "values": [
+      2,
+      3,
+      5
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Ensemble des points $M$ d'affixe $z$ tels que $|z - ([[a]] + j([[b]]))| = [[k]]$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "C'est :",
+     "choices": [
+      "un cercle",
+      "une droite",
+      "une demi-droite"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Son rayon ?",
+     "answer": "k",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "choice",
+     "prompt": "Le point d'affixe $[[=a+k]] + j([[b]])$ est-il sur cet ensemble ?",
+     "choices": [
+      "Oui",
+      "Non"
+     ],
+     "correct": 0,
+     "correctExpr": "1 - (1)"
+    }
+   ],
+   "hint": "|z − a| = distance AM.",
+   "method": "Cercle de centre A, rayon k.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Cercle de centre $([[a]] ; [[b]])$ et de rayon [[k]] ; le point indiqué est à distance [[k]] du centre."
+    }
+   ]
+  },
+  {
+   "id": "X-NC-05-d",
+   "notions": [
+    "M-NC-05"
+   ],
+   "title": "Argument fixé",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "t": {
+     "unit": "",
+     "values": [
+      0,
+      45,
+      90,
+      -60
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Ensemble des points $M$ tels que $\\arg(z - 2) = [[t]]°$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "C'est :",
+     "choices": [
+      "une demi-droite d'origine le point d'affixe 2 (exclu)",
+      "un cercle de centre 2",
+      "une droite entière"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Angle avec l'axe des réels (°) ?",
+     "answer": "t",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    }
+   ],
+   "hint": "arg(z − a) = angle du vecteur AM.",
+   "method": "Demi-droite issue de A.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Demi-droite issue du point d'affixe 2, d'angle [[t]]°, privée de son origine."
+    }
+   ]
+  },
+  {
+   "id": "X-NC-05-e",
+   "notions": [
+    "M-NC-05"
+   ],
+   "title": "Disque",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "r": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      4
+     ]
+    },
+    "x": {
+     "unit": "",
+     "values": [
+      0.5,
+      1.5,
+      3
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On considère $|z| \\le [[r]]$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Le point d'affixe $[[x]] + j[[x]]$ vérifie-t-il l'inégalité ?",
+     "choices": [
+      "Oui",
+      "Non"
+     ],
+     "correct": 0,
+     "correctExpr": "1 - (lt(x*sqrt(2), r + 0.000001))"
+    }
+   ],
+   "hint": "|x + jx| = x√2.",
+   "method": "Comparer le module au rayon.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$|[[x]] + j[[x]]| = [[x]]\\sqrt2 \\approx$ [[=x*sqrt(2):3]], à comparer à [[r]]."
+    }
+   ]
+  },
+  {
+   "id": "X-NC-06-c",
+   "notions": [
+    "M-NC-06"
+   ],
+   "title": "Rotation d'un vecteur",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "r": {
+     "unit": "",
+     "values": [
+      5,
+      10
+     ]
+    },
+    "t": {
+     "unit": "",
+     "values": [
+      0,
+      30
+     ]
+    },
+    "a": {
+     "unit": "",
+     "values": [
+      90,
+      -120,
+      120
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On multiplie $z = [[r]]e^{j[[t]]°}$ par $e^{j([[a]])°}$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Module du résultat ?",
+     "answer": "r",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Argument du résultat (°) ?",
+     "answer": "t + a",
+     "unit": "°",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "Multiplier par e^(jα) = tourner de α.",
+   "method": "Le module ne change pas.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Module [[r]], argument [[=t+a]]° : c'est le principe de l'opérateur $a = e^{j120°}$ en triphasé."
+    }
+   ]
+  },
+  {
+   "id": "X-NC-06-d",
+   "notions": [
+    "M-NC-06"
+   ],
+   "title": "Admittance",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "R": {
+     "unit": "",
+     "values": [
+      3,
+      6,
+      8
+     ]
+    },
+    "X": {
+     "unit": "",
+     "values": [
+      4,
+      8,
+      6
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$\\underline Z = [[R]] + j[[X]]$ Ω."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "complex",
+     "prompt": "Admittance $\\underline Y = 1/\\underline Z$ (S) ?",
+     "answer": "1/(R + j*X)",
+     "tolerance": 0.01,
+     "sig": 3,
+     "polar": false
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Module de $\\underline Y$ (S) ?",
+     "answer": "1/sqrt(R^2 + X^2)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "1/(a + jb) = (a − jb)/(a² + b²).",
+   "method": "Conjugué au dénominateur.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\underline Y = \\dfrac{[[R]] - j[[X]]}{[[=R^2+X^2]]} \\approx$ [[=1/(R+j*X):3]] S."
+    }
+   ]
+  },
+  {
+   "id": "X-NC-06-e",
+   "notions": [
+    "M-NC-06"
+   ],
+   "title": "Translation",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      1,
+      3,
+      -2
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      2,
+      -1,
+      4
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On applique $z \\mapsto z + ([[a]] + j([[b]]))$ au point d'affixe $1 + j$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "complex",
+     "prompt": "Affixe de l'image ?",
+     "answer": "(1 + a) + j*(1 + b)",
+     "tolerance": 0.01,
+     "sig": 3,
+     "polar": false
+    }
+   ],
+   "hint": "Ajouter un complexe = translater.",
+   "method": "Addition des parties réelles et imaginaires.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$[[=1+a]] + j([[=1+b]])$."
+    }
+   ]
+  },
+  {
+   "id": "X-NC-07-c",
+   "notions": [
+    "M-NC-07"
+   ],
+   "title": "Courant total par Fresnel",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "I1": {
+     "unit": "",
+     "values": [
+      3,
+      4,
+      6
+     ]
+    },
+    "I2": {
+     "unit": "",
+     "values": [
+      4,
+      3,
+      8
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Deux courants efficaces : $I_1 =$ [[I1]] A en phase avec la tension, $I_2 =$ [[I2]] A en retard de 90°."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Courant total (A) ?",
+     "answer": "sqrt(I1^2 + I2^2)",
+     "unit": "A",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Déphasage du courant total (°) ?",
+     "answer": "-deg(atan(I2/I1))",
+     "unit": "°",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Vecteurs perpendiculaires : Pythagore.",
+   "method": "Somme vectorielle.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$I = \\sqrt{[[I1]]^2 + [[I2]]^2} \\approx$ [[=sqrt(I1^2+I2^2):3|A]] ; retard de [[=deg(atan(I2/I1)):3]]°."
+    }
+   ]
+  },
+  {
+   "id": "X-NC-07-d",
+   "notions": [
+    "M-NC-07"
+   ],
+   "title": "Somme de deux sinusoïdes",
+   "difficulty": 3,
+   "validated": false,
+   "params": {
+    "A": {
+     "unit": "",
+     "values": [
+      100,
+      200
+     ]
+    },
+    "B": {
+     "unit": "",
+     "values": [
+      100,
+      150
+     ]
+    },
+    "p": {
+     "unit": "",
+     "values": [
+      60,
+      90,
+      120
+     ]
+    }
+   },
+   "vars": {
+    "Z": "A + B*exp(j*rad(p))"
+   },
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$u_1 = [[A]]\\sqrt2\\sin\\omega t$ et $u_2 = [[B]]\\sqrt2\\sin(\\omega t + [[p]]°)$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur efficace de $u_1 + u_2$ (V) ?",
+     "answer": "abs(Z)",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Phase de $u_1 + u_2$ (°) ?",
+     "answer": "deg(arg(Z))",
+     "unit": "°",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Associe à chaque tension le complexe U∠φ.",
+   "method": "Addition des complexes associés.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\underline U \\approx$ [[=Z:3]], soit [[=abs(Z):3|V]] et [[=deg(arg(Z)):3]]°."
+    }
+   ]
+  },
+  {
+   "id": "X-NC-07-e",
+   "notions": [
+    "M-NC-07"
+   ],
+   "title": "Vecteur de Fresnel et expression temporelle",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "U": {
+     "unit": "",
+     "values": [
+      12,
+      230,
+      400
+     ]
+    },
+    "p": {
+     "unit": "",
+     "values": [
+      -30,
+      45,
+      60
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Le vecteur de Fresnel d'une tension a pour longueur [[U]] V et pour angle [[p]]°."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Amplitude de la tension (V) ?",
+     "answer": "U*sqrt(2)",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Phase à l'origine (rad) ?",
+     "answer": "rad(p)",
+     "unit": "rad",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Longueur = valeur efficace.",
+   "method": "u(t) = U√2 sin(ωt + φ).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$u(t) = [[U]]\\sqrt2\\sin(\\omega t + [[p]]°)$, amplitude ≈ [[=U*sqrt(2):3|V]]."
+    }
+   ]
+  },
+  {
+   "id": "X-NC-08-c",
+   "notions": [
+    "M-NC-08"
+   ],
+   "title": "Dérivée et facteur jω",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "L": {
+     "unit": "",
+     "values": [
+      0.1,
+      0.2,
+      0.05
+     ]
+    },
+    "I": {
+     "unit": "",
+     "values": [
+      2,
+      5
+     ]
+    },
+    "f": {
+     "unit": "",
+     "values": [
+      50,
+      60
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Le courant dans une bobine de [[L]] H est $\\underline I = [[I]]$ A (efficace, phase nulle), $f =$ [[f]] Hz. Dériver revient à multiplier par $j\\omega$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "complex",
+     "prompt": "Tension complexe $\\underline U = jL\\omega\\underline I$ (V) ?",
+     "answer": "j*L*2*pi*f*I",
+     "tolerance": 0.01,
+     "sig": 3,
+     "polar": false
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Avance de la tension sur le courant (°) ?",
+     "answer": "90",
+     "unit": "°",
+     "tolerance": 0.001,
+     "sig": 3
+    }
+   ],
+   "hint": "j = rotation de +90°.",
+   "method": "u = L di/dt ↔ U = jLωI.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\underline U = j \\times [[L]] \\times [[=2*pi*f:4]] \\times [[I]] \\approx j$[[=L*2*pi*f*I:3]] V : avance de 90°."
+    }
+   ]
+  },
+  {
+   "id": "X-NC-08-d",
+   "notions": [
+    "M-NC-08"
+   ],
+   "title": "Intégration et condensateur",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "C": {
+     "unit": "F",
+     "values": [
+      1e-05,
+      4.7e-05,
+      0.0001
+     ]
+    },
+    "I": {
+     "unit": "",
+     "values": [
+      0.5,
+      1,
+      2
+     ]
+    },
+    "f": {
+     "unit": "",
+     "values": [
+      50
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un courant $\\underline I = [[I]]$ A traverse un condensateur de [[C]] à 50 Hz. Intégrer revient à diviser par $j\\omega$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "complex",
+     "prompt": "Tension $\\underline U = \\dfrac{\\underline I}{jC\\omega}$ (V) ?",
+     "answer": "I/(j*C*100*pi)",
+     "tolerance": 0.01,
+     "sig": 3,
+     "polar": false
+    }
+   ],
+   "hint": "1/j = −j.",
+   "method": "Diviser par jCω.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\underline U = -j\\dfrac{[[I]]}{[[C]] \\times 100\\pi} \\approx$ [[=I/(j*C*100*pi):3]] V (retard de 90°)."
+    }
+   ]
+  },
+  {
+   "id": "X-NC-08-e",
+   "notions": [
+    "M-NC-08"
+   ],
+   "title": "Argument selon le quadrant",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      -3,
+      -4,
+      2
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      4,
+      -3,
+      -5
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$z = [[a]] + j([[b]])$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Argument dans ]−180° ; 180°] (°) ?",
+     "answer": "deg(atan2(b, a))",
+     "unit": "°",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "arctan(b/a) ne suffit pas si a < 0 : ajoute ou retranche 180°.",
+   "method": "Placer le point dans le plan.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\arg z \\approx$ [[=deg(atan2(b,a)):3]]° (arctan(b/a) = [[=deg(atan(b/a)):3]]°, corrigé selon le quadrant)."
+    }
+   ]
+  },
+  {
+   "id": "X-NC-09-c",
+   "notions": [
+    "M-NC-09"
+   ],
+   "title": "Évaluer une fonction de transfert",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "K": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      10
+     ]
+    },
+    "w": {
+     "unit": "",
+     "values": [
+      100,
+      1000
+     ]
+    },
+    "tau": {
+     "unit": "",
+     "values": [
+      0.001,
+      0.01
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$\\underline H(j\\omega) = \\dfrac{[[K]]}{1 + j\\omega \\times [[tau]]}$ avec $\\omega =$ [[w]] rad/s."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "complex",
+     "prompt": "$\\underline H$ ?",
+     "answer": "K/(1 + j*w*tau)",
+     "tolerance": 0.01,
+     "sig": 3,
+     "polar": false
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "$|\\underline H|$ ?",
+     "answer": "K/sqrt(1 + (w*tau)^2)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Remplace ω puis divise.",
+   "method": "Quotient de complexes.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\underline H \\approx$ [[=K/(1+j*w*tau):3]], module [[=K/sqrt(1+(w*tau)^2):3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-NC-09-d",
+   "notions": [
+    "M-NC-09"
+   ],
+   "title": "Polynôme complexe",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      1,
+      -1,
+      2
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$P(z) = z^2 + [[a]]z + [[b]]$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "complex",
+     "prompt": "$P(j)$ ?",
+     "answer": "j^2 + a*j + b",
+     "tolerance": 0.01,
+     "sig": 3,
+     "polar": false
+    },
+    {
+     "id": "q2",
+     "kind": "complex",
+     "prompt": "$P(1 + j)$ ?",
+     "answer": "(1 + j)^2 + a*(1 + j) + b",
+     "tolerance": 0.01,
+     "sig": 3,
+     "polar": false
+    }
+   ],
+   "hint": "j² = −1 ; (1 + j)² = 2j.",
+   "method": "Remplacer z et développer.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P(j) = [[=b-1]] + j[[a]]$ ; $P(1+j) \\approx$ [[=(1+j)^2+a*(1+j)+b:3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-NC-09-e",
+   "notions": [
+    "M-NC-09"
+   ],
+   "title": "Impédance d'un circuit RC parallèle",
+   "difficulty": 3,
+   "validated": false,
+   "params": {
+    "R": {
+     "unit": "",
+     "values": [
+      100,
+      1000
+     ]
+    },
+    "C": {
+     "unit": "F",
+     "values": [
+      1e-06,
+      1e-05
+     ]
+    },
+    "w": {
+     "unit": "",
+     "values": [
+      100,
+      1000
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$\\underline Z = \\dfrac{R}{1 + jRC\\omega}$ avec $R =$ [[R]] Ω, $C =$ [[C]], $\\omega =$ [[w]] rad/s."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "complex",
+     "prompt": "$\\underline Z$ (Ω) ?",
+     "answer": "R/(1 + j*R*C*w)",
+     "tolerance": 0.01,
+     "sig": 3,
+     "polar": false
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Module (Ω) ?",
+     "answer": "R/sqrt(1 + (R*C*w)^2)",
+     "unit": "Ω",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Fraction rationnelle en jω.",
+   "method": "Calcul complexe.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\underline Z \\approx$ [[=R/(1+j*R*C*w):3]] Ω, module [[=R/sqrt(1+(R*C*w)^2):3|Ω]]."
+    }
+   ]
+  },
+  {
+   "id": "X-CV-01-c",
+   "notions": [
+    "M-CV-01"
+   ],
+   "title": "Décomposer une force",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "F": {
+     "unit": "",
+     "values": [
+      100,
+      250,
+      500
+     ]
+    },
+    "a": {
+     "unit": "",
+     "values": [
+      20,
+      30,
+      45,
+      60
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une force de [[F]] N fait un angle de [[a]]° avec l'horizontale."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Composante horizontale (N) ?",
+     "answer": "F*cos(rad(a))",
+     "unit": "N",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Composante verticale (N) ?",
+     "answer": "F*sin(rad(a))",
+     "unit": "N",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Fx = F cos α, Fy = F sin α.",
+   "method": "Projection sur les axes.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$F_x \\approx$ [[=F*cos(rad(a)):3|N]], $F_y \\approx$ [[=F*sin(rad(a)):3|N]]."
+    }
+   ]
+  },
+  {
+   "id": "X-CV-01-d",
+   "notions": [
+    "M-CV-01"
+   ],
+   "title": "Vecteur de l'espace",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "x": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    },
+    "y": {
+     "unit": "",
+     "values": [
+      2,
+      -2,
+      4
+     ]
+    },
+    "z": {
+     "unit": "",
+     "values": [
+      2,
+      1,
+      -6
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$\\vec u = [[x]]\\vec i + ([[y]])\\vec j + ([[z]])\\vec k$ dans une base orthonormée."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Norme de $\\vec u$ ?",
+     "answer": "sqrt(x^2 + y^2 + z^2)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Coordonnée de $3\\vec u$ selon $\\vec k$ ?",
+     "answer": "3*z",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    }
+   ],
+   "hint": "‖u‖ = √(x² + y² + z²).",
+   "method": "Norme en base orthonormée.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\|\\vec u\\| \\approx$ [[=sqrt(x^2+y^2+z^2):3]] ; $3\\vec u$ a pour troisième coordonnée [[=3*z]]."
+    }
+   ]
+  },
+  {
+   "id": "X-CV-01-e",
+   "notions": [
+    "M-CV-01"
+   ],
+   "title": "Somme de vecteurs",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      3,
+      -1,
+      4
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      2,
+      5,
+      -3
+     ]
+    },
+    "c": {
+     "unit": "",
+     "values": [
+      -1,
+      2,
+      6
+     ]
+    },
+    "d": {
+     "unit": "",
+     "values": [
+      4,
+      -2,
+      1
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$\\vec u([[a]] ; [[b]])$ et $\\vec v([[c]] ; [[d]])$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Abscisse de $\\vec u + 2\\vec v$ ?",
+     "answer": "a + 2*c",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Ordonnée de $\\vec u + 2\\vec v$ ?",
+     "answer": "b + 2*d",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    }
+   ],
+   "hint": "Opérations coordonnée par coordonnée.",
+   "method": "Combinaison linéaire.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\vec u + 2\\vec v = ([[=a+2*c]] ; [[=b+2*d]])$."
+    }
+   ]
+  },
+  {
+   "id": "X-CV-02-c",
+   "notions": [
+    "M-CV-02"
+   ],
+   "title": "Produit scalaire en coordonnées",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      4,
+      -1,
+      2
+     ]
+    },
+    "c": {
+     "unit": "",
+     "values": [
+      3,
+      5,
+      -2
+     ]
+    },
+    "d": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      6
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$\\vec u([[a]] ; [[b]])$ et $\\vec v([[c]] ; [[d]])$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$\\vec u \\cdot \\vec v$ ?",
+     "answer": "a*c + b*d",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Les vecteurs sont-ils orthogonaux ?",
+     "choices": [
+      "Oui",
+      "Non"
+     ],
+     "correct": 0,
+     "correctExpr": "1 - (eq(a*c + b*d, 0))"
+    }
+   ],
+   "hint": "u·v = xx' + yy'.",
+   "method": "Expression analytique.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\vec u \\cdot \\vec v = [[=a*c+b*d]]$."
+    }
+   ]
+  },
+  {
+   "id": "X-CV-02-d",
+   "notions": [
+    "M-CV-02"
+   ],
+   "title": "Puissance et produit scalaire",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "F": {
+     "unit": "",
+     "values": [
+      200,
+      500
+     ]
+    },
+    "v": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    },
+    "a": {
+     "unit": "",
+     "values": [
+      0,
+      30,
+      60
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une force de [[F]] N tire un chariot à [[v]] m/s ; l'angle entre la force et la vitesse vaut [[a]]°."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Puissance $P = \\vec F \\cdot \\vec v$ (W) ?",
+     "answer": "F*v*cos(rad(a))",
+     "unit": "W",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "u·v = ‖u‖‖v‖cos θ.",
+   "method": "Expression avec l'angle.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P = [[F]] \\times [[v]] \\times \\cos [[a]]° \\approx$ [[=F*v*cos(rad(a)):3|W]]."
+    }
+   ]
+  },
+  {
+   "id": "X-CV-02-e",
+   "notions": [
+    "M-CV-02"
+   ],
+   "title": "Angle entre deux vecteurs",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      1,
+      3
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      2,
+      1
+     ]
+    },
+    "c": {
+     "unit": "",
+     "values": [
+      4,
+      2
+     ]
+    },
+    "d": {
+     "unit": "",
+     "values": [
+      1,
+      5
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$\\vec u([[a]] ; [[b]])$, $\\vec v([[c]] ; [[d]])$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Angle entre $\\vec u$ et $\\vec v$ (°) ?",
+     "answer": "deg(acos((a*c + b*d)/(sqrt(a^2 + b^2)*sqrt(c^2 + d^2))))",
+     "unit": "°",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "cos θ = u·v/(‖u‖‖v‖).",
+   "method": "Égaler les deux expressions du produit scalaire.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\cos\\theta = \\dfrac{[[=a*c+b*d]]}{\\sqrt{[[=a^2+b^2]]}\\sqrt{[[=c^2+d^2]]}}$, $\\theta \\approx$ [[=deg(acos((a*c+b*d)/(sqrt(a^2+b^2)*sqrt(c^2+d^2)))):3]]°."
+    }
+   ]
+  }
+ ]
+}

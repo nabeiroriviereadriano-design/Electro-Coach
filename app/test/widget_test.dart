@@ -208,7 +208,7 @@ void main() {
     await reveal(t, find.text('Voir le corrigé'));
     await t.tap(find.text('Voir le corrigé'));
     await t.pumpAndSettle();
-    await reveal(t, find.text('Calcul détaillé'));
+    await reveal(t, find.text('Calcul détaillé').first);
     expect(find.text('Calcul détaillé'), findsWidgets);
     expect(t.takeException(), isNull);
   });

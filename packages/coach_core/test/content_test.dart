@@ -20,9 +20,11 @@ void main() {
 
   test('le référentiel est complet', () {
     expect(lib.notions.length, 189);
-    expect(lib.notions.where((n) => n.inProgramme).length, 178);
+    expect(lib.notions.where((n) => n.inProgramme).length, 176);
     expect(lib.byId['M-CV-X2']!.inProgramme, isFalse);
-    expect(lib.byId['S-PR-08']!.status, NotionStatus.toDecide);
+    expect(lib.byId['S-PR-08']!.inProgramme, isFalse);
+    expect(lib.byId['S-DE-03']!.inProgramme, isFalse);
+    expect(lib.byId['S-EL-02']!.inProgramme, isTrue);
   });
 
   test('tout le contenu est valide (corrigés recalculés sur 50 tirages)', () {
@@ -93,7 +95,7 @@ void main() {
   group('couverture', () {
     test('le contenu de démonstration n\'est pas « conforme » (non relu)', () {
       final c = computeCoverage(lib);
-      expect(c.total, 178);
+      expect(c.total, 176);
       expect(c.count(CoverageState.conform), 0);
       expect(c.ratio, 0);
       final s = c.items.firstWhere((i) => i.notion.id == 'S-EL-10');

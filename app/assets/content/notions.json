@@ -1401,7 +1401,7 @@
    "chapter": "Compétences",
    "title": "Réaliser",
    "year": null,
-   "status": "Périmètre à arbitrer",
+   "status": "Hors programme",
    "skills": "Organiser le poste de travail ; régler le matériel ; mettre en œuvre un protocole ; effectuer des relevés ; respecter les règles de sécurité ; connaître le matériel et ses limites",
    "formulas": "",
    "prerequisites": [
@@ -1409,7 +1409,7 @@
    ],
    "reference": "Référentiel BTS ET (arrêté du 21/02/2020 mod.), programme de physique-chimie – compétences de la démarche expérimentale",
    "inventoryChecked": true,
-   "remark": "Manipulation réelle impossible dans l'appli : à traiter par protocoles et relevés fournis (voir onglet Points à arbitrer)"
+   "remark": "Exclu par l'étudiant le 09/12/2026 : pas de manipulations"
   },
   {
    "id": "S-DE-04",
@@ -1962,7 +1962,7 @@
    "chapter": "Lois de l'électricité",
    "title": "Conventions générateur et récepteur ; schémas normalisés",
    "year": null,
-   "status": "Périmètre à arbitrer",
+   "status": "Non développé",
    "skills": "Orienter tensions et courants ; utiliser les conventions ; lire et tracer un schéma normalisé ; câbler d'après un schéma",
    "formulas": "",
    "prerequisites": [
@@ -1970,7 +1970,7 @@
    ],
    "reference": "Référentiel BTS ET (arrêté du 21/02/2020 mod.), programme de physique-chimie – Énergie et électricité",
    "inventoryChecked": true,
-   "remark": "La capacité « câbler d'après un schéma » touche l'exclusion « cours de câblage » : proposer lecture de schéma seulement"
+   "remark": "Validé le 09/12/2026 : lecture et tracé de schémas uniquement, pas de câblage"
   },
   {
    "id": "S-EL-03",
@@ -3223,7 +3223,7 @@
    "chapter": "Automate programmable",
    "title": "Structure d'un automate dans une boucle de régulation",
    "year": null,
-   "status": "Périmètre à arbitrer",
+   "status": "Hors programme",
    "skills": "Décrire la structure d'un automate en lien avec une boucle de régulation ou d'asservissement",
    "formulas": "",
    "prerequisites": [
@@ -3231,7 +3231,7 @@
    ],
    "reference": "Référentiel BTS ET (arrêté du 21/02/2020 mod.), programme de physique-chimie – Maîtrise des procédés",
    "inventoryChecked": true,
-   "remark": "Au programme officiel de physique-chimie, mais ton cahier des charges exclut les automates : à trancher"
+   "remark": "Exclu par l'étudiant le 09/12/2026 : pas d'automatisme"
   }
  ]
 }

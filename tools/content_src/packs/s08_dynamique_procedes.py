@@ -66,12 +66,6 @@ courses = [
                  ["I (temps Ti)", "annule l'écart statique ; trop d'intégrale (Ti petit) rend oscillant"], ["D (temps Td)", "anticipe en réagissant à la vitesse de variation ; sensible au bruit"]),
            T("**Sens d'action** : si une augmentation de la commande fait augmenter la mesure (procédé direct), le régulateur doit être **inverse** (la commande diminue quand la mesure dépasse la consigne), et réciproquement. Exemple : chauffage → régulateur inverse ; refroidissement → régulateur direct."),
            METHOD("Réglage indicatif à partir du modèle de Broïda (gain K, constante de temps T, retard τ) ou par essais successifs : régler P seul jusqu'à une réponse peu oscillante, puis ajouter I pour supprimer l'écart, enfin D si nécessaire.", "Réglage")),
-    course("C-PR-08", "S-PR-08", "L'automate programmable dans une boucle",
-           T("Dans une installation, la boucle de régulation est souvent réalisée par un **automate programmable** : ses **entrées analogiques** (4-20 mA, 0-10 V) reçoivent la mesure ; un **bloc PID** calcule la commande ; une **sortie analogique** pilote l'actionneur (variateur, vanne), ou une **sortie TOR** commande un contacteur."),
-           TABLE(["Partie", "Rôle dans la boucle"], ["alimentation", "fournit l'énergie au processeur et aux cartes"], ["processeur (CPU)", "exécute le cycle : lecture des entrées → calcul → écriture des sorties"],
-                 ["cartes d'entrées/sorties", "interface avec capteurs et actionneurs ; conversion analogique-numérique"], ["communication", "liaison avec la supervision et les autres équipements"]),
-           T("Le **temps de cycle** de l'automate joue le rôle de période d'échantillonnage : il doit être petit devant la constante de temps du procédé."),
-           TIP("Seule la structure est traitée ici ; la programmation des automates relève d'autres enseignements.")),
 ]
 
 exercises = [
@@ -262,21 +256,6 @@ exercises = [
        hint="y = Kp ε pour l'action P.",
        method="Effets des actions P, I, D.",
        solution=[T("$\\Delta y = [[Kp]] \\times [[e]] = [[=Kp*e]]$ % ; l'intégrale annule l'écart ; la dérivée amplifie le bruit.")]),
-    ex("X-PR-08-a", "S-PR-08", "Structure d'un automate", 1,
-       questions=[mcq("q1", "La mesure 4-20 mA d'un capteur arrive sur :", "une entrée analogique", "une sortie TOR", "l'alimentation"),
-                  mcq("q2", "Le cycle d'un automate est :", "lecture des entrées → traitement → écriture des sorties", "écriture → lecture → arrêt", "aléatoire"),
-                  mcq("q3", "La consigne de vitesse envoyée à un variateur passe par :", "une sortie analogique (ou un bus)", "une entrée TOR", "la batterie de sauvegarde")],
-       hint="Entrées = capteurs, sorties = actionneurs.",
-       method="Structure matérielle de l'automate.",
-       solution=[T("Entrée analogique ; cycle lecture-traitement-écriture ; sortie analogique ou bus vers le variateur.")]),
-    ex("X-PR-08-b", "S-PR-08", "Temps de cycle et constante de temps", 2,
-       params={"tc": P(values=[10, 20, 50]), "tau": P(values=[0.1, 1, 30])},
-       statement=[T("Un automate a un temps de cycle de [[tc]] ms ; le procédé a une constante de temps de [[tau]] s.")],
-       questions=[num("q1", "Rapport constante de temps / temps de cycle ?", "tau*1000/tc", tol=0.01),
-                  yesno("q2", "Le temps de cycle est-il au moins 10 fois plus petit que la constante de temps ?", "gt(tau*1000/tc, 9.99)")],
-       hint="Le temps de cycle joue le rôle de période d'échantillonnage.",
-       method="Comparer les deux durées.",
-       solution=[T("Rapport : [[=tau*1000/tc:3]] ; il faut un cycle petit devant τ pour une régulation correcte.")]),
 ]
 
 PACK = pack("sciences-dynamique-procedes", courses, [], exercises)

@@ -134,7 +134,7 @@ exercises = [
        solution=[T("Condensateur en parallèle pour la tension, bobine en série pour le courant ; on supprime les harmoniques.")]),
     ex("X-QE-05-a", "S-QE-05", "Types de perturbations", 1,
        questions=[mcq("q1", "Un parasite HF transmis par le câble d'alimentation est une perturbation :", "conduite", "rayonnée", "électrostatique"),
-                  mcq("q2", "Un talkie-walkie près d'un automate crée une perturbation :", "rayonnée", "conduite", "thermique"),
+                  mcq("q2", "Un talkie-walkie près d'un transmetteur de mesure crée une perturbation :", "rayonnée", "conduite", "thermique"),
                   mcq("q3", "La susceptibilité d'un appareil est :", "sa sensibilité aux perturbations reçues", "sa capacité à perturber", "sa puissance")],
        hint="Conduit = par les fils ; rayonné = par l'air.",
        method="Classer les perturbations.",

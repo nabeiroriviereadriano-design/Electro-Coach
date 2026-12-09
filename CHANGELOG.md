@@ -1,5 +1,10 @@
 # Nouveautés
 
+## 0.4.1
+
+- Périmètre tranché : l'automate programmable et les manipulations expérimentales (« Réaliser ») sont retirés du programme et de l'appli ; la lecture et le tracé de schémas normalisés restent au programme (sans câblage).
+- 176 notions au programme, toutes avec cours et exercices.
+
 ## 0.4.0
 
 - Programme de l'établissement intégré : 15 notions ajoutées, avec cours et exercices corrigés (178 notions au programme, 372 exercices).

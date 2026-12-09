@@ -1015,7 +1015,7 @@
     {
      "id": "q2",
      "kind": "choice",
-     "prompt": "Un talkie-walkie près d'un automate crée une perturbation :",
+     "prompt": "Un talkie-walkie près d'un transmetteur de mesure crée une perturbation :",
      "choices": [
       "rayonnée",
       "conduite",

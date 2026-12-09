@@ -8,6 +8,7 @@ import '../render/blocks.dart';
 import '../render/rich_content.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
+import '../widgets/calculator_sheet.dart';
 import '../widgets/common.dart';
 import 'exercise_screen.dart';
 
@@ -215,6 +216,7 @@ class _ExamRunScreenState extends State<ExamRunScreen> {
       appBar: AppBar(
         title: Text(done ? 'Copie corrigée' : widget.kind.title, style: const TextStyle(fontSize: 16)),
         actions: [
+          const CalculatorButton(),
           if (widget.timed && !done)
             Padding(
               padding: const EdgeInsets.only(right: 16),

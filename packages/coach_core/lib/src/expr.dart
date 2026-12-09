@@ -1,6 +1,8 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'complex.dart';
+import 'units.dart';
 
 /// Erreur de lecture ou de calcul d'une expression, avec un message en français
 /// montrable à l'étudiant.
@@ -16,6 +18,57 @@ class ExprError implements Exception {
 abstract class Expr {
   Complex eval(Map<String, Complex> env);
   Set<String> get variables;
+
+  /// Priorité pour le parenthésage TeX : 1 addition, 2 produit, 3 opposé,
+  /// 4 puissance, 5 élément simple.
+  int get prec => 5;
+
+  /// Écriture TeX. Avec [values], les variables sont remplacées par leur
+  /// valeur numérique (pour un corrigé détaillé).
+  String tex([Map<String, Complex>? values]);
+}
+
+/// Nombre réel en TeX, à la française (virgule, × 10^n).
+String texNumber(double v, {int sig = 4}) {
+  var s = formatNumber(v, sig: sig);
+  s = s.replaceAllMapped(RegExp(r'10\^(−?\d+)'), (m) => '10^{${m.group(1)!.replaceAll('−', '-')}}');
+  return s.replaceAll('×', '\\times').replaceAll('−', '-').replaceAll(',', '{,}').replaceAll('\u202f', '\\,').replaceAll(' ', '\\,');
+}
+
+String _texValue(Complex v) {
+  if (v.isReal) return texNumber(v.re);
+  final re = v.re.abs() <= 1e-12 * v.abs ? '' : texNumber(v.re);
+  final im = texNumber(v.im.abs());
+  if (re.isEmpty) return '${v.im < 0 ? '-' : ''}j$im';
+  return '\\left($re ${v.im < 0 ? '-' : '+'} j$im\\right)';
+}
+
+const Map<String, String> _greek = {
+  'alpha': '\\alpha', 'al': '\\alpha', 'beta': '\\beta', 'gamma': '\\gamma', 'delta': '\\delta', 'eta': '\\eta',
+  'theta': '\\theta', 'th': '\\theta', 'lam': '\\lambda', 'lambda': '\\lambda', 'mu': '\\mu', 'rho': '\\rho',
+  'sigma': '\\sigma', 'tau': '\\tau', 'phi': '\\varphi', 'ph': '\\varphi', 'omega': '\\omega', 'w': '\\omega',
+  'pi': '\\pi', 'π': '\\pi', 'Phi': '\\Phi', 'Delta': '\\Delta', 'Omega': '\\Omega', 'eps': '\\varepsilon',
+};
+
+/// Nom de variable en TeX : « UR » → U_{R}, « t1 » → t_{1}, « eta » → η,
+/// « dt » → Δt, « mur » → μ_{r}.
+String texName(String n) {
+  final g = _greek[n];
+  if (g != null) return g;
+  if (n.length > 1 && n.startsWith('d') && RegExp(r'^[A-Za-z]').hasMatch(n.substring(1)) && !_greek.containsKey(n)) {
+    return '\\Delta ${texName(n.substring(1))}';
+  }
+  for (final k in ['lambda', 'omega', 'sigma', 'alpha', 'theta', 'delta', 'gamma', 'beta', 'eta', 'tau', 'phi', 'rho', 'lam', 'mu']) {
+    if (n.length > k.length && n.startsWith(k)) return '${_greek[k]}_{${n.substring(k.length)}}';
+  }
+  if (n.length == 1) return n;
+  return '${n[0]}_{${n.substring(1)}}';
+}
+
+String _par(Expr e, int min, Map<String, Complex>? v) {
+  final t = e.tex(v);
+  final needs = e.prec < min || (v != null && e is _Var && (v[e.name]?.re ?? 0) < 0 && min > 1) || (e is _Num && e.v.re < 0 && min > 1);
+  return needs ? '\\left($t\\right)' : t;
 }
 
 class _Num extends Expr {
@@ -25,6 +78,8 @@ class _Num extends Expr {
   Complex eval(Map<String, Complex> env) => v;
   @override
   Set<String> get variables => const {};
+  @override
+  String tex([Map<String, Complex>? values]) => _texValue(v);
 }
 
 class _Var extends Expr {
@@ -41,6 +96,13 @@ class _Var extends Expr {
 
   @override
   Set<String> get variables => constants.containsKey(name) ? const {} : {name};
+
+  @override
+  String tex([Map<String, Complex>? values]) {
+    if (constants.containsKey(name)) return name == 'pi' || name == 'π' ? '\\pi' : name;
+    final v = values?[name];
+    return v != null ? _texValue(v) : texName(name);
+  }
 }
 
 class _Neg extends Expr {
@@ -50,6 +112,10 @@ class _Neg extends Expr {
   Complex eval(Map<String, Complex> env) => -a.eval(env);
   @override
   Set<String> get variables => a.variables;
+  @override
+  int get prec => 3;
+  @override
+  String tex([Map<String, Complex>? values]) => '-${_par(a, 3, values)}';
 }
 
 class _Bin extends Expr {
@@ -79,6 +145,32 @@ class _Bin extends Expr {
 
   @override
   Set<String> get variables => {...a.variables, ...b.variables};
+
+  @override
+  int get prec => switch (op) { '+' || '-' => 1, '*' || '/' => 2, '^' => 4, _ => 0 };
+
+  @override
+  String tex([Map<String, Complex>? values]) {
+    switch (op) {
+      case '+':
+        return '${a.tex(values)} + ${_par(b, 2, values)}';
+      case '-':
+        return '${a.tex(values)} - ${_par(b, 2, values)}';
+      case '*':
+        // angle en degrés écrit avec « ° » : 30° plutôt que 30 × π/180
+        if (b is _Num && ((b as _Num).v.re - math.pi / 180).abs() < 1e-15) return '${_par(a, 4, values)}^{\\circ}';
+        final la = _par(a, 2, values), lb = _par(b, 3, values);
+        final juxt = values == null && a is _Num && (b is _Var || b is _Call);
+        return juxt ? '$la\\,$lb' : '$la \\times $lb';
+      case '/':
+        return '\\dfrac{${a.tex(values)}}{${b.tex(values)}}';
+      case '^':
+        return '${_par(a, 5, values)}^{${b.tex(values)}}';
+      case '∠':
+        return '${a.tex(values)} \\angle ${b.tex(values)}';
+    }
+    return '${a.tex(values)} $op ${b.tex(values)}';
+  }
 }
 
 class _Call extends Expr {
@@ -95,16 +187,88 @@ class _Call extends Expr {
 
   @override
   Set<String> get variables => {for (final a in args) ...a.variables};
+
+  @override
+  String tex([Map<String, Complex>? values]) {
+    String arg(int i) => args.length > i ? args[i].tex(values) : '';
+    String p(String t) => '\\left($t\\right)';
+    switch (name) {
+      case 'sqrt':
+      case 'racine':
+      case 'rac':
+        return '\\sqrt{${arg(0)}}';
+      case 'abs':
+      case 'mod':
+        return '\\left|${arg(0)}\\right|';
+      case 'exp':
+        return 'e^{${arg(0)}}';
+      case 'ln':
+        return '\\ln${p(arg(0))}';
+      case 'log':
+        return '\\log${p(arg(0))}';
+      case 'sin':
+      case 'cos':
+      case 'tan':
+        return '\\$name${p(arg(0))}';
+      case 'atan':
+      case 'arctan':
+        return '\\arctan${p(arg(0))}';
+      case 'asin':
+      case 'arcsin':
+        return '\\arcsin${p(arg(0))}';
+      case 'acos':
+      case 'arccos':
+        return '\\arccos${p(arg(0))}';
+      case 'deg':
+      case 'round':
+        return arg(0);
+      case 'rad':
+        return '${_par(args[0], 5, values)}^{\\circ}';
+      case 'arg':
+        return '\\arg${p(arg(0))}';
+      case 're':
+        return '\\mathrm{Re}${p(arg(0))}';
+      case 'im':
+        return '\\mathrm{Im}${p(arg(0))}';
+      case 'conj':
+        return '\\overline{${arg(0)}}';
+      case 'C':
+        return '\\binom{${arg(0)}}{${arg(1)}}';
+      case 'gt':
+        return '${arg(0)} > ${arg(1)}';
+      case 'lt':
+        return '${arg(0)} < ${arg(1)}';
+      case 'eq':
+        return '${arg(0)} = ${arg(1)}';
+      case 'min':
+      case 'max':
+        return '\\$name${p(args.map((a) => a.tex(values)).join(' ; '))}';
+    }
+    return '\\operatorname{$name}${p(args.map((a) => a.tex(values)).join(' ; '))}';
+  }
 }
 
 /// Constantes reconnues (π, j, e, g…).
 const Map<String, Complex> constants = {
   'pi': Complex(math.pi),
   'π': Complex(math.pi),
+  'Pi': Complex(math.pi),
+  'PI': Complex(math.pi),
   'j': Complex(0, 1),
   'i': Complex(0, 1),
   'e': Complex(math.e),
 };
+
+/// Clé de zone : quand elle vaut true, sin/cos/tan prennent des degrés et
+/// asin/acos/atan rendent des degrés (mode degrés de la calculatrice).
+const Symbol angleDegreesKey = #coachAngleDegrees;
+
+bool get _deg => Zone.current[angleDegreesKey] == true;
+Complex _inAngle(Complex x) => _deg ? x.scale(math.pi / 180) : x;
+Complex _outAngle(double r) => Complex(_deg ? r * 180 / math.pi : r);
+
+/// Évalue [body] en mode degrés.
+T withDegrees<T>(T Function() body) => runZoned(body, zoneValues: {angleDegreesKey: true});
 
 double _real(Complex c, String fn) {
   if (!c.isReal) throw ExprError('$fn attend un nombre réel');
@@ -123,13 +287,16 @@ final Map<String, Complex Function(List<Complex>)> functions = {
   'exp': (a) => _one(a, 'exp').exp(),
   'ln': (a) => _one(a, 'ln').ln(),
   'log': (a) => Complex(math.log(_real(_one(a, 'log'), 'log')) / math.ln10),
-  'sin': (a) => _one(a, 'sin').sin(),
-  'cos': (a) => _one(a, 'cos').cos(),
-  'tan': (a) => _one(a, 'tan').tan(),
-  'atan': (a) => Complex(math.atan(_real(_one(a, 'atan'), 'atan'))),
-  'arctan': (a) => Complex(math.atan(_real(_one(a, 'arctan'), 'arctan'))),
-  'asin': (a) => Complex(math.asin(_real(_one(a, 'asin'), 'asin'))),
-  'acos': (a) => Complex(math.acos(_real(_one(a, 'acos'), 'acos'))),
+  'rac': (a) => _one(a, 'rac').sqrt(),
+  'sin': (a) => _inAngle(_one(a, 'sin')).sin(),
+  'cos': (a) => _inAngle(_one(a, 'cos')).cos(),
+  'tan': (a) => _inAngle(_one(a, 'tan')).tan(),
+  'atan': (a) => _outAngle(math.atan(_real(_one(a, 'atan'), 'atan'))),
+  'arctan': (a) => _outAngle(math.atan(_real(_one(a, 'arctan'), 'arctan'))),
+  'asin': (a) => _outAngle(math.asin(_real(_one(a, 'asin'), 'asin'))),
+  'arcsin': (a) => _outAngle(math.asin(_real(_one(a, 'arcsin'), 'arcsin'))),
+  'acos': (a) => _outAngle(math.acos(_real(_one(a, 'acos'), 'acos'))),
+  'arccos': (a) => _outAngle(math.acos(_real(_one(a, 'arccos'), 'arccos'))),
   'atan2': (a) {
     if (a.length != 2) throw ExprError('atan2 attend 2 arguments');
     return Complex(math.atan2(_real(a[0], 'atan2'), _real(a[1], 'atan2')));
@@ -193,11 +360,38 @@ class _Tok {
 /// décimal (« 12,5 ») et le point-virgule sépare les arguments ; sinon (contenu
 /// rédigé), le point est décimal et la virgule sépare les arguments.
 Expr parseExpr(String src, {bool userInput = false}) {
+  if (userInput) src = normalizeUserInput(src);
   final toks = _tokenize(src, userInput);
   final p = _Parser(toks);
   final e = p.parseTop();
   if (p.peek.t != _T.end) throw ExprError('Symbole inattendu : « ${p.peek.s} »');
   return e;
+}
+
+const _sup = {'⁰': '0', '¹': '1', '²': '2', '³': '3', '⁴': '4', '⁵': '5', '⁶': '6', '⁷': '7', '⁸': '8', '⁹': '9', '⁻': '-', '⁺': '+'};
+
+/// Réécrit les écritures courantes d'un étudiant en syntaxe d'expression :
+/// exposants (10⁻³ → 10^(-3)), « 4,7x10^3 » ou « 4,7 X 10^3 » (× écrit avec x),
+/// angle polaire sans unité (5∠30 → 5∠30°, en degrés comme en BTS).
+String normalizeUserInput(String src) {
+  var s = src.trim();
+  // exposants en exposant typographique
+  s = s.replaceAllMapped(RegExp('[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+'), (m) => '^(${m.group(0)!.split('').map((c) => _sup[c]).join()})');
+  // « x » ou « X » utilisé comme signe multiplier entre deux nombres
+  s = s.replaceAllMapped(RegExp(r'(\d|\))\s*[xX]\s*(?=\d|\()'), (m) => '${m.group(1)}*');
+  // « 2 pi », « 2π » ok ; « Ans » reste une variable
+  // angle polaire sans unité : degrés par défaut
+  final k = s.indexOf('∠');
+  if (k >= 0) {
+    final rhs = s.substring(k + 1);
+    final r = rhs.trim();
+    if (r.endsWith('rad')) {
+      s = '${s.substring(0, k + 1)}(${r.substring(0, r.length - 3).trim()})';
+    } else if (!rhs.contains('°') && !rhs.contains('pi') && !rhs.contains('π')) {
+      s = '${s.substring(0, k + 1)}($r)°';
+    }
+  }
+  return s;
 }
 
 /// Raccourci : analyse puis évalue.
@@ -215,14 +409,13 @@ List<_Tok> _tokenize(String src, bool user) {
     // séparateurs de milliers : « 12 345 » → 12345
     s0 = s0.replaceAllMapped(RegExp(r'(\d)[ \u202f\u00a0](?=\d{3}(?!\d))'), (m) => m.group(1)!);
   }
+  s0 = s0.replaceAllMapped(RegExp('[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺]+'), (m) => '^(${m.group(0)!.split('').map((c) => _sup[c]).join()})');
   final s = s0
       .replaceAll('−', '-')
       .replaceAll('–', '-')
       .replaceAll('×', '*')
       .replaceAll('·', '*')
       .replaceAll('÷', '/')
-      .replaceAll('²', '^2')
-      .replaceAll('³', '^3')
       .replaceAll(' ', ' ')
       .replaceAll(' ', ' ');
   var i = 0;

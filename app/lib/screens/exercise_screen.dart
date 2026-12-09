@@ -1,10 +1,12 @@
 import 'package:coach_core/coach_core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_math_fork/flutter_math.dart';
 
 import '../render/blocks.dart';
 import '../render/rich_content.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
+import '../widgets/calculator_sheet.dart';
 import '../widgets/common.dart';
 
 /// Exercice tiré au sort : énoncé, réponses, indice, méthode, correction.
@@ -90,6 +92,7 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
       appBar: AppBar(
         title: const Text('Exercice', style: TextStyle(fontSize: 16)),
         actions: [
+          const CalculatorButton(),
           IconButton(
             tooltip: 'Nouvel énoncé',
             icon: const Icon(Icons.casino_outlined),
@@ -273,13 +276,54 @@ class QuestionCard extends StatelessWidget {
               Expanded(child: Text(v.message, style: TextStyle(fontSize: 13, color: v.correct ? n.fg : n.mid))),
             ]),
           ),
+        if (v != null && !v.correct && v.hint != null)
+          Container(
+            key: const Key('error-hint'),
+            margin: const EdgeInsets.only(top: 8),
+            padding: const EdgeInsets.all(10),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              border: Border.all(color: NColors.red.withValues(alpha: 0.5)),
+              color: NColors.red.withValues(alpha: 0.06),
+            ),
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const Icon(Icons.lightbulb_outline, size: 18, color: NColors.red),
+              const SizedBox(width: 8),
+              Expanded(child: Text(v.hint!, style: const TextStyle(fontSize: 13, height: 1.35))),
+            ]),
+          ),
         if (reveal)
           Padding(
             padding: const EdgeInsets.only(top: 6),
             child: Text('Réponse attendue : ${inst.render(formatExpected(q, inst.expected[q.id]!))}',
                 style: const TextStyle(fontFamily: kFontMono, fontSize: 13)),
           ),
+        if (reveal) ..._steps(context),
       ]),
     );
+  }
+
+  List<Widget> _steps(BuildContext context) {
+    final steps = explain(question, inst);
+    if (steps.isEmpty) return const [];
+    return [
+      Padding(
+        padding: const EdgeInsets.only(top: 10, bottom: 2),
+        child: Text('Calcul détaillé', style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: context.nn.mid)),
+      ),
+      for (final t in steps)
+        Align(
+          alignment: Alignment.centerLeft,
+          child: SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(vertical: 3),
+            child: Math.tex(
+              t,
+              textStyle: TextStyle(fontSize: 15, color: context.nn.fg),
+              onErrorFallback: (e) => Text(t, style: TextStyle(fontFamily: kFontMono, fontSize: 12, color: context.nn.mid)),
+            ),
+          ),
+        ),
+    ];
   }
 }

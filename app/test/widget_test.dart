@@ -5,6 +5,7 @@ import 'package:electro_coach/screens/home_shell.dart';
 import 'package:electro_coach/screens/notion_screen.dart';
 import 'package:electro_coach/screens/settings_screen.dart';
 import 'package:electro_coach/state/app_state.dart';
+import 'package:electro_coach/widgets/calculator_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -187,6 +188,46 @@ void main() {
     await t.pumpAndSettle();
     expect(find.textContaining('Unité incorrecte'), findsOneWidget);
     expect(s.progress.boxes['S-EL-10'] ?? 0, 0);
+  });
+
+  testWidgets('exercice : facteur 1000 expliqué, puis calcul détaillé dans le corrigé', (t) async {
+    await phone(t);
+    final ex = s.library.exercise('X-EL-10-a')!;
+    final inst = generate(ex, 3);
+    final q = ex.questions.firstWhere((q) => q.kind == 'numeric' && q.unit.isNotEmpty);
+    final i = ex.questions.indexOf(q);
+    await t.pumpWidget(wrap(s, ExerciseScreen(exercise: ex, seed: 3)));
+    await t.pumpAndSettle();
+    // valeur 1000 fois trop grande, sans unité
+    await t.enterText(find.byType(TextField).at(i), '${inst.expected[q.id]!.re * 1000}');
+    await reveal(t, find.text('Valider ma réponse'));
+    await t.tap(find.text('Valider ma réponse'));
+    await t.pumpAndSettle();
+    await reveal(t, find.byKey(const Key('error-hint')));
+    expect(find.textContaining('facteur 1000'), findsOneWidget);
+    await reveal(t, find.text('Voir le corrigé'));
+    await t.tap(find.text('Voir le corrigé'));
+    await t.pumpAndSettle();
+    await reveal(t, find.text('Calcul détaillé'));
+    expect(find.text('Calcul détaillé'), findsWidgets);
+    expect(t.takeException(), isNull);
+  });
+
+  testWidgets('calculatrice : calcul complexe et mode degrés', (t) async {
+    await phone(t);
+    await t.pumpWidget(wrap(s, Builder(builder: (c) => Scaffold(appBar: AppBar(actions: const [CalculatorButton()]), body: const SizedBox()))));
+    await t.pumpAndSettle();
+    await t.tap(find.byTooltip('Calculatrice'));
+    await t.pumpAndSettle();
+    await t.enterText(find.byKey(const Key('calc-input')), 'sin(30)');
+    await t.tap(find.byKey(const Key('calc-equals')));
+    await t.pumpAndSettle();
+    expect(find.text('= 0,5'), findsOneWidget);
+    await t.enterText(find.byKey(const Key('calc-input')), '10∠30 + 10∠-30');
+    await t.tap(find.byKey(const Key('calc-equals')));
+    await t.pumpAndSettle();
+    expect(s.calculator.ans.re, closeTo(17.32, 0.01));
+    expect(t.takeException(), isNull);
   });
 
   testWidgets('exercice à QCM : choix puis validation', (t) async {

@@ -71,6 +71,9 @@ class AppState extends ChangeNotifier {
   final Updater updater;
   final bool checkUpdates;
 
+  /// Calculatrice partagée (historique conservé pendant la session).
+  final Calculator calculator = Calculator();
+
   late Library library;
   late Parcours parcours;
   ProgressState progress = ProgressState();

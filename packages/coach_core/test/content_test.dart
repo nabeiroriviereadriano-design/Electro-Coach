@@ -73,7 +73,8 @@ void main() {
       final z = inst.expected['q1']!;
       final q = x.questions.first;
       expect(check(q, z, '${z.re} + (${z.im})j').correct, isTrue);
-      expect(check(q, z, '${z.abs}∠${z.arg}').correct, isTrue);
+      expect(check(q, z, '${z.abs}∠${z.arg * 180 / 3.141592653589793}').correct, isTrue, reason: 'polaire en degrés par défaut');
+      expect(check(q, z, '${z.abs}∠${z.arg} rad').correct, isTrue, reason: 'polaire en radians');
       expect(check(q, z, '${z.re} - (${z.im})j').correct, isFalse);
     });
 

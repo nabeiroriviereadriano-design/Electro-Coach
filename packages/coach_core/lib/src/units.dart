@@ -39,8 +39,30 @@ const Map<String, List<String>> unitAliases = {
   '%': ['%'],
 };
 
+/// Autres unités converties automatiquement vers l'unité attendue
+/// (facteur multiplicatif ; les préfixes SI s'appliquent aussi).
+final Map<String, Map<String, double>> unitConversions = {
+  'J': {'Wh': 3600, 'cal': 4.184},
+  'Wh': {'J': 1 / 3600},
+  's': {'min': 60, 'h': 3600},
+  'h': {'min': 1 / 60, 's': 1 / 3600},
+  'Pa': {'bar': 1e5},
+  'bar': {'Pa': 1e-5},
+  '°': {'rad': 180 / math.pi},
+  'rad': {'°': math.pi / 180},
+  'rad/s': {'tr/min': 2 * math.pi / 60, 'tr/s': 2 * math.pi},
+  'tr/min': {'rad/s': 60 / (2 * math.pi), 'tr/s': 60},
+  'Hz': {'tr/s': 1},
+  'm': {'mm': 1e-3, 'cm': 1e-2, 'km': 1e3},
+  'm³/s': {'m³/h': 1 / 3600, 'L/s': 1e-3, 'm3/s': 1, 'm3/h': 1 / 3600},
+  'm³/h': {'m³/s': 3600, 'L/s': 3.6, 'm3/h': 1, 'm3/s': 3600},
+};
+
 /// Unités sans préfixe possible.
 const Set<String> _noPrefix = {'°', '%', 'tr/min', 'rad/s'};
+
+/// Unité écrite en fin de saisie (pour expliquer une unité refusée).
+String? trailingUnit(String input) => RegExp(r'[A-Za-zΩΩµμ°%][A-Za-zΩΩµμ°%/·.³²]*$').firstMatch(input.trim())?.group(0);
 
 class UnitMatch {
   UnitMatch(this.numberPart, this.factor, this.unitGiven);
@@ -63,6 +85,14 @@ UnitMatch? splitUnit(String input, String? expected) {
       siPrefixes.forEach((p, f) => candidates.add(('$p$a', f)));
     }
   }
+  unitConversions[expected]?.forEach((other, f) {
+    candidates.add((other, f));
+    if (!_noPrefix.contains(other) && !other.contains('/') && other != '°') {
+      for (final p in ['k', 'M', 'm']) {
+        candidates.add(('$p$other', f * siPrefixes[p]!));
+      }
+    }
+  });
   candidates.sort((x, y) => y.$1.length.compareTo(x.$1.length));
   for (final (suffix, f) in candidates) {
     if (s.length > suffix.length && s.endsWith(suffix)) {
@@ -73,7 +103,7 @@ UnitMatch? splitUnit(String input, String? expected) {
     }
   }
   // se termine par des lettres qui ne sont pas l'unité attendue ?
-  final tail = RegExp(r'[A-Za-zΩΩµμ°%]+$').firstMatch(s)?.group(0);
+  final tail = RegExp(r'[A-Za-zΩΩµμ°%/³²]+$').firstMatch(s)?.group(0);
   if (tail != null && tail != 'j' && tail != 'i' && tail != 'pi' && tail != 'π') {
     // une variable ou une fonction ne se termine pas une saisie de nombre : c'est
     // une unité incorrecte

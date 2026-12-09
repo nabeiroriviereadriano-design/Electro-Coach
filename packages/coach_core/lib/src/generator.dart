@@ -168,10 +168,150 @@ bool hasTemplate(String text) => _tpl.hasMatch(text) || text.contains('[[') || t
 
 /// Résultat de la correction d'une réponse.
 class Verdict {
-  Verdict(this.correct, this.message, {this.value});
+  Verdict(this.correct, this.message, {this.value, this.hint});
   final bool correct;
   final String message;
   final Complex? value;
+
+  /// Piste sur l'origine probable de l'erreur (facteur 1000, √2, signe…).
+  final String? hint;
+}
+
+/// Cherche l'erreur classique qui explique une réponse fausse.
+String? diagnose(Question q, Complex expected, Complex given) {
+  if (q.kind == 'complex' || !expected.isReal || !given.isReal) {
+    final e = expected, g = given;
+    if (e.abs == 0) return null;
+    final modOk = (g.abs - e.abs).abs() <= q.tolerance * e.abs;
+    final argOk = ((g.arg - e.arg + 3 * math.pi) % (2 * math.pi) - math.pi).abs() <= 0.02;
+    if (modOk && !argOk) {
+      if ((g - e.conj).abs <= q.tolerance * e.abs) return 'Le module est juste mais tu as donné le conjugué : vérifie le signe de la partie imaginaire.';
+      if ((g + e).abs <= q.tolerance * e.abs) return 'Le module est juste mais l\'argument est décalé de 180° (signe opposé).';
+      return 'Le module est juste, l\'argument ne l\'est pas : reprends le calcul de l\'angle (arctan, quadrant, degrés).';
+    }
+    if (!modOk && argOk) return 'L\'argument est juste, le module ne l\'est pas.';
+    if (!modOk && (g.re - e.re).abs() <= q.tolerance * e.abs) return 'La partie réelle est juste, la partie imaginaire ne l\'est pas.';
+    if (!modOk && (g.im - e.im).abs() <= q.tolerance * e.abs) return 'La partie imaginaire est juste, la partie réelle ne l\'est pas.';
+    return null;
+  }
+  final e = expected.re, x = given.re;
+  if (e == 0 || x == 0) return null;
+  final tol = math.max(q.tolerance, 0.005);
+  bool near(double r, double target) => (r / target - 1).abs() <= tol * 1.5;
+  final r = x / e;
+  if (q.unit == '°' || q.unit == 'rad') {
+    if (near(r, math.pi / 180)) return 'Tu as donné la valeur en radians : convertis en degrés (× 180/π), ou passe la calculatrice en mode degrés.';
+    if (near(r, 180 / math.pi)) return 'Ta valeur semble en degrés alors qu\'on attend des radians (ou ta calculatrice est en mode radians).';
+    if (near(r, -1)) return 'Le signe est faux : avance ou retard ? Vérifie quelle grandeur est la référence.';
+    if (near(x - e, 180) || near(e - x, 180) || (x - e).abs() > 179 && ((x - e).abs() - 180).abs() <= 1) return 'Écart de 180° : vérifie le quadrant (arctan ne donne qu\'un angle entre −90° et 90°).';
+  }
+  if (near(r, -1)) return 'Le signe est faux : vérifie le sens choisi (convention, flèche, gain ou perte).';
+  for (final k in [3, 6, 9, -3, -6, -9]) {
+    if (near(r, math.pow(10, k).toDouble())) {
+      return 'Ton résultat est ${k > 0 ? 'trop grand' : 'trop petit'} d\'un facteur ${k.abs() == 3 ? '1000' : k.abs() == 6 ? '1 000 000' : '10⁹'} : erreur de préfixe ou de conversion (m, k, µ, M ; mA/A, kW/W, mm²/m², ms/s).';
+    }
+  }
+  for (final k in [1, 2, -1, -2]) {
+    if (near(r, math.pow(10, k).toDouble())) return 'Il y a une erreur de puissance de 10 (virgule décalée de ${k.abs()} rang${k.abs() > 1 ? 's' : ''}) : vérifie tes conversions.';
+  }
+  if (near(r, 3600) || near(r, 1 / 3600)) return 'Facteur 3600 : confusion entre heures et secondes (ou entre Wh et J).';
+  if (near(r, 60) || near(r, 1 / 60)) return 'Facteur 60 : confusion entre minutes et secondes (ou tr/min et tr/s).';
+  if (near(r, 30 / math.pi) || near(r, math.pi / 30)) return 'Facteur 2π/60 : confusion entre tr/min et rad/s (Ω = 2πn/60).';
+  if (near(r, 2 * math.pi) || near(r, 1 / (2 * math.pi))) return 'Facteur 2π : confusion entre fréquence f et pulsation ω (ω = 2πf).';
+  if (near(r, math.sqrt2) || near(r, 1 / math.sqrt2)) return 'Facteur √2 : confusion entre valeur maximale et valeur efficace (Umax = U√2).';
+  if (near(r, math.sqrt(3)) || near(r, 1 / math.sqrt(3))) return 'Facteur √3 : confusion entre tension simple et composée, ou entre courant de ligne et courant dans un enroulement.';
+  if (near(r, 3) || near(r, 1 / 3)) return 'Facteur 3 : as-tu compté une seule phase au lieu des trois (ou l\'inverse) ?';
+  if (near(r, 2) || near(r, 0.5)) return 'Facteur 2 : as-tu oublié un ½ (½CU², ½LI², ½mv²) ou un 2 (2π, double alternance) ?';
+  if (near(r * e * e, 1) || near(x * e, 1)) return 'Tu as calculé l\'inverse de la grandeur demandée.';
+  if (near(r, e) || near(x, e * e)) return 'Tu as élevé au carré une grandeur qui ne devait pas l\'être (ou l\'inverse).';
+  if (near(x * x, e)) return 'Il manque une racine carrée dans ton calcul.';
+  final rel = (r - 1).abs();
+  if (rel <= 10 * q.tolerance || rel <= 0.08) {
+    return 'Tu es proche (écart de ${formatNumber(rel * 100, sig: 2)} %) : garde plus de chiffres pendant le calcul et n\'arrondis qu\'à la fin.';
+  }
+  return null;
+}
+
+/// Corrigé détaillé d'une question calculée : formules puis valeurs du tirage,
+/// en TeX (une ligne par étape). Vide pour un QCM.
+List<String> explain(Question q, ExerciseInstance inst) {
+  if (q.answer == null || q.kind == 'choice' || q.kind == 'base') return const [];
+  final Expr ans;
+  try {
+    ans = parseExpr(q.answer!);
+  } on ExprError {
+    return const [];
+  }
+  final defs = {for (final e in inst.exercise.vars) e.key: e.value};
+  final used = <String>{};
+  void visit(Expr e) {
+    for (final v in e.variables) {
+      if (defs.containsKey(v) && used.add(v)) {
+        try {
+          visit(parseExpr(defs[v]!));
+        } on ExprError {
+          // ignore
+        }
+      }
+    }
+  }
+
+  visit(ans);
+  final out = <String>[];
+  String line(Expr e, String lhs, Complex value, {String? valueTex}) {
+    final f = e.tex();
+    final sub = e.tex(inst.env);
+    final vt = valueTex ?? _texOf(value);
+    final b = StringBuffer();
+    if (lhs.isNotEmpty) b.write('$lhs = ');
+    b.write(f);
+    if (e.variables.isNotEmpty && sub != f) b.write(' = $sub');
+    if (vt != f && vt != sub) b.write(' \\approx $vt');
+    return b.toString();
+  }
+
+  for (final e in inst.exercise.vars) {
+    if (!used.contains(e.key)) continue;
+    final v = inst.env[e.key];
+    if (v == null) continue;
+    try {
+      out.add(line(parseExpr(e.value), texName(e.key), v));
+    } on ExprError {
+      continue;
+    }
+  }
+  final v = inst.expected[q.id];
+  if (v != null) out.add(line(ans, '', v, valueTex: _texShown(formatExpected(q, v), q.unit)));
+  return out;
+}
+
+/// Réponse mise en forme (« 4,7 kΩ », « 5 ∠ 53,1° ») convertie en TeX.
+String _texShown(String shown, String unit) {
+  var num = shown, u = '';
+  final k = shown.lastIndexOf(' ');
+  if (unit.isNotEmpty && k > 0 && !RegExp(r'\d').hasMatch(shown.substring(k + 1))) {
+    num = shown.substring(0, k);
+    u = shown.substring(k + 1);
+  }
+  num = num
+      .replaceAllMapped(RegExp(r'10\^(−?\d+)'), (m) => '10^{${m.group(1)!.replaceAll('−', '-')}}')
+      .replaceAll('−', '-')
+      .replaceAll(',', '{,}')
+      .replaceAll('×', '\\times')
+      .replaceAll('∠', '\\angle')
+      .replaceAll('\u202f', '\\,')
+      .replaceAll('(', '\\left(')
+      .replaceAll(')', '\\right)');
+  num = num.replaceAllMapped(RegExp(r'(\d)°'), (m) => '${m.group(1)}^{\\circ}');
+  return u.isEmpty ? num : '$num\\;\\text{$u}';
+}
+
+String _texOf(Complex v) {
+  if (v.isReal) return texNumber(v.re);
+  final re = v.re.abs() <= 1e-12 * v.abs ? '' : texNumber(v.re);
+  final im = texNumber(v.im.abs());
+  if (re.isEmpty) return '${v.im < 0 ? '-' : ''}j$im';
+  return '$re ${v.im < 0 ? '-' : '+'} j$im';
 }
 
 /// Corrige la saisie d'un étudiant pour une question.
@@ -193,7 +333,11 @@ Verdict check(Question q, Complex expected, String input) {
     return Verdict(ok, ok ? 'Bonne réponse.' : 'Ce n\'est pas la valeur attendue.', value: Complex(v.toDouble()));
   }
   final split = splitUnit(raw, q.unit.isEmpty ? null : q.unit);
-  if (split == null) return Verdict(false, 'Unité incorrecte : l\'unité attendue est « ${q.unit} ».');
+  if (split == null) {
+    final t = trailingUnit(raw);
+    return Verdict(false, t == null ? 'Unité incorrecte : l\'unité attendue est « ${q.unit} ».' : 'Unité incorrecte : tu as écrit « $t », l\'unité attendue est « ${q.unit} ».',
+        hint: 'Vérifie la grandeur demandée : « ${q.unit} » ne se convertit pas en « ${t ?? '?'} ».');
+  }
   Complex v;
   try {
     v = parseExpr(split.numberPart, userInput: true).eval(const {});
@@ -233,7 +377,7 @@ Verdict check(Question q, Complex expected, String input) {
   }
   final unitNote = (split.unitGiven == null && q.unit.isNotEmpty) ? ' Pense à écrire l\'unité (${q.unit}).' : '';
   if (ok) return Verdict(true, 'Bonne réponse.$unitNote', value: v);
-  return Verdict(false, 'Ce n\'est pas la valeur attendue.$unitNote', value: v);
+  return Verdict(false, 'Ce n\'est pas la valeur attendue.$unitNote', value: v, hint: diagnose(q, expected, v));
 }
 
 /// Réponse attendue mise en forme, pour l'affichage du corrigé.

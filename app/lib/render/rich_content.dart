@@ -61,10 +61,22 @@ List<InlineSpan> inlineSpans(BuildContext context, String line, TextStyle base) 
         ),
       ));
     } else {
-      final bold = p.text.split('**');
-      for (var i = 0; i < bold.length; i++) {
-        if (bold[i].isEmpty) continue;
-        spans.add(TextSpan(text: bold[i], style: i.isOdd ? base.copyWith(fontWeight: FontWeight.w600) : base));
+      // `code` en police à chasse fixe, **gras**
+      final code = p.text.split('`');
+      for (var c = 0; c < code.length; c++) {
+        if (code[c].isEmpty) continue;
+        if (c.isOdd && code.length > 2) {
+          spans.add(TextSpan(
+            text: code[c],
+            style: base.copyWith(fontFamily: kFontMono, fontSize: (base.fontSize ?? 15) * 0.93, backgroundColor: context.nn.line.withValues(alpha: 0.35)),
+          ));
+          continue;
+        }
+        final bold = code[c].split('**');
+        for (var i = 0; i < bold.length; i++) {
+          if (bold[i].isEmpty) continue;
+          spans.add(TextSpan(text: bold[i], style: i.isOdd ? base.copyWith(fontWeight: FontWeight.w600) : base));
+        }
       }
     }
   }

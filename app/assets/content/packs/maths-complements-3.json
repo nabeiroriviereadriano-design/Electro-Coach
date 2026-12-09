@@ -1,0 +1,3927 @@
+{
+ "id": "maths-complements-3",
+ "courses": [],
+ "examples": [],
+ "exercises": [
+  {
+   "id": "X-ED-01-c",
+   "notions": [
+    "M-ED-01"
+   ],
+   "title": "Établissement du courant dans une bobine",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "L": {
+     "unit": "",
+     "values": [
+      0.1,
+      0.5,
+      1
+     ]
+    },
+    "R": {
+     "unit": "",
+     "values": [
+      10,
+      50,
+      100
+     ]
+    },
+    "E": {
+     "unit": "",
+     "values": [
+      12,
+      24
+     ]
+    },
+    "t": {
+     "unit": "",
+     "values": [
+      0.002,
+      0.01,
+      0.05
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$L i' + R i = E$ avec $i(0) = 0$ : $i(t) = \\dfrac ER(1 - e^{-Rt/L})$, $L =$ [[L]] H, $R =$ [[R]] Ω, $E =$ [[E]] V."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Constante de temps (s) ?",
+     "answer": "L/R",
+     "unit": "s",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "$i([[t]])$ (A) ?",
+     "answer": "E/R*(1 - exp(-R*t/L))",
+     "unit": "A",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "τ = L/R.",
+   "method": "Solution générale + condition initiale.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\tau = [[=L/R:3]]$ s ; $i([[t]]) \\approx$ [[=E/R*(1-exp(-R*t/L)):3|A]]."
+    }
+   ]
+  },
+  {
+   "id": "X-ED-01-d",
+   "notions": [
+    "M-ED-01"
+   ],
+   "title": "Solution particulière constante",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      2,
+      4,
+      5
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      1,
+      3,
+      10
+     ]
+    },
+    "c": {
+     "unit": "",
+     "values": [
+      20,
+      60,
+      100
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$[[a]]y' + [[b]]y = [[c]]$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Solution particulière constante ?",
+     "answer": "c/b",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Valeur de k dans $y = Ce^{kt}$ (solution homogène) ?",
+     "answer": "-b/a",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "Constante : y' = 0.",
+   "method": "Homogène : ay' + by = 0 → k = −b/a.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$y_p = [[c]]/[[b]] \\approx$ [[=c/b:3]] ; $k = -[[b]]/[[a]]$."
+    }
+   ]
+  },
+  {
+   "id": "X-ED-01-e",
+   "notions": [
+    "M-ED-01"
+   ],
+   "title": "Refroidissement",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "T0": {
+     "unit": "",
+     "values": [
+      80,
+      100
+     ]
+    },
+    "Te": {
+     "unit": "",
+     "values": [
+      20,
+      25
+     ]
+    },
+    "k": {
+     "unit": "",
+     "values": [
+      0.05,
+      0.1
+     ]
+    },
+    "t": {
+     "unit": "",
+     "values": [
+      10,
+      20,
+      30
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$\\theta' = -[[k]](\\theta - [[Te]])$, $\\theta(0) = [[T0]]$ °C (t en min)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$\\theta([[t]])$ (°C) ?",
+     "answer": "Te + (T0 - Te)*exp(-k*t)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Durée pour que l'écart à l'ambiante soit divisé par 2 (min) ?",
+     "answer": "ln(2)/k",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "θ − θe = (θ₀ − θe)e^(−kt).",
+   "method": "Changer de variable u = θ − θe.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\theta([[t]]) \\approx$ [[=Te+(T0-Te)*exp(-k*t):3]] °C ; demi-écart en $\\ln 2/k \\approx$ [[=ln(2)/k:3]] min."
+    }
+   ]
+  },
+  {
+   "id": "X-ED-02-c",
+   "notions": [
+    "M-ED-02"
+   ],
+   "title": "Euler, trois pas",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "h": {
+     "unit": "",
+     "values": [
+      0.1,
+      0.2
+     ]
+    },
+    "a": {
+     "unit": "",
+     "values": [
+      1,
+      2
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$y' = -[[a]]y$, $y(0) = 1$, méthode d'Euler de pas [[h]] : $y_{n+1} = y_n(1 - [[a]]h)$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$y_3$ ?",
+     "answer": "(1 - a*h)^3",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Valeur exacte $e^{-3[[a]]h}$ ?",
+     "answer": "exp(-3*a*h)",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "Multiplie trois fois par (1 − ah).",
+   "method": "Itérations d'Euler.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$y_3 = ([[=1-a*h]])^3 \\approx$ [[=(1-a*h)^3:4]] contre [[=exp(-3*a*h):4]]."
+    }
+   ]
+  },
+  {
+   "id": "X-ED-02-d",
+   "notions": [
+    "M-ED-02"
+   ],
+   "title": "Effet du pas",
+   "difficulty": 1,
+   "validated": false,
+   "params": {},
+   "vars": {},
+   "constraints": [],
+   "statement": [],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Diviser le pas par 2 dans la méthode d'Euler :",
+     "choices": [
+      "rend l'approximation plus précise",
+      "rend le calcul plus rapide",
+      "ne change rien"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "La méthode d'Euler utilise :",
+     "choices": [
+      "la tangente sur chaque pas",
+      "la valeur exacte",
+      "une intégrale"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "y(t + h) ≈ y(t) + h y'(t).",
+   "method": "Approximation affine.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Pas plus petit = meilleure précision mais plus de calculs ; principe : tangente."
+    }
+   ]
+  },
+  {
+   "id": "X-ED-04-c",
+   "notions": [
+    "M-ED-04"
+   ],
+   "title": "Racine double",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$y'' + [[=2*a]]y' + [[=a^2]]y = 0$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Discriminant de l'équation caractéristique ?",
+     "answer": "0",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Racine double ?",
+     "answer": "-a",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "choice",
+     "prompt": "Solutions générales :",
+     "choices": [
+      "$(At + B)e^{rt}$",
+      "$Ae^{r_1t} + Be^{r_2t}$",
+      "$e^{\\alpha t}(A\\cos\\beta t + B\\sin\\beta t)$"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Δ = 0.",
+   "method": "Cas de la racine double.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$r^2 + [[=2*a]]r + [[=a^2]] = (r + [[a]])^2$ : racine double $-[[a]]$, $y = (At + B)e^{-[[a]]t}$."
+    }
+   ]
+  },
+  {
+   "id": "X-ED-04-d",
+   "notions": [
+    "M-ED-04"
+   ],
+   "title": "Racines complexes",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "b": {
+     "unit": "",
+     "values": [
+      2,
+      4
+     ]
+    },
+    "c": {
+     "unit": "",
+     "values": [
+      5,
+      13,
+      20
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [
+    "b^2 < 4*c"
+   ],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$y'' + [[b]]y' + [[c]]y = 0$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "α (partie réelle des racines) ?",
+     "answer": "-b/2",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "β > 0 (partie imaginaire) ?",
+     "answer": "sqrt(4*c - b^2)/2",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "r = (−b ± j√(−Δ))/2.",
+   "method": "Équation caractéristique.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$r = [[=-b/2]] \\pm j$[[=sqrt(4*c-b^2)/2:3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-ED-04-e",
+   "notions": [
+    "M-ED-04"
+   ],
+   "title": "Nature du régime",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "b": {
+     "unit": "",
+     "values": [
+      1,
+      4,
+      6,
+      10
+     ]
+    },
+    "c": {
+     "unit": "",
+     "values": [
+      4,
+      9
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$y'' + [[b]]y' + [[c]]y = 0$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Le régime est :",
+     "choices": [
+      "pseudo-périodique",
+      "critique",
+      "apériodique"
+     ],
+     "correct": 0,
+     "correctExpr": "gt(b^2 - 4*c, -0.000001) + gt(b^2 - 4*c, 0.000001)"
+    }
+   ],
+   "hint": "Signe de Δ = b² − 4c.",
+   "method": "Δ < 0 pseudo-périodique, Δ = 0 critique, Δ > 0 apériodique.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\Delta = [[=b^2-4*c]]$."
+    }
+   ]
+  },
+  {
+   "id": "X-ED-05-c",
+   "notions": [
+    "M-ED-05"
+   ],
+   "title": "Second membre constant",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      2,
+      3
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      5,
+      10
+     ]
+    },
+    "d": {
+     "unit": "",
+     "values": [
+      20,
+      50
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$y'' + [[a]]y' + [[b]]y = [[d]]$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Solution particulière constante ?",
+     "answer": "d/b",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "y = k constante : y' = y'' = 0.",
+   "method": "bk = d.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$y_p = [[d]]/[[b]] = [[=d/b:3]]$ : c'est la valeur finale du régime."
+    }
+   ]
+  },
+  {
+   "id": "X-ED-05-d",
+   "notions": [
+    "M-ED-05"
+   ],
+   "title": "Conditions initiales",
+   "difficulty": 3,
+   "validated": false,
+   "params": {
+    "w": {
+     "unit": "",
+     "values": [
+      2,
+      5,
+      10
+     ]
+    },
+    "U": {
+     "unit": "",
+     "values": [
+      5,
+      10
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$y'' + [[=w^2]]y = 0$, $y(0) = [[U]]$, $y'(0) = 0$. On a $y = A\\cos([[w]]t) + B\\sin([[w]]t)$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "A ?",
+     "answer": "U",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "B ?",
+     "answer": "0",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "numeric",
+     "prompt": "$y(0{,}1)$ ?",
+     "answer": "U*cos(w*0.1)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "y(0) = A ; y'(0) = ωB.",
+   "method": "Utiliser les deux conditions.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$A = [[U]]$, $B = 0$ : $y(0{,}1) \\approx$ [[=U*cos(w*0.1):3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-ED-05-e",
+   "notions": [
+    "M-ED-05"
+   ],
+   "title": "Pulsation propre d'un LC",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "L": {
+     "unit": "",
+     "values": [
+      0.01,
+      0.1,
+      1
+     ]
+    },
+    "C": {
+     "unit": "F",
+     "values": [
+      1e-06,
+      1e-05,
+      0.0001
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un circuit LC vérifie $LC\\,u'' + u = 0$ ($L =$ [[L]] H, $C =$ [[C]])."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Pulsation propre $\\omega_0 = 1/\\sqrt{LC}$ (rad/s) ?",
+     "answer": "1/sqrt(L*C)",
+     "unit": "rad/s",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Fréquence propre (Hz) ?",
+     "answer": "1/(2*pi*sqrt(L*C))",
+     "unit": "Hz",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "r² = −1/(LC).",
+   "method": "Solutions sinusoïdales de pulsation ω₀.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\omega_0 \\approx$ [[=1/sqrt(L*C):3|rad/s]], $f_0 \\approx$ [[=1/(2*pi*sqrt(L*C)):3|Hz]]."
+    }
+   ]
+  },
+  {
+   "id": "X-P1-01-c",
+   "notions": [
+    "M-P1-01"
+   ],
+   "title": "Probabilité conditionnelle",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "pA": {
+     "unit": "",
+     "values": [
+      0.6,
+      0.7
+     ]
+    },
+    "dA": {
+     "unit": "",
+     "values": [
+      0.02,
+      0.03
+     ]
+    },
+    "dB": {
+     "unit": "",
+     "values": [
+      0.05,
+      0.08
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un stock provient à [[pA]] du fournisseur A (taux de défaut [[dA]]) et le reste du fournisseur B (taux [[dB]])."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "P(défaut) ?",
+     "answer": "pA*dA + (1 - pA)*dB",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "P(A sachant défaut) ?",
+     "answer": "pA*dA/(pA*dA + (1 - pA)*dB)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Formule des probabilités totales, puis Bayes.",
+   "method": "Arbre pondéré.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P(D) \\approx$ [[=pA*dA+(1-pA)*dB:3]] ; $P_D(A) \\approx$ [[=pA*dA/(pA*dA+(1-pA)*dB):3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-P1-01-d",
+   "notions": [
+    "M-P1-01"
+   ],
+   "title": "Tableau croisé",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      30,
+      40
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      10,
+      15
+     ]
+    },
+    "c": {
+     "unit": "",
+     "values": [
+      45,
+      50
+     ]
+    },
+    "d": {
+     "unit": "",
+     "values": [
+      15,
+      5
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Pannes relevées : équipe jour [[a]] électriques et [[b]] mécaniques ; équipe nuit [[c]] électriques et [[d]] mécaniques."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "P(mécanique) ?",
+     "answer": "(b + d)/(a + b + c + d)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "P(mécanique sachant nuit) ?",
+     "answer": "d/(c + d)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Conditionnel = restreindre à la ligne « nuit ».",
+   "method": "Effectifs / total.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P(M) = [[=b+d]]/[[=a+b+c+d]]$ ; $P_N(M) = [[d]]/[[=c+d]]$."
+    }
+   ]
+  },
+  {
+   "id": "X-P1-02-c",
+   "notions": [
+    "M-P1-02"
+   ],
+   "title": "Système en série",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "p1": {
+     "unit": "",
+     "values": [
+      0.9,
+      0.95,
+      0.99
+     ]
+    },
+    "p2": {
+     "unit": "",
+     "values": [
+      0.9,
+      0.98
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Deux composants indépendants fonctionnent avec les probabilités [[p1]] et [[p2]]."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "P(les deux fonctionnent) (série) ?",
+     "answer": "p1*p2",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "P(au moins un fonctionne) (parallèle) ?",
+     "answer": "1 - (1 - p1)*(1 - p2)",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    }
+   ],
+   "hint": "Indépendance : P(A ∩ B) = P(A)P(B).",
+   "method": "Série = produit ; parallèle = 1 − produit des défaillances.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Série : [[=p1*p2:4]] ; parallèle : [[=1-(1-p1)*(1-p2):5]]."
+    }
+   ]
+  },
+  {
+   "id": "X-P1-02-d",
+   "notions": [
+    "M-P1-02"
+   ],
+   "title": "Indépendance ?",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "pA": {
+     "unit": "",
+     "values": [
+      0.3,
+      0.5
+     ]
+    },
+    "pB": {
+     "unit": "",
+     "values": [
+      0.4,
+      0.6
+     ]
+    },
+    "pAB": {
+     "unit": "",
+     "values": [
+      0.12,
+      0.2,
+      0.3
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$P(A) = [[pA]]$, $P(B) = [[pB]]$, $P(A \\cap B) = [[pAB]]$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "A et B sont-ils indépendants ?",
+     "choices": [
+      "Oui",
+      "Non"
+     ],
+     "correct": 0,
+     "correctExpr": "1 - (eq(pA*pB, pAB))"
+    }
+   ],
+   "hint": "Compare P(A ∩ B) à P(A)P(B).",
+   "method": "Définition de l'indépendance.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P(A)P(B) = [[=pA*pB]]$, à comparer à [[pAB]]."
+    }
+   ]
+  },
+  {
+   "id": "X-P1-02-e",
+   "notions": [
+    "M-P1-02"
+   ],
+   "title": "Redondance",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "p": {
+     "unit": "",
+     "values": [
+      0.8,
+      0.9,
+      0.95
+     ]
+    },
+    "n": {
+     "unit": "",
+     "values": [
+      2,
+      3
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On met en parallèle [[n]] pompes identiques et indépendantes, chacune disponible avec la probabilité [[p]]."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "P(au moins une pompe disponible) ?",
+     "answer": "1 - (1 - p)^n",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 5
+    }
+   ],
+   "hint": "Contraire : toutes en panne.",
+   "method": "1 − (1 − p)ⁿ.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$1 - [[=1-p]]^{[[n]]} \\approx$ [[=1-(1-p)^n:5]]."
+    }
+   ]
+  },
+  {
+   "id": "X-P1-03-c",
+   "notions": [
+    "M-P1-03"
+   ],
+   "title": "Au moins un défaut",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "n": {
+     "unit": "",
+     "values": [
+      10,
+      20,
+      50
+     ]
+    },
+    "p": {
+     "unit": "",
+     "values": [
+      0.01,
+      0.02,
+      0.05
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$X \\sim \\mathcal B([[n]] ; [[p]])$ compte les pièces défectueuses d'un lot."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$P(X \\geq 1)$ ?",
+     "answer": "1 - (1 - p)^n",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "$P(X = 2)$ ?",
+     "answer": "C(n, 2)*p^2*(1 - p)^(n - 2)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "P(X ≥ 1) = 1 − P(X = 0).",
+   "method": "Loi binomiale.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P(X \\geq 1) \\approx$ [[=1-(1-p)^n:3]] ; $P(X = 2) \\approx$ [[=C(n,2)*p^2*(1-p)^(n-2):3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-P1-03-d",
+   "notions": [
+    "M-P1-03"
+   ],
+   "title": "Reconnaître une loi binomiale",
+   "difficulty": 1,
+   "validated": false,
+   "params": {},
+   "vars": {},
+   "constraints": [],
+   "statement": [],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Tirer 10 fusibles avec remise et compter les défectueux suit :",
+     "choices": [
+      "une loi binomiale",
+      "une loi normale",
+      "une loi uniforme"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Une épreuve de Bernoulli a :",
+     "choices": [
+      "deux issues",
+      "trois issues",
+      "une infinité d'issues"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q3",
+     "kind": "choice",
+     "prompt": "Les paramètres de la loi binomiale sont :",
+     "choices": [
+      "n et p",
+      "μ et σ",
+      "a et b"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Répétition d'épreuves identiques et indépendantes à deux issues.",
+   "method": "Schéma de Bernoulli.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Loi binomiale de paramètres n et p."
+    }
+   ]
+  },
+  {
+   "id": "X-P1-04-c",
+   "notions": [
+    "M-P1-04"
+   ],
+   "title": "Variance d'une binomiale",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "n": {
+     "unit": "",
+     "values": [
+      50,
+      100,
+      400
+     ]
+    },
+    "p": {
+     "unit": "",
+     "values": [
+      0.1,
+      0.2,
+      0.5
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$X \\sim \\mathcal B([[n]] ; [[p]])$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "V(X) ?",
+     "answer": "n*p*(1 - p)",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "σ(X) ?",
+     "answer": "sqrt(n*p*(1 - p))",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "V = np(1 − p).",
+   "method": "Formules de la loi binomiale.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$V = [[=n*p*(1-p)]]$, $\\sigma \\approx$ [[=sqrt(n*p*(1-p)):3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-P1-04-d",
+   "notions": [
+    "M-P1-04"
+   ],
+   "title": "Coût moyen des pannes",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "n": {
+     "unit": "",
+     "values": [
+      20,
+      40
+     ]
+    },
+    "p": {
+     "unit": "",
+     "values": [
+      0.05,
+      0.1
+     ]
+    },
+    "c": {
+     "unit": "",
+     "values": [
+      150,
+      300
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Chaque panne coûte [[c]] € ; le nombre de pannes suit $\\mathcal B([[n]] ; [[p]])$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Coût moyen (€) ?",
+     "answer": "c*n*p",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "E(cX) = cE(X).",
+   "method": "Linéarité de l'espérance.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$E = [[c]] \\times [[n]] \\times [[p]] = [[=c*n*p]]$ €."
+    }
+   ]
+  },
+  {
+   "id": "X-P1-04-e",
+   "notions": [
+    "M-P1-04"
+   ],
+   "title": "Intervalle μ ± 2σ",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "n": {
+     "unit": "",
+     "values": [
+      100,
+      400
+     ]
+    },
+    "p": {
+     "unit": "",
+     "values": [
+      0.1,
+      0.5
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$X \\sim \\mathcal B([[n]] ; [[p]])$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Borne inférieure μ − 2σ ?",
+     "answer": "n*p - 2*sqrt(n*p*(1 - p))",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Borne supérieure μ + 2σ ?",
+     "answer": "n*p + 2*sqrt(n*p*(1 - p))",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "μ = np, σ = √(np(1 − p)).",
+   "method": "Intervalle de fluctuation approché.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "[[[=n*p-2*sqrt(n*p*(1-p)):3]] ; [[=n*p+2*sqrt(n*p*(1-p)):3]]]."
+    }
+   ]
+  },
+  {
+   "id": "X-P1-05-c",
+   "notions": [
+    "M-P1-05"
+   ],
+   "title": "Loi uniforme : probabilité d'un intervalle",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      0,
+      10
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      20,
+      30,
+      60
+     ]
+    },
+    "c": {
+     "unit": "",
+     "values": [
+      12,
+      15
+     ]
+    },
+    "d": {
+     "unit": "",
+     "values": [
+      18,
+      20
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$X$ suit la loi uniforme sur $[[[a]] ; [[b]]]$ (minutes)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$P([[c]] \\le X \\le [[d]])$ ?",
+     "answer": "(d - c)/(b - a)",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "E(X) ?",
+     "answer": "(a + b)/2",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    }
+   ],
+   "hint": "P = longueur/longueur totale.",
+   "method": "Densité constante 1/(b − a).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P = \\dfrac{[[=d-c]]}{[[=b-a]]}$ ; $E = [[=(a+b)/2]]$."
+    }
+   ]
+  },
+  {
+   "id": "X-P1-05-d",
+   "notions": [
+    "M-P1-05"
+   ],
+   "title": "Variance d'une loi uniforme",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      0,
+      2
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      6,
+      10,
+      12
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$X \\sim \\mathcal U([[[a]] ; [[b]]])$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "V(X) ?",
+     "answer": "(b - a)^2/12",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "σ(X) ?",
+     "answer": "(b - a)/sqrt(12)",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "V = (b − a)²/12.",
+   "method": "Formule de la loi uniforme.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$V = [[=(b-a)^2]]/12 \\approx$ [[=(b-a)^2/12:3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-P1-05-e",
+   "notions": [
+    "M-P1-05"
+   ],
+   "title": "Fonction de répartition",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "b": {
+     "unit": "",
+     "values": [
+      10,
+      20
+     ]
+    },
+    "x": {
+     "unit": "",
+     "values": [
+      2,
+      5,
+      8
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$X \\sim \\mathcal U([0 ; [[b]]])$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$P(X \\le [[x]])$ ?",
+     "answer": "x/b",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "$P(X > [[x]])$ ?",
+     "answer": "1 - x/b",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "F(x) = x/b.",
+   "method": "Répartition linéaire.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$F([[x]]) = [[x]]/[[b]]$."
+    }
+   ]
+  },
+  {
+   "id": "X-P1-06-c",
+   "notions": [
+    "M-P1-06"
+   ],
+   "title": "Règle des 3σ",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "m": {
+     "unit": "",
+     "values": [
+      230,
+      400
+     ]
+    },
+    "s": {
+     "unit": "",
+     "values": [
+      2,
+      5
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "La tension d'un réseau suit $\\mathcal N([[m]] ; [[s]]^2)$. On rappelle $P(\\mu - 3\\sigma \\le X \\le \\mu + 3\\sigma) \\approx 0{,}997$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Borne basse de l'intervalle à 99,7 % (V) ?",
+     "answer": "m - 3*s",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Probabilité d'être hors de cet intervalle ?",
+     "answer": "0.003",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "μ ± 3σ.",
+   "method": "Intervalles de référence.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "[[[=m-3*s]] ; [[=m+3*s]]] contient 99,7 % des valeurs."
+    }
+   ]
+  },
+  {
+   "id": "X-P1-06-d",
+   "notions": [
+    "M-P1-06"
+   ],
+   "title": "Lecture de la courbe en cloche",
+   "difficulty": 1,
+   "validated": false,
+   "params": {},
+   "vars": {},
+   "constraints": [],
+   "statement": [],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "La courbe de densité de $\\mathcal N(\\mu ; \\sigma^2)$ est symétrique par rapport à :",
+     "choices": [
+      "la droite x = μ",
+      "l'axe des ordonnées",
+      "la droite x = σ"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Si σ augmente, la courbe :",
+     "choices": [
+      "s'aplatit et s'élargit",
+      "se resserre",
+      "se décale vers la droite"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q3",
+     "kind": "choice",
+     "prompt": "$P(X \\le \\mu)$ vaut :",
+     "choices": [
+      "0,5",
+      "0,68",
+      "1"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "μ = centre, σ = dispersion.",
+   "method": "Propriétés de la loi normale.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Symétrie autour de μ ; plus σ est grand, plus la courbe est étalée ; P(X ≤ μ) = 0,5."
+    }
+   ]
+  },
+  {
+   "id": "X-P1-07-c",
+   "notions": [
+    "M-P1-07"
+   ],
+   "title": "Changement d'unité",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "m": {
+     "unit": "",
+     "values": [
+      20,
+      25
+     ]
+    },
+    "s": {
+     "unit": "",
+     "values": [
+      1,
+      2
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une température X (°C) a pour moyenne [[m]] et écart type [[s]]. On passe en °F : Y = 1,8X + 32."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "E(Y) ?",
+     "answer": "1.8*m + 32",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "σ(Y) ?",
+     "answer": "1.8*s",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    }
+   ],
+   "hint": "E(aX + b) = aE(X) + b ; σ(aX + b) = |a|σ.",
+   "method": "Transformation affine.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$E(Y) = [[=1.8*m+32]]$, $\\sigma(Y) = [[=1.8*s]]$."
+    }
+   ]
+  },
+  {
+   "id": "X-P1-07-d",
+   "notions": [
+    "M-P1-07"
+   ],
+   "title": "Différence de deux longueurs",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "m1": {
+     "unit": "",
+     "values": [
+      100,
+      150
+     ]
+    },
+    "s1": {
+     "unit": "",
+     "values": [
+      0.3,
+      0.4
+     ]
+    },
+    "m2": {
+     "unit": "",
+     "values": [
+      60,
+      80
+     ]
+    },
+    "s2": {
+     "unit": "",
+     "values": [
+      0.3,
+      0.4
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Deux câbles de longueurs indépendantes $X$ ($\\mu = [[m1]]$, $\\sigma = [[s1]]$) et $Y$ ($\\mu = [[m2]]$, $\\sigma = [[s2]]$)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "E(X − Y) ?",
+     "answer": "m1 - m2",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "σ(X − Y) ?",
+     "answer": "sqrt(s1^2 + s2^2)",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "Les variances s'ajoutent, même pour une différence.",
+   "method": "V(X − Y) = V(X) + V(Y).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$E = [[=m1-m2]]$, $\\sigma = \\sqrt{[[s1]]^2 + [[s2]]^2} \\approx$ [[=sqrt(s1^2+s2^2):3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-P1-07-e",
+   "notions": [
+    "M-P1-07"
+   ],
+   "title": "Somme de n résistances",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "n": {
+     "unit": "",
+     "values": [
+      4,
+      9,
+      16
+     ]
+    },
+    "s": {
+     "unit": "",
+     "values": [
+      1,
+      2
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "[[n]] résistances indépendantes de même écart type [[s]] Ω sont en série."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Écart type de la résistance totale (Ω) ?",
+     "answer": "s*sqrt(n)",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "V(somme) = n σ².",
+   "method": "σ√n.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\sigma = [[s]]\\sqrt{[[n]]} = [[=s*sqrt(n)]]$ Ω."
+    }
+   ]
+  },
+  {
+   "id": "X-P1-08-c",
+   "notions": [
+    "M-P1-08"
+   ],
+   "title": "Moyenne d'un échantillon",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "m": {
+     "unit": "",
+     "values": [
+      50,
+      100
+     ]
+    },
+    "s": {
+     "unit": "",
+     "values": [
+      5,
+      10
+     ]
+    },
+    "n": {
+     "unit": "",
+     "values": [
+      25,
+      100
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On mesure [[n]] fois une grandeur de moyenne [[m]] et d'écart type [[s]]. D'après le théorème de la limite centrée, la moyenne suit approximativement une loi normale."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Espérance de la moyenne ?",
+     "answer": "m",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Écart type de la moyenne ?",
+     "answer": "s/sqrt(n)",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "σ/√n.",
+   "method": "Théorème de la limite centrée.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\mathcal N([[m]] ; ([[s]]/\\sqrt{[[n]]})^2)$, écart type [[=s/sqrt(n)]]."
+    }
+   ]
+  },
+  {
+   "id": "X-P1-08-d",
+   "notions": [
+    "M-P1-08"
+   ],
+   "title": "Taille d'échantillon",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "s": {
+     "unit": "",
+     "values": [
+      4,
+      10
+     ]
+    },
+    "e": {
+     "unit": "",
+     "values": [
+      0.5,
+      1,
+      2
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On veut que l'écart type de la moyenne ne dépasse pas [[e]] alors que σ = [[s]]."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Nombre minimal de mesures ?",
+     "answer": "round((s/e)^2 + 0.4999)",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 6
+    }
+   ],
+   "hint": "s/√n ≤ e ⇔ n ≥ (s/e)².",
+   "method": "Inverser σ/√n.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$n \\geq ([[s]]/[[e]])^2 = [[=(s/e)^2]]$."
+    }
+   ]
+  },
+  {
+   "id": "X-P1-08-e",
+   "notions": [
+    "M-P1-08"
+   ],
+   "title": "Ce que dit le théorème",
+   "difficulty": 1,
+   "validated": false,
+   "params": {},
+   "vars": {},
+   "constraints": [],
+   "statement": [],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Le théorème de la limite centrée affirme que la moyenne de n variables indépendantes de même loi :",
+     "choices": [
+      "suit approximativement une loi normale pour n grand",
+      "suit toujours une loi uniforme",
+      "est constante"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Quand n est multiplié par 4, l'écart type de la moyenne est :",
+     "choices": [
+      "divisé par 2",
+      "divisé par 4",
+      "multiplié par 2"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "σ/√n.",
+   "method": "Énoncé admis.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Loi approximativement normale ; écart type divisé par √4 = 2."
+    }
+   ]
+  },
+  {
+   "id": "X-AL-01-c",
+   "notions": [
+    "M-AL-01"
+   ],
+   "title": "Suivre des affectations",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      2,
+      3,
+      5
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      4,
+      7
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "En Python : `a = [[a]]`, `b = [[b]]`, `a = a + b`, `b = a - b`, `a = a - b`."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur finale de a ?",
+     "answer": "b",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Valeur finale de b ?",
+     "answer": "a",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    }
+   ],
+   "hint": "Écris les valeurs ligne par ligne.",
+   "method": "Tableau d'états.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Les valeurs sont échangées : a = [[b]], b = [[a]]."
+    }
+   ]
+  },
+  {
+   "id": "X-AL-01-d",
+   "notions": [
+    "M-AL-01"
+   ],
+   "title": "Listes",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      3,
+      5
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      8,
+      10
+     ]
+    },
+    "c": {
+     "unit": "",
+     "values": [
+      1,
+      4
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "`L = [[[a]], [[b]], [[c]]]` puis `L.append(2)`."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "`len(L)` ?",
+     "answer": "4",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "`L[1]` ?",
+     "answer": "b",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "numeric",
+     "prompt": "`sum(L)` ?",
+     "answer": "a + b + c + 2",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    }
+   ],
+   "hint": "Les indices commencent à 0.",
+   "method": "Listes Python.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "L = [[[a]], [[b]], [[c]], 2] : longueur 4, L[1] = [[b]], somme [[=a+b+c+2]]."
+    }
+   ]
+  },
+  {
+   "id": "X-AL-01-e",
+   "notions": [
+    "M-AL-01"
+   ],
+   "title": "Types",
+   "difficulty": 1,
+   "validated": false,
+   "params": {},
+   "vars": {},
+   "constraints": [],
+   "statement": [],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "`type(3.0)` est :",
+     "choices": [
+      "float",
+      "int",
+      "str"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "`\"12\" + \"3\"` vaut :",
+     "choices": [
+      "\"123\"",
+      "15",
+      "une erreur"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q3",
+     "kind": "choice",
+     "prompt": "`7 // 2` vaut :",
+     "choices": [
+      "3",
+      "3.5",
+      "4"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "// = division entière.",
+   "method": "Types et opérateurs Python.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "float ; concaténation \"123\" ; 3."
+    }
+   ]
+  },
+  {
+   "id": "X-AL-02-c",
+   "notions": [
+    "M-AL-02"
+   ],
+   "title": "Boucle while",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "S": {
+     "unit": "",
+     "values": [
+      50,
+      100,
+      500
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "`n = 0`, `s = 0` puis `while s < [[S]]: n = n + 1 ; s = s + n`."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur de n à la sortie ?",
+     "answer": "round(-0.5 + sqrt(0.25 + 2*S) + 0.4999)",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    }
+   ],
+   "hint": "s = n(n + 1)/2 après n tours.",
+   "method": "Plus petit n tel que n(n + 1)/2 ≥ S.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "n = [[=round(-0.5+sqrt(0.25+2*S)+0.4999)]]."
+    }
+   ]
+  },
+  {
+   "id": "X-AL-02-d",
+   "notions": [
+    "M-AL-02"
+   ],
+   "title": "Condition",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "T": {
+     "unit": "",
+     "values": [
+      15,
+      22,
+      30
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "`if T > 25: etat = \"froid\" elif T > 18: etat = \"veille\" else: etat = \"chaud\"` avec T = [[T]]."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Valeur de etat ?",
+     "choices": [
+      "chaud",
+      "veille",
+      "froid"
+     ],
+     "correct": 0,
+     "correctExpr": "gt(T, 18) + gt(T, 25)"
+    }
+   ],
+   "hint": "Les conditions sont testées dans l'ordre.",
+   "method": "Lire if / elif / else.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "T = [[T]] → branche correspondante."
+    }
+   ]
+  },
+  {
+   "id": "X-AL-02-e",
+   "notions": [
+    "M-AL-02"
+   ],
+   "title": "Boucle for",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "n": {
+     "unit": "",
+     "values": [
+      5,
+      10,
+      20
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "`s = 0` puis `for k in range([[n]]): s = s + 2*k`."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur finale de s ?",
+     "answer": "n*(n - 1)",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    }
+   ],
+   "hint": "range(n) va de 0 à n − 1.",
+   "method": "2(0 + 1 + … + (n − 1)).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$s = 2 \\times \\dfrac{[[=n-1]] \\times [[n]]}{2} = [[=n*(n-1)]]$."
+    }
+   ]
+  },
+  {
+   "id": "X-AL-03-c",
+   "notions": [
+    "M-AL-03"
+   ],
+   "title": "Fonction de calcul",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "R": {
+     "unit": "",
+     "values": [
+      10,
+      22,
+      47
+     ]
+    },
+    "I": {
+     "unit": "",
+     "values": [
+      0.5,
+      2
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "`def puissance(R, I): return R * I**2` ; on appelle `puissance([[R]], [[I]])`."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur renvoyée ?",
+     "answer": "R*I^2",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "** = puissance en Python.",
+   "method": "Remplacer les arguments.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "[[R]] × [[I]]² = [[=R*I^2]]."
+    }
+   ]
+  },
+  {
+   "id": "X-AL-03-d",
+   "notions": [
+    "M-AL-03"
+   ],
+   "title": "Fonction avec boucle",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "n": {
+     "unit": "",
+     "values": [
+      4,
+      5,
+      6
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "`def f(n): p = 1 ; for k in range(1, n + 1): p = p * k ; return p`. On calcule `f([[n]])`."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur ?",
+     "answer": "eq(n, 4)*24 + eq(n, 5)*120 + eq(n, 6)*720",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 6
+    }
+   ],
+   "hint": "C'est la factorielle.",
+   "method": "Produit 1 × 2 × … × n.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "[[n]]! = [[=eq(n,4)*24+eq(n,5)*120+eq(n,6)*720]]."
+    }
+   ]
+  },
+  {
+   "id": "X-AL-03-e",
+   "notions": [
+    "M-AL-03"
+   ],
+   "title": "Portée et retour",
+   "difficulty": 1,
+   "validated": false,
+   "params": {},
+   "vars": {},
+   "constraints": [],
+   "statement": [],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Une fonction sans `return` renvoie :",
+     "choices": [
+      "None",
+      "0",
+      "une erreur"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Une variable créée dans une fonction est :",
+     "choices": [
+      "locale à la fonction",
+      "accessible partout",
+      "constante"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Variables locales.",
+   "method": "Fonctions Python.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "None ; variable locale."
+    }
+   ]
+  },
+  {
+   "id": "X-AL-04-c",
+   "notions": [
+    "M-AL-04"
+   ],
+   "title": "Tracer avec matplotlib",
+   "difficulty": 1,
+   "validated": false,
+   "params": {},
+   "vars": {},
+   "constraints": [],
+   "statement": [],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Pour tracer une courbe on utilise :",
+     "choices": [
+      "matplotlib.pyplot.plot",
+      "math.sqrt",
+      "random.random"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "`numpy.linspace(0, 1, 11)` crée :",
+     "choices": [
+      "11 valeurs régulièrement espacées de 0 à 1",
+      "10 valeurs de 0 à 1 exclu",
+      "un nombre aléatoire"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "numpy pour les tableaux, matplotlib pour les graphiques.",
+   "method": "Bibliothèques usuelles.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "plot ; 11 valeurs 0 ; 0,1 ; … ; 1."
+    }
+   ]
+  },
+  {
+   "id": "X-AL-04-d",
+   "notions": [
+    "M-AL-04"
+   ],
+   "title": "Pas d'échantillonnage",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "f": {
+     "unit": "",
+     "values": [
+      50,
+      100
+     ]
+    },
+    "N": {
+     "unit": "",
+     "values": [
+      20,
+      50,
+      100
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On échantillonne une sinusoïde de [[f]] Hz avec [[N]] points par période."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Pas d'échantillonnage (ms) ?",
+     "answer": "1000/(f*N)",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Fréquence d'échantillonnage (Hz) ?",
+     "answer": "f*N",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 6
+    }
+   ],
+   "hint": "Pas = T/N.",
+   "method": "T = 1/f.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Pas = [[=1000/(f*N):3]] ms ; fréquence [[=f*N]] Hz."
+    }
+   ]
+  },
+  {
+   "id": "X-AL-04-e",
+   "notions": [
+    "M-AL-04"
+   ],
+   "title": "Bibliothèque math",
+   "difficulty": 1,
+   "validated": false,
+   "params": {},
+   "vars": {},
+   "constraints": [],
+   "statement": [],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "`math.pi` donne :",
+     "choices": [
+      "une valeur approchée de π",
+      "le module",
+      "une erreur"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Pour les complexes, Python utilise le suffixe :",
+     "choices": [
+      "j (ex. 3+4j)",
+      "i",
+      "c"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Python suit la notation des électriciens.",
+   "method": "Module math, complexes.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "π approché ; 3+4j."
+    }
+   ]
+  },
+  {
+   "id": "X-AL-05-c",
+   "notions": [
+    "M-AL-05"
+   ],
+   "title": "Compter avec SQL",
+   "difficulty": 1,
+   "validated": false,
+   "params": {},
+   "vars": {},
+   "constraints": [],
+   "statement": [],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Pour compter les moteurs de puissance > 5 kW :",
+     "choices": [
+      "SELECT COUNT(*) FROM moteurs WHERE puissance > 5",
+      "SELECT * FROM moteurs > 5",
+      "COUNT moteurs WHERE 5"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Une clé primaire :",
+     "choices": [
+      "identifie chaque ligne de façon unique",
+      "relie deux bases",
+      "chiffre les données"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "COUNT(*) compte les lignes.",
+   "method": "Requêtes SQL.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "SELECT COUNT(*) … WHERE … ; la clé primaire est unique."
+    }
+   ]
+  },
+  {
+   "id": "X-AL-05-d",
+   "notions": [
+    "M-AL-05"
+   ],
+   "title": "Trier et filtrer",
+   "difficulty": 1,
+   "validated": false,
+   "params": {},
+   "vars": {},
+   "constraints": [],
+   "statement": [],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Pour trier par date décroissante :",
+     "choices": [
+      "ORDER BY date DESC",
+      "SORT date DOWN",
+      "GROUP BY date"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Pour joindre interventions et équipements :",
+     "choices": [
+      "JOIN ... ON interventions.id_equipement = equipements.id",
+      "UNION des deux tables",
+      "WHERE seulement"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Clé étrangère.",
+   "method": "ORDER BY et JOIN.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "ORDER BY … DESC ; jointure sur la clé étrangère."
+    }
+   ]
+  },
+  {
+   "id": "X-AL-05-e",
+   "notions": [
+    "M-AL-05"
+   ],
+   "title": "Moyenne en SQL",
+   "difficulty": 1,
+   "validated": false,
+   "params": {},
+   "vars": {},
+   "constraints": [],
+   "statement": [],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Durée moyenne des interventions :",
+     "choices": [
+      "SELECT AVG(duree) FROM interventions",
+      "SELECT MEAN duree",
+      "SELECT SUM(duree)/COUNT FROM"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Importer un tableur dans un SGBD se fait souvent via un fichier :",
+     "choices": [
+      "CSV",
+      "MP3",
+      "PNG"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Fonctions d'agrégat : COUNT, SUM, AVG, MIN, MAX.",
+   "method": "SQL.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "AVG ; CSV."
+    }
+   ]
+  },
+  {
+   "id": "X-TR-01-c",
+   "notions": [
+    "M-TR-01"
+   ],
+   "title": "Vraisemblance d'un résultat",
+   "difficulty": 1,
+   "validated": false,
+   "params": {},
+   "vars": {},
+   "constraints": [],
+   "statement": [],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "On trouve un courant de 4 500 A pour une lampe de 60 W sous 230 V :",
+     "choices": [
+      "c'est invraisemblable, erreur probable",
+      "c'est normal",
+      "c'est un court-circuit normal"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Un rendement calculé de 1,2 :",
+     "choices": [
+      "signale une erreur",
+      "est possible pour un moteur",
+      "est typique d'un transformateur"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Ordres de grandeur.",
+   "method": "Analyser la pertinence.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Une lampe de 60 W absorbe ≈ 0,26 A ; un rendement est toujours < 1."
+    }
+   ]
+  },
+  {
+   "id": "X-TR-01-d",
+   "notions": [
+    "M-TR-01"
+   ],
+   "title": "Ordre de grandeur",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "P": {
+     "unit": "",
+     "values": [
+      1500,
+      2000,
+      3000
+     ]
+    },
+    "h": {
+     "unit": "",
+     "values": [
+      2,
+      4
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un radiateur de [[P]] W fonctionne [[h]] h par jour pendant 30 jours."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Énergie consommée (kWh) ?",
+     "answer": "P*h*30/1000",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Coût à 0,25 €/kWh (€) ?",
+     "answer": "P*h*30/1000*0.25",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "E = P × t.",
+   "method": "Modéliser puis calculer.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "[[=P*h*30/1000]] kWh, soit [[=P*h*30/1000*0.25]] €."
+    }
+   ]
+  },
+  {
+   "id": "X-TR-01-e",
+   "notions": [
+    "M-TR-01"
+   ],
+   "title": "Choisir un modèle",
+   "difficulty": 1,
+   "validated": false,
+   "params": {},
+   "vars": {},
+   "constraints": [],
+   "statement": [],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Une grandeur qui double à intervalle de temps régulier suit un modèle :",
+     "choices": [
+      "exponentiel",
+      "affine",
+      "constant"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Une grandeur qui augmente de 5 W par minute suit un modèle :",
+     "choices": [
+      "affine",
+      "exponentiel",
+      "logarithmique"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Variation absolue constante = affine ; relative constante = exponentiel.",
+   "method": "Modéliser.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Exponentiel ; affine."
+    }
+   ]
+  },
+  {
+   "id": "X-TR-02-c",
+   "notions": [
+    "M-TR-02"
+   ],
+   "title": "Tableur",
+   "difficulty": 1,
+   "validated": false,
+   "params": {},
+   "vars": {},
+   "constraints": [],
+   "statement": [],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Dans un tableur, la formule =B2*$C$1 recopiée vers le bas :",
+     "choices": [
+      "garde C1 fixe",
+      "décale C1",
+      "donne une erreur"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Pour calculer une moyenne :",
+     "choices": [
+      "=MOYENNE(A2:A20)",
+      "=SOMME(A2:A20)",
+      "=MAX(A2:A20)"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "$ = référence absolue.",
+   "method": "Références relatives et absolues.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$C$1 reste fixe ; fonction MOYENNE."
+    }
+   ]
+  },
+  {
+   "id": "X-TR-02-d",
+   "notions": [
+    "M-TR-02"
+   ],
+   "title": "Calcul formel",
+   "difficulty": 1,
+   "validated": false,
+   "params": {},
+   "vars": {},
+   "constraints": [],
+   "statement": [],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Un logiciel de calcul formel sert notamment à :",
+     "choices": [
+      "dériver, factoriser, résoudre de façon exacte",
+      "dessiner des schémas électriques",
+      "programmer un automate"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Pour vérifier une primitive F de f :",
+     "choices": [
+      "on dérive F et on compare à f",
+      "on intègre f deux fois",
+      "on trace f"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Contrôle par dérivation.",
+   "method": "Outils numériques.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Calcul exact ; F' = f."
+    }
+   ]
+  },
+  {
+   "id": "X-TR-02-e",
+   "notions": [
+    "M-TR-02"
+   ],
+   "title": "Mode de la calculatrice",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      30,
+      45,
+      60
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une calculatrice en mode radians affiche $\\sin([[a]])$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur affichée ?",
+     "answer": "sin(a)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Valeur attendue en degrés ?",
+     "answer": "sin(rad(a))",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Vérifie toujours le mode DEG/RAD.",
+   "method": "Les angles en degrés exigent le mode DEG.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "En radians : [[=sin(a):3]] ; en degrés : [[=sin(rad(a)):3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-LA-01-c",
+   "notions": [
+    "M-LA-01"
+   ],
+   "title": "Transformée d'un échelon décalé",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "A": {
+     "unit": "",
+     "values": [
+      2,
+      5,
+      10
+     ]
+    },
+    "p0": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      4
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$f(t) = [[A]]U(t)$ (échelon d'amplitude [[A]])."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$F([[p0]])$ ?",
+     "answer": "A/p0",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "$\\mathcal L[e^{-2t}]$ vaut :",
+     "choices": [
+      "$\\dfrac{1}{p + 2}$",
+      "$\\dfrac{1}{p - 2}$",
+      "$\\dfrac{2}{p}$"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "L[U] = 1/p.",
+   "method": "Table et linéarité.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$F(p) = [[A]]/p$, soit [[=A/p0:3]] en $p = [[p0]]$."
+    }
+   ]
+  },
+  {
+   "id": "X-LA-01-d",
+   "notions": [
+    "M-LA-01"
+   ],
+   "title": "Transformée d'une rampe et d'une exponentielle",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      1,
+      3
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      2,
+      5
+     ]
+    },
+    "p0": {
+     "unit": "",
+     "values": [
+      1,
+      2
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$f(t) = [[a]]t + e^{-[[b]]t}$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$F([[p0]])$ ?",
+     "answer": "a/p0^2 + 1/(p0 + b)",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "L[t] = 1/p².",
+   "method": "Linéarité.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$F(p) = \\dfrac{[[a]]}{p^2} + \\dfrac{1}{p + [[b]]}$."
+    }
+   ]
+  },
+  {
+   "id": "X-LA-01-e",
+   "notions": [
+    "M-LA-01"
+   ],
+   "title": "Reconnaître une transformée",
+   "difficulty": 1,
+   "validated": false,
+   "params": {},
+   "vars": {},
+   "constraints": [],
+   "statement": [],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "$\\dfrac{5}{p^2 + 25}$ est la transformée de :",
+     "choices": [
+      "$\\sin 5t$",
+      "$\\cos 5t$",
+      "$e^{-5t}$"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "$\\dfrac{3}{p}$ est la transformée de :",
+     "choices": [
+      "l'échelon d'amplitude 3",
+      "la rampe 3t",
+      "$e^{3t}$"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Table des transformées.",
+   "method": "Lecture inverse de la table.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "sin 5t ; échelon 3U(t)."
+    }
+   ]
+  },
+  {
+   "id": "X-LA-02-c",
+   "notions": [
+    "M-LA-02"
+   ],
+   "title": "Valeur finale d'un second ordre",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "K": {
+     "unit": "",
+     "values": [
+      2,
+      5
+     ]
+    },
+    "a": {
+     "unit": "",
+     "values": [
+      1,
+      2
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      4,
+      10
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$Y(p) = \\dfrac{[[K]]}{p(p^2 + [[a]]p + [[b]])}$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur finale de y ?",
+     "answer": "K/b",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Valeur initiale de y ?",
+     "answer": "0",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    }
+   ],
+   "hint": "lim pY(p) en 0 et en ∞.",
+   "method": "Théorèmes de la valeur finale et initiale.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$pY \\to [[K]]/[[b]]$ en 0 ; → 0 en l'infini."
+    }
+   ]
+  },
+  {
+   "id": "X-LA-02-d",
+   "notions": [
+    "M-LA-02"
+   ],
+   "title": "Transformée d'une dérivée",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "y0": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      5
+     ]
+    },
+    "p0": {
+     "unit": "",
+     "values": [
+      1,
+      2
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$y(t) = [[y0]]e^{-t}$. On vérifie $\\mathcal L[y'] = pY(p) - y(0)$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$Y([[p0]])$ ?",
+     "answer": "y0/(p0 + 1)",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "$\\mathcal L[y']([[p0]])$ ?",
+     "answer": "p0*y0/(p0 + 1) - y0",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "y' = −y0 e^(−t).",
+   "method": "Propriété de dérivation.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$pY - y(0) = \\dfrac{[[p0]] \\times [[y0]]}{[[=p0+1]]} - [[y0]] \\approx$ [[=p0*y0/(p0+1)-y0:3]] (= transformée de $-[[y0]]e^{-t}$)."
+    }
+   ]
+  },
+  {
+   "id": "X-LA-02-e",
+   "notions": [
+    "M-LA-02"
+   ],
+   "title": "Retard pur",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "T": {
+     "unit": "",
+     "values": [
+      0.5,
+      1,
+      2
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un convoyeur introduit un retard de [[T]] s entre la commande et la mesure."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Sa fonction de transfert est :",
+     "choices": [
+      "$e^{-[[T]]p}$",
+      "$\\dfrac{1}{1 + [[T]]p}$",
+      "$[[T]]p$"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Retard ↔ e^(−τp).",
+   "method": "Théorème du retard.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$H(p) = e^{-[[T]]p}$."
+    }
+   ]
+  },
+  {
+   "id": "X-LA-03-c",
+   "notions": [
+    "M-LA-03"
+   ],
+   "title": "Fonction de transfert d'un RC",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "R": {
+     "unit": "",
+     "values": [
+      1000,
+      10000
+     ]
+    },
+    "C": {
+     "unit": "F",
+     "values": [
+      1e-06,
+      1e-05
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Circuit RC : $RC\\,u_C' + u_C = e$. Conditions initiales nulles."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Constante de temps de $H(p) = \\dfrac{1}{1 + RCp}$ (s) ?",
+     "answer": "R*C",
+     "unit": "s",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Réponse à un échelon de 10 V à t = RC (V) ?",
+     "answer": "10*(1 - exp(-1))",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Transformer l'équation : (1 + RCp)U = E.",
+   "method": "Fonction de transfert d'un premier ordre.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\tau = RC =$ [[=R*C|s]] ; $u(\\tau) \\approx 6{,}32$ V."
+    }
+   ]
+  },
+  {
+   "id": "X-LA-03-d",
+   "notions": [
+    "M-LA-03"
+   ],
+   "title": "Original par éléments simples",
+   "difficulty": 3,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      1,
+      2
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      3,
+      4
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$F(p) = \\dfrac{1}{(p + [[a]])(p + [[b]])}$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$f(0{,}5)$ ?",
+     "answer": "(exp(-a*0.5) - exp(-b*0.5))/(b - a)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "F = (1/(b − a))(1/(p + a) − 1/(p + b)).",
+   "method": "Décomposition puis table.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$f(t) = \\dfrac{e^{-[[a]]t} - e^{-[[b]]t}}{[[=b-a]]}$ ; $f(0{,}5) \\approx$ [[=(exp(-a*0.5)-exp(-b*0.5))/(b-a):3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-LA-03-e",
+   "notions": [
+    "M-LA-03"
+   ],
+   "title": "Réponse indicielle d'un système",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "K": {
+     "unit": "",
+     "values": [
+      2,
+      4
+     ]
+    },
+    "tau": {
+     "unit": "",
+     "values": [
+      0.5,
+      2
+     ]
+    },
+    "E": {
+     "unit": "",
+     "values": [
+      5,
+      10
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$H(p) = \\dfrac{[[K]]}{1 + [[tau]]p}$ reçoit un échelon $E/p$ avec $E =$ [[E]]."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur finale de la sortie ?",
+     "answer": "K*E",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Sortie à t = 2τ ?",
+     "answer": "K*E*(1 - exp(-2))",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "S = H × E/p.",
+   "method": "Original : KE(1 − e^(−t/τ)).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$s_\\infty = [[=K*E]]$ ; $s(2\\tau) \\approx$ [[=K*E*(1-exp(-2)):3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-ST-01-c",
+   "notions": [
+    "M-ST-01"
+   ],
+   "title": "Quartiles",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "k": {
+     "unit": "",
+     "values": [
+      0,
+      100
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Durées de vie (h, +[[k]]) de 8 lampes, rangées : 820 ; 850 ; 900 ; 910 ; 950 ; 980 ; 1000 ; 1100 (chacune augmentée de [[k]])."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Médiane ?",
+     "answer": "930 + k",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Étendue ?",
+     "answer": "280",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    }
+   ],
+   "hint": "Avec 8 valeurs, médiane = moyenne des 4ᵉ et 5ᵉ.",
+   "method": "Série ordonnée.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Médiane $(910 + 950)/2 + [[k]] = [[=930+k]]$ ; étendue 280."
+    }
+   ]
+  },
+  {
+   "id": "X-ST-01-d",
+   "notions": [
+    "M-ST-01"
+   ],
+   "title": "Moyenne pondérée",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      5,
+      8
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      12,
+      15
+     ]
+    },
+    "c": {
+     "unit": "",
+     "values": [
+      3,
+      6
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Pannes par mois : [[a]] mois à 0 panne, [[b]] mois à 1 panne, [[c]] mois à 2 pannes."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Nombre moyen de pannes par mois ?",
+     "answer": "(b + 2*c)/(a + b + c)",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "Σ nᵢxᵢ / Σ nᵢ.",
+   "method": "Moyenne pondérée par les effectifs.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\bar x = \\dfrac{[[b]] + 2 \\times [[c]]}{[[=a+b+c]]} \\approx$ [[=(b+2*c)/(a+b+c):3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-ST-01-e",
+   "notions": [
+    "M-ST-01"
+   ],
+   "title": "Prévision par régression",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      1.5,
+      2.2
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      20,
+      25
+     ]
+    },
+    "x": {
+     "unit": "",
+     "values": [
+      30,
+      40
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "La droite de régression de l'échauffement y (°C) en fonction du courant x (A) est $y = [[a]]x + [[b]]$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Échauffement prévu pour x = [[x]] A (°C) ?",
+     "answer": "a*x + b",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "Remplacer x.",
+   "method": "Interpolation par la droite.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$y = [[a]] \\times [[x]] + [[b]] = [[=a*x+b]]$ °C."
+    }
+   ]
+  },
+  {
+   "id": "X-ST-02-c",
+   "notions": [
+    "M-ST-02"
+   ],
+   "title": "Estimer l'écart type de la population",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "n": {
+     "unit": "",
+     "values": [
+      10,
+      20,
+      50
+     ]
+    },
+    "s": {
+     "unit": "",
+     "values": [
+      2,
+      4
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Sur un échantillon de [[n]] mesures, l'écart type calculé (division par n) vaut [[s]]."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Estimation de l'écart type de la population (division par n − 1) ?",
+     "answer": "s*sqrt(n/(n - 1))",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "s = σ_éch √(n/(n − 1)).",
+   "method": "Estimation sans biais.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$s = [[s]]\\sqrt{[[n]]/[[=n-1]]} \\approx$ [[=s*sqrt(n/(n-1)):4]]."
+    }
+   ]
+  },
+  {
+   "id": "X-ST-02-d",
+   "notions": [
+    "M-ST-02"
+   ],
+   "title": "Taille d'échantillon pour une précision",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "s": {
+     "unit": "",
+     "values": [
+      5,
+      10,
+      20
+     ]
+    },
+    "e": {
+     "unit": "",
+     "values": [
+      1,
+      2
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On veut un intervalle de confiance à 95 % de demi-largeur [[e]] pour une moyenne, avec s = [[s]]."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Taille minimale de l'échantillon ?",
+     "answer": "round((1.96*s/e)^2 + 0.4999)",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 6
+    }
+   ],
+   "hint": "1,96 s/√n ≤ e.",
+   "method": "n ≥ (1,96 s/e)².",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$n \\geq (1{,}96 \\times [[s]]/[[e]])^2$, soit [[=round((1.96*s/e)^2+0.4999)]]."
+    }
+   ]
+  },
+  {
+   "id": "X-ST-02-e",
+   "notions": [
+    "M-ST-02"
+   ],
+   "title": "Interpréter un intervalle",
+   "difficulty": 1,
+   "validated": false,
+   "params": {},
+   "vars": {},
+   "constraints": [],
+   "statement": [],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Un intervalle de confiance à 95 % signifie :",
+     "choices": [
+      "la méthode capture la vraie valeur dans 95 % des échantillons",
+      "95 % des mesures sont dans l'intervalle",
+      "la vraie valeur change à chaque mesure"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Pour un niveau de 99 % au lieu de 95 %, l'intervalle :",
+     "choices": [
+      "s'élargit",
+      "se resserre",
+      "ne change pas"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Plus de confiance = plus large.",
+   "method": "Interprétation.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Fiabilité de la méthode ; intervalle plus large à 99 % (coefficient 2,58)."
+    }
+   ]
+  }
+ ]
+}

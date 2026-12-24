@@ -1,0 +1,3374 @@
+{
+ "id": "sciences-complements-3",
+ "courses": [],
+ "examples": [],
+ "exercises": [
+  {
+   "id": "X-EL-01-c",
+   "notions": [
+    "S-EL-01"
+   ],
+   "title": "Charge débitée par une batterie",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "I": {
+     "unit": "",
+     "values": [
+      2,
+      5,
+      12
+     ]
+    },
+    "h": {
+     "unit": "",
+     "values": [
+      1.5,
+      3,
+      10
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une batterie débite [[I]] A pendant [[h]] h."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Charge débitée (Ah) ?",
+     "answer": "I*h",
+     "unit": "Ah",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Charge débitée (C) ?",
+     "answer": "I*h*3600",
+     "unit": "C",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "Q = I t.",
+   "method": "1 Ah = 3600 C.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$Q = [[I]] \\times [[h]] = [[=I*h]]$ Ah, soit [[=I*h*3600:3]] C."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-01-d",
+   "notions": [
+    "S-EL-01"
+   ],
+   "title": "Potentiels et tensions",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "VA": {
+     "unit": "",
+     "values": [
+      12,
+      24,
+      5
+     ]
+    },
+    "VB": {
+     "unit": "",
+     "values": [
+      -5,
+      3,
+      9
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Dans un montage, $V_A = [[VA]]$ V et $V_B = [[VB]]$ V."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$U_{AB} = V_A - V_B$ (V) ?",
+     "answer": "VA - VB",
+     "unit": "V",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "$U_{BA}$ (V) ?",
+     "answer": "VB - VA",
+     "unit": "V",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "Une tension est une différence de potentiels.",
+   "method": "U_BA = −U_AB.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$U_{AB} = [[VA]] - ([[VB]]) = [[=VA-VB]]$ V ; $U_{BA} = [[=VB-VA]]$ V."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-01-e",
+   "notions": [
+    "S-EL-01"
+   ],
+   "title": "Puissance instantanée",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "u": {
+     "unit": "",
+     "values": [
+      120,
+      -80,
+      230
+     ]
+    },
+    "i": {
+     "unit": "",
+     "values": [
+      2.5,
+      -1.5,
+      4
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "À un instant donné, un dipôle étudié en convention récepteur a $u = [[u]]$ V et $i = [[i]]$ A."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Puissance instantanée $p = ui$ (W) ?",
+     "answer": "u*i",
+     "unit": "W",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Le dipôle reçoit-il de l'énergie à cet instant ?",
+     "choices": [
+      "Oui",
+      "Non"
+     ],
+     "correct": 0,
+     "correctExpr": "1 - (gt(u*i, 0))"
+    }
+   ],
+   "hint": "En convention récepteur, p > 0 : puissance reçue.",
+   "method": "p = u × i avec les signes.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$p = [[u]] \\times ([[i]]) = [[=u*i]]$ W."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-02-c",
+   "notions": [
+    "S-EL-02"
+   ],
+   "title": "Convention récepteur",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "U": {
+     "unit": "",
+     "values": [
+      12,
+      24,
+      48
+     ]
+    },
+    "I": {
+     "unit": "",
+     "values": [
+      -2,
+      -0.5,
+      1.5,
+      3
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un dipôle est fléché en convention récepteur : $U = [[U]]$ V, $I = [[I]]$ A."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "En convention récepteur, les flèches de $u$ et de $i$ sont :",
+     "choices": [
+      "de sens opposés",
+      "de même sens",
+      "perpendiculaires"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Puissance reçue (W) ?",
+     "answer": "U*I",
+     "unit": "W",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "choice",
+     "prompt": "Le dipôle fonctionne-t-il en générateur ?",
+     "choices": [
+      "Oui",
+      "Non"
+     ],
+     "correct": 0,
+     "correctExpr": "1 - (lt(U*I, 0))"
+    }
+   ],
+   "hint": "Puissance reçue négative → le dipôle fournit de l'énergie.",
+   "method": "P_reçue = U I.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P = [[U]] \\times ([[I]]) = [[=U*I]]$ W."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-02-d",
+   "notions": [
+    "S-EL-02"
+   ],
+   "title": "Convention générateur",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "U": {
+     "unit": "",
+     "values": [
+      11.8,
+      12.4,
+      13.6
+     ]
+    },
+    "I": {
+     "unit": "",
+     "values": [
+      -4,
+      5,
+      20
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une batterie est fléchée en convention générateur : $U = [[U]]$ V, $I = [[I]]$ A."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Puissance fournie (W) ?",
+     "answer": "U*I",
+     "unit": "W",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "La batterie est-elle en charge (elle reçoit de l'énergie) ?",
+     "choices": [
+      "Oui",
+      "Non"
+     ],
+     "correct": 0,
+     "correctExpr": "1 - (lt(U*I, 0))"
+    }
+   ],
+   "hint": "En convention générateur, P = U I est la puissance fournie.",
+   "method": "Fournie < 0 : le dipôle reçoit.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P = [[U]] \\times ([[I]]) \\approx$ [[=U*I:3|W]]."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-02-e",
+   "notions": [
+    "S-EL-02"
+   ],
+   "title": "Lire un schéma de pont diviseur",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "E0": {
+     "unit": "",
+     "values": [
+      12,
+      24
+     ]
+    },
+    "R1": {
+     "unit": "",
+     "values": [
+      1,
+      2.2,
+      4.7
+     ]
+    },
+    "R2": {
+     "unit": "",
+     "values": [
+      1,
+      3.3,
+      10
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Le schéma montre une source de [[E0]] V alimentant $R_1 = [[R1]]$ kΩ et $R_2 = [[R2]]$ kΩ en série ; la tension de sortie est prise aux bornes de $R_2$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Sur un schéma, un point au croisement de deux conducteurs signifie :",
+     "choices": [
+      "qu'ils sont reliés (nœud)",
+      "qu'ils se croisent sans contact",
+      "qu'il y a un fusible"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Tension de sortie (V) ?",
+     "answer": "E0*R2/(R1 + R2)",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Pont diviseur : U₂ = E R₂/(R₁ + R₂).",
+   "method": "Les deux résistances sont parcourues par le même courant.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$U_2 = [[E0]] \\times \\dfrac{[[R2]]}{[[=R1+R2]]} \\approx$ [[=E0*R2/(R1+R2):3|V]]."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-03-c",
+   "notions": [
+    "S-EL-03"
+   ],
+   "title": "Résistances en série",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "R1": {
+     "unit": "",
+     "values": [
+      10,
+      22,
+      47
+     ]
+    },
+    "R2": {
+     "unit": "",
+     "values": [
+      15,
+      33,
+      68
+     ]
+    },
+    "R3": {
+     "unit": "",
+     "values": [
+      12,
+      56,
+      100
+     ]
+    },
+    "E0": {
+     "unit": "",
+     "values": [
+      12,
+      24
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Trois résistances de [[R1]] Ω, [[R2]] Ω et [[R3]] Ω sont en série sous [[E0]] V."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Résistance équivalente (Ω) ?",
+     "answer": "R1 + R2 + R3",
+     "unit": "Ω",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Courant (mA) ?",
+     "answer": "1000*E0/(R1 + R2 + R3)",
+     "unit": "mA",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "En série, les résistances s'ajoutent.",
+   "method": "I = E/R_éq.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$R_{eq} = [[=R1+R2+R3]]$ Ω ; $I \\approx$ [[=1000*E0/(R1+R2+R3):3]] mA."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-03-d",
+   "notions": [
+    "S-EL-03"
+   ],
+   "title": "Résistances en parallèle",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "R1": {
+     "unit": "",
+     "values": [
+      10,
+      47,
+      100
+     ]
+    },
+    "R2": {
+     "unit": "",
+     "values": [
+      15,
+      22,
+      330
+     ]
+    },
+    "U": {
+     "unit": "",
+     "values": [
+      5,
+      12
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$R_1 = [[R1]]$ Ω et $R_2 = [[R2]]$ Ω sont en parallèle sous [[U]] V."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Résistance équivalente (Ω) ?",
+     "answer": "R1*R2/(R1 + R2)",
+     "unit": "Ω",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Courant total (mA) ?",
+     "answer": "1000*(U/R1 + U/R2)",
+     "unit": "mA",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "R_éq = R₁R₂/(R₁ + R₂).",
+   "method": "Chaque branche est soumise à U.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$R_{eq} \\approx$ [[=R1*R2/(R1+R2):3|Ω]] ; $I = [[U]]/[[R1]] + [[U]]/[[R2]] \\approx$ [[=1000*(U/R1+U/R2):3]] mA."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-03-e",
+   "notions": [
+    "S-EL-03"
+   ],
+   "title": "Lois des nœuds et des mailles",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "I1": {
+     "unit": "",
+     "values": [
+      2,
+      3.5
+     ]
+    },
+    "I2": {
+     "unit": "",
+     "values": [
+      1.2,
+      0.8
+     ]
+    },
+    "I3": {
+     "unit": "",
+     "values": [
+      0.5,
+      1
+     ]
+    },
+    "E0": {
+     "unit": "",
+     "values": [
+      24,
+      48
+     ]
+    },
+    "U1": {
+     "unit": "",
+     "values": [
+      6,
+      10
+     ]
+    },
+    "U2": {
+     "unit": "",
+     "values": [
+      4,
+      8
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "En un nœud arrivent $I_1 = [[I1]]$ A et $I_2 = [[I2]]$ A ; repartent $I_3 = [[I3]]$ A et $I_4$. Dans une maille, une source $E = [[E0]]$ V alimente trois dipôles en série : $U_1 = [[U1]]$ V, $U_2 = [[U2]]$ V et $U_3$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$I_4$ (A) ?",
+     "answer": "I1 + I2 - I3",
+     "unit": "A",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "$U_3$ (V) ?",
+     "answer": "E0 - U1 - U2",
+     "unit": "V",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "Somme des courants entrants = somme des courants sortants ; somme des tensions d'une maille = 0.",
+   "method": "Lois de Kirchhoff.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$I_4 = [[I1]] + [[I2]] - [[I3]] = [[=I1+I2-I3]]$ A ; $U_3 = [[E0]] - [[U1]] - [[U2]] = [[=E0-U1-U2]]$ V."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-04-c",
+   "notions": [
+    "S-EL-04"
+   ],
+   "title": "Résistance d'un câble en aluminium",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "L": {
+     "unit": "",
+     "values": [
+      50,
+      120,
+      300
+     ]
+    },
+    "S": {
+     "unit": "",
+     "values": [
+      16,
+      35,
+      70
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un câble en aluminium ($\\rho = 2{,}8 \\times 10^{-8}$ Ω·m) mesure [[L]] m pour une section de [[S]] mm²."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Résistance (mΩ) ?",
+     "answer": "2.8e-8*L/(S*1e-6)*1000",
+     "unit": "mΩ",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "R = ρL/S.",
+   "method": "S en m².",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$R = \\dfrac{2{,}8 \\times 10^{-8} \\times [[L]]}{[[S]] \\times 10^{-6}} \\approx$ [[=2.8e-8*L/(S*1e-6)*1000:3]] mΩ."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-04-d",
+   "notions": [
+    "S-EL-04"
+   ],
+   "title": "Tension aux bornes d'une bobine",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "L": {
+     "unit": "",
+     "values": [
+      10,
+      50,
+      100
+     ]
+    },
+    "dI": {
+     "unit": "",
+     "values": [
+      2,
+      5
+     ]
+    },
+    "dt": {
+     "unit": "",
+     "values": [
+      1,
+      5,
+      20
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Le courant dans une bobine de [[L]] mH croît linéairement de [[dI]] A en [[dt]] ms."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Tension aux bornes de la bobine (V) ?",
+     "answer": "L/1000*dI/(dt/1000)",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Le courant dans une bobine :",
+     "choices": [
+      "ne peut pas varier brutalement",
+      "peut varier instantanément",
+      "est toujours nul en continu"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "u = L di/dt.",
+   "method": "Pente du courant : ΔI/Δt.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$u = [[=L/1000]] \\times \\dfrac{[[dI]]}{[[=dt/1000]]} \\approx$ [[=L/1000*dI/(dt/1000):3|V]]."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-04-e",
+   "notions": [
+    "S-EL-04"
+   ],
+   "title": "Associations de condensateurs",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "C1": {
+     "unit": "",
+     "values": [
+      10,
+      22,
+      47
+     ]
+    },
+    "C2": {
+     "unit": "",
+     "values": [
+      10,
+      33,
+      100
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On dispose de deux condensateurs $C_1 = [[C1]]$ µF et $C_2 = [[C2]]$ µF."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Capacité équivalente en parallèle (µF) ?",
+     "answer": "C1 + C2",
+     "unit": "µF",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Capacité équivalente en série (µF) ?",
+     "answer": "C1*C2/(C1 + C2)",
+     "unit": "µF",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Les capacités s'ajoutent en parallèle (l'inverse des résistances).",
+   "method": "Série : 1/C = 1/C₁ + 1/C₂.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Parallèle : [[=C1+C2]] µF ; série : [[=C1*C2/(C1+C2):3]] µF."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-05-c",
+   "notions": [
+    "S-EL-05"
+   ],
+   "title": "Générateur de Thévenin chargé",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "E0": {
+     "unit": "",
+     "values": [
+      12,
+      24,
+      48
+     ]
+    },
+    "r": {
+     "unit": "",
+     "values": [
+      0.5,
+      1,
+      2
+     ]
+    },
+    "R": {
+     "unit": "",
+     "values": [
+      5,
+      10,
+      22
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un générateur ($E = [[E0]]$ V, $r = [[r]]$ Ω) alimente une résistance $R = [[R]]$ Ω."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Courant (A) ?",
+     "answer": "E0/(r + R)",
+     "unit": "A",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Tension aux bornes de $R$ (V) ?",
+     "answer": "E0*R/(r + R)",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "I = E/(r + R).",
+   "method": "U = E − r I.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$I = [[E0]]/[[=r+R]] \\approx$ [[=E0/(r+R):3|A]] ; $U \\approx$ [[=E0*R/(r+R):3|V]]."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-05-d",
+   "notions": [
+    "S-EL-05"
+   ],
+   "title": "Thévenin à partir de deux essais",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "U0": {
+     "unit": "",
+     "values": [
+      9,
+      12,
+      15
+     ]
+    },
+    "Icc": {
+     "unit": "",
+     "values": [
+      3,
+      6,
+      10
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "À vide, un dipôle actif présente [[U0]] V ; en court-circuit, il débite [[Icc]] A."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Force électromotrice $E$ (V) ?",
+     "answer": "U0",
+     "unit": "V",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Résistance interne (Ω) ?",
+     "answer": "U0/Icc",
+     "unit": "Ω",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "À vide : U = E ; en court-circuit : I = E/r.",
+   "method": "r = U₀/I_cc.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$E = [[U0]]$ V ; $r = [[U0]]/[[Icc]] \\approx$ [[=U0/Icc:3|Ω]]."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-05-e",
+   "notions": [
+    "S-EL-05"
+   ],
+   "title": "Modèle d'une source réelle",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "E0": {
+     "unit": "",
+     "values": [
+      12,
+      24
+     ]
+    },
+    "r": {
+     "unit": "",
+     "values": [
+      0.2,
+      0.5
+     ]
+    },
+    "I1": {
+     "unit": "",
+     "values": [
+      2,
+      4
+     ]
+    },
+    "I2": {
+     "unit": "",
+     "values": [
+      8,
+      10
+     ]
+    }
+   },
+   "vars": {
+    "U1": "E0 - r*I1",
+    "U2": "E0 - r*I2"
+   },
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Deux mesures sur une source : $U = [[=U1:4]]$ V pour $I = [[I1]]$ A, et $U = [[=U2:4]]$ V pour $I = [[I2]]$ A."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Résistance interne (Ω) ?",
+     "answer": "(U1 - U2)/(I2 - I1)",
+     "unit": "Ω",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Force électromotrice (V) ?",
+     "answer": "U1 + (U1 - U2)/(I2 - I1)*I1",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "U = E − r I : droite de pente −r.",
+   "method": "r = ΔU/ΔI puis E = U₁ + r I₁.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$r = \\dfrac{[[=U1-U2:3]]}{[[=I2-I1]]} \\approx$ [[=(U1-U2)/(I2-I1):3|Ω]] ; $E \\approx$ [[=E0:3|V]]."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-06-c",
+   "notions": [
+    "S-EL-06"
+   ],
+   "title": "Point de fonctionnement générateur-résistance",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "E0": {
+     "unit": "",
+     "values": [
+      6,
+      9,
+      12
+     ]
+    },
+    "r": {
+     "unit": "",
+     "values": [
+      1,
+      1.5,
+      2
+     ]
+    },
+    "R": {
+     "unit": "",
+     "values": [
+      4,
+      10
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Caractéristique du générateur : $U = [[E0]] - [[r]]\\, I$ ; charge : $U = [[R]]\\, I$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Courant au point de fonctionnement (A) ?",
+     "answer": "E0/(r + R)",
+     "unit": "A",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Tension au point de fonctionnement (V) ?",
+     "answer": "R*E0/(r + R)",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Intersection des deux caractéristiques.",
+   "method": "E − r I = R I.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$I = [[E0]]/[[=r+R]] \\approx$ [[=E0/(r+R):3|A]] ; $U \\approx$ [[=R*E0/(r+R):3|V]]."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-06-d",
+   "notions": [
+    "S-EL-06"
+   ],
+   "title": "Diode et résistance série",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "E0": {
+     "unit": "",
+     "values": [
+      5,
+      12,
+      24
+     ]
+    },
+    "R": {
+     "unit": "",
+     "values": [
+      220,
+      470,
+      1000
+     ]
+    },
+    "us": {
+     "unit": "",
+     "values": [
+      0.7,
+      2
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une diode (modèle : seuil [[us]] V, résistance dynamique négligée) en série avec $R = [[R]]$ Ω est alimentée sous [[E0]] V, dans le sens passant."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Courant (mA) ?",
+     "answer": "1000*(E0 - us)/R",
+     "unit": "mA",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Diode passante : tension égale au seuil.",
+   "method": "I = (E − U_s)/R.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$I = \\dfrac{[[E0]] - [[us]]}{[[R]]} \\approx$ [[=1000*(E0-us)/R:3]] mA."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-06-e",
+   "notions": [
+    "S-EL-06"
+   ],
+   "title": "Transfert maximal de puissance",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "E0": {
+     "unit": "",
+     "values": [
+      12,
+      24
+     ]
+    },
+    "r": {
+     "unit": "",
+     "values": [
+      2,
+      4,
+      8
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un générateur ($E = [[E0]]$ V, $r = [[r]]$ Ω) alimente une résistance réglable $R$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur de $R$ donnant la puissance maximale (Ω) ?",
+     "answer": "r",
+     "unit": "Ω",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Puissance maximale (W) ?",
+     "answer": "E0^2/(4*r)",
+     "unit": "W",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Adaptation d'impédance : R = r.",
+   "method": "P_max = E²/(4r).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$R = [[r]]$ Ω ; $P_{max} = [[E0]]^2/(4 \\times [[r]]) =$ [[=E0^2/(4*r):3|W]]."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-07-c",
+   "notions": [
+    "S-EL-07"
+   ],
+   "title": "Période et fréquence",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "f": {
+     "unit": "",
+     "values": [
+      50,
+      400,
+      1000,
+      20000
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un signal périodique a une fréquence de [[f]] Hz."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Période (ms) ?",
+     "answer": "1000/f",
+     "unit": "ms",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "T = 1/f.",
+   "method": "Convertir s → ms.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$T = 1/[[f]] =$ [[=1000/f:3]] ms."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-07-d",
+   "notions": [
+    "S-EL-07"
+   ],
+   "title": "Signal rectangulaire",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "Um": {
+     "unit": "",
+     "values": [
+      5,
+      12,
+      24
+     ]
+    },
+    "a": {
+     "unit": "",
+     "values": [
+      0.2,
+      0.25,
+      0.5,
+      0.75
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une tension rectangulaire vaut [[Um]] V pendant une fraction $\\alpha = [[a]]$ de la période et 0 V le reste du temps."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur moyenne (V) ?",
+     "answer": "a*Um",
+     "unit": "V",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Valeur efficace (V) ?",
+     "answer": "Um*sqrt(a)",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "⟨u⟩ = α U_m ; U_eff = U_m √α.",
+   "method": "Moyenne de u et de u².",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\langle u \\rangle = [[a]] \\times [[Um]] = [[=a*Um]]$ V ; $U_{eff} = [[Um]]\\sqrt{[[a]]} \\approx$ [[=Um*sqrt(a):3|V]]."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-07-e",
+   "notions": [
+    "S-EL-07"
+   ],
+   "title": "Sinusoïde et multimètre",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "Um": {
+     "unit": "",
+     "values": [
+      10,
+      311,
+      565
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une tension sinusoïdale a une amplitude de [[Um]] V."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur efficace (V) ?",
+     "answer": "Um/sqrt(2)",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Pour mesurer une valeur moyenne, le multimètre se règle en position :",
+     "choices": [
+      "DC",
+      "AC",
+      "Ω"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "U_eff = U_m/√2 pour un sinus.",
+   "method": "Position DC : valeur moyenne ; AC : valeur efficace de la composante alternative.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$U_{eff} = [[Um]]/\\sqrt2 \\approx$ [[=Um/sqrt(2):3|V]]."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-08-c",
+   "notions": [
+    "S-EL-08"
+   ],
+   "title": "Pulsation et amplitude",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "f": {
+     "unit": "",
+     "values": [
+      50,
+      60,
+      400
+     ]
+    },
+    "U": {
+     "unit": "",
+     "values": [
+      127,
+      230,
+      400
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une tension sinusoïdale de [[f]] Hz a une valeur efficace de [[U]] V."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Pulsation (rad/s) ?",
+     "answer": "2*pi*f",
+     "unit": "rad/s",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Amplitude (V) ?",
+     "answer": "U*sqrt(2)",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "ω = 2πf ; U_m = U√2.",
+   "method": "u(t) = U√2 sin(ωt + φ).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\omega \\approx$ [[=2*pi*f:3]] rad/s ; $U_m \\approx$ [[=U*sqrt(2):3|V]]."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-08-d",
+   "notions": [
+    "S-EL-08"
+   ],
+   "title": "Déphasage mesuré à l'oscilloscope",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "f": {
+     "unit": "",
+     "values": [
+      50,
+      1000
+     ]
+    },
+    "dt": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      2.5
+     ]
+    }
+   },
+   "vars": {
+    "T": "1000/f"
+   },
+   "constraints": [
+    "dt < 1000/f/2"
+   ],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Deux signaux sinusoïdaux de [[f]] Hz sont décalés de [[dt]] ms (le courant est en retard)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Période (ms) ?",
+     "answer": "1000/f",
+     "unit": "ms",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Déphasage (°) ?",
+     "answer": "360*dt/(1000/f)",
+     "unit": "°",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "φ = 360° × Δt/T.",
+   "method": "Un décalage d'une période correspond à 360°.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$T = [[=T:3]]$ ms ; $\\varphi = 360 \\times [[dt]]/[[=T:3]] \\approx$ [[=360*dt/T:3]]°."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-08-e",
+   "notions": [
+    "S-EL-08"
+   ],
+   "title": "Valeur instantanée",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "Um": {
+     "unit": "",
+     "values": [
+      10,
+      325
+     ]
+    },
+    "f": {
+     "unit": "",
+     "values": [
+      50
+     ]
+    },
+    "ph": {
+     "unit": "",
+     "values": [
+      0,
+      30,
+      -45
+     ]
+    },
+    "t": {
+     "unit": "",
+     "values": [
+      2,
+      3,
+      7
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$u(t) = [[Um]] \\sin(2\\pi \\times [[f]]\\, t + \\varphi)$ avec $\\varphi = [[ph]]$°."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur à $t = [[t]]$ ms (V) ?",
+     "answer": "Um*sin(2*pi*f*t/1000 + rad(ph))",
+     "unit": "V",
+     "tolerance": 0.02,
+     "sig": 3
+    }
+   ],
+   "hint": "Calculatrice en radians, ou convertir φ.",
+   "method": "ωt en rad + φ en rad.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$u \\approx$ [[=Um*sin(2*pi*f*t/1000+rad(ph)):3|V]]."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-09-c",
+   "notions": [
+    "S-EL-09"
+   ],
+   "title": "Tensions en RL série (Fresnel)",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "UR": {
+     "unit": "",
+     "values": [
+      120,
+      160,
+      200
+     ]
+    },
+    "UL": {
+     "unit": "",
+     "values": [
+      90,
+      120,
+      150
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Dans un circuit RL série, on mesure $U_R = [[UR]]$ V et $U_L = [[UL]]$ V."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Tension totale (V) ?",
+     "answer": "sqrt(UR^2 + UL^2)",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Déphasage de $u$ sur $i$ (°) ?",
+     "answer": "deg(atan(UL/UR))",
+     "unit": "°",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Vecteurs de Fresnel perpendiculaires.",
+   "method": "U = √(U_R² + U_L²) ; tan φ = U_L/U_R.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$U = \\sqrt{[[UR]]^2 + [[UL]]^2} \\approx$ [[=sqrt(UR^2+UL^2):3|V]] ; $\\varphi \\approx$ [[=deg(atan(UL/UR)):3]]°."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-09-d",
+   "notions": [
+    "S-EL-09"
+   ],
+   "title": "Loi des nœuds en sinusoïdal",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      3,
+      4,
+      6
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      2,
+      4,
+      8
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Deux branches en parallèle absorbent $\\underline I_1 = [[a]]$ A (en phase avec $u$) et $\\underline I_2 = -j[[b]]$ A (en quadrature retard)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur efficace du courant total (A) ?",
+     "answer": "sqrt(a^2 + b^2)",
+     "unit": "A",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "On n'additionne pas simplement les valeurs efficaces car :",
+     "choices": [
+      "les courants sont déphasés",
+      "les courants sont continus",
+      "la loi des nœuds ne s'applique pas"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "I = I₁ + I₂ en complexes.",
+   "method": "|a − jb| = √(a² + b²).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\underline I = [[a]] - j[[b]]$, $I = \\sqrt{[[a]]^2 + [[b]]^2} \\approx$ [[=sqrt(a^2+b^2):3|A]]."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-09-e",
+   "notions": [
+    "S-EL-09"
+   ],
+   "title": "Tension complexe aux bornes d'une impédance",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "R": {
+     "unit": "",
+     "values": [
+      10,
+      20,
+      30
+     ]
+    },
+    "X": {
+     "unit": "",
+     "values": [
+      10,
+      15,
+      40
+     ]
+    },
+    "I": {
+     "unit": "",
+     "values": [
+      2,
+      3,
+      5
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un courant $\\underline I = [[I]]$ A (origine des phases) traverse $\\underline Z = [[R]] + j[[X]]$ Ω."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "complex",
+     "prompt": "Tension complexe $\\underline U$ (V) ?",
+     "answer": "(R + j*X)*I",
+     "tolerance": 0.01,
+     "sig": 3,
+     "polar": false
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Valeur efficace de la tension (V) ?",
+     "answer": "I*sqrt(R^2 + X^2)",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "U = Z I.",
+   "method": "Multiplier par un réel : chaque partie est multipliée.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\underline U = [[=R*I]] + j[[=X*I]]$ V ; $U \\approx$ [[=I*sqrt(R^2+X^2):3|V]]."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-10-c",
+   "notions": [
+    "S-EL-10"
+   ],
+   "title": "Impédance d'un circuit RL",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "R": {
+     "unit": "",
+     "values": [
+      20,
+      50,
+      100
+     ]
+    },
+    "L": {
+     "unit": "",
+     "values": [
+      0.1,
+      0.2,
+      0.5
+     ]
+    },
+    "f": {
+     "unit": "",
+     "values": [
+      50
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une bobine réelle ($R = [[R]]$ Ω, $L = [[L]]$ H) est alimentée à [[f]] Hz."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Module de l'impédance (Ω) ?",
+     "answer": "sqrt(R^2 + (2*pi*f*L)^2)",
+     "unit": "Ω",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Argument (°) ?",
+     "answer": "deg(atan(2*pi*f*L/R))",
+     "unit": "°",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Z = √(R² + (Lω)²).",
+   "method": "tan φ = Lω/R.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$L\\omega \\approx$ [[=2*pi*f*L:3]] Ω ; $Z \\approx$ [[=sqrt(R^2+(2*pi*f*L)^2):3|Ω]] ; $\\varphi \\approx$ [[=deg(atan(2*pi*f*L/R)):3]]°."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-10-d",
+   "notions": [
+    "S-EL-10"
+   ],
+   "title": "Réactance d'un condensateur",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "Cc": {
+     "unit": "",
+     "values": [
+      10,
+      47,
+      220
+     ]
+    },
+    "f": {
+     "unit": "",
+     "values": [
+      50,
+      1000
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un condensateur de [[Cc]] µF est soumis à une tension de [[f]] Hz."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Réactance (Ω) ?",
+     "answer": "1/(2*pi*f*Cc*1e-6)",
+     "unit": "Ω",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Quand la fréquence augmente, cette réactance :",
+     "choices": [
+      "diminue",
+      "augmente",
+      "reste constante"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "X_C = 1/(Cω).",
+   "method": "C en farads.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$X_C = \\dfrac{1}{2\\pi \\times [[f]] \\times [[Cc]] \\times 10^{-6}} \\approx$ [[=1/(2*pi*f*Cc*1e-6):3|Ω]]."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-10-e",
+   "notions": [
+    "S-EL-10"
+   ],
+   "title": "Résonance d'un RLC série",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "R": {
+     "unit": "",
+     "values": [
+      10,
+      22,
+      50
+     ]
+    },
+    "L": {
+     "unit": "",
+     "values": [
+      10,
+      50,
+      100
+     ]
+    },
+    "Cc": {
+     "unit": "",
+     "values": [
+      1,
+      4.7,
+      10
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un circuit RLC série : $R = [[R]]$ Ω, $L = [[L]]$ mH, $C = [[Cc]]$ µF."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Fréquence de résonance (Hz) ?",
+     "answer": "1/(2*pi*sqrt(L/1000*Cc*1e-6))",
+     "unit": "Hz",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Impédance à la résonance (Ω) ?",
+     "answer": "R",
+     "unit": "Ω",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "À la résonance, Lω = 1/(Cω).",
+   "method": "f₀ = 1/(2π√(LC)) ; Z = R.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$f_0 \\approx$ [[=1/(2*pi*sqrt(L/1000*Cc*1e-6)):3|Hz]] ; $Z_0 = [[R]]$ Ω."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-11-c",
+   "notions": [
+    "S-EL-11"
+   ],
+   "title": "Récepteur couplé en étoile",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "U": {
+     "unit": "",
+     "values": [
+      400,
+      690
+     ]
+    },
+    "Z": {
+     "unit": "",
+     "values": [
+      20,
+      40,
+      75
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Trois impédances identiques de [[Z]] Ω sont couplées en étoile sur un réseau [[U]] V (tension composée)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Tension aux bornes d'une impédance (V) ?",
+     "answer": "U/sqrt(3)",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Courant en ligne (A) ?",
+     "answer": "U/sqrt(3)/Z",
+     "unit": "A",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "En étoile, chaque élément est soumis à V = U/√3.",
+   "method": "I = J = V/Z.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$V \\approx$ [[=U/sqrt(3):3|V]] ; $I \\approx$ [[=U/sqrt(3)/Z:3|A]]."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-11-d",
+   "notions": [
+    "S-EL-11"
+   ],
+   "title": "Récepteur couplé en triangle",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "U": {
+     "unit": "",
+     "values": [
+      230,
+      400
+     ]
+    },
+    "Z": {
+     "unit": "",
+     "values": [
+      20,
+      40,
+      75
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Trois impédances de [[Z]] Ω sont couplées en triangle sur un réseau [[U]] V."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Courant dans une impédance (A) ?",
+     "answer": "U/Z",
+     "unit": "A",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Courant en ligne (A) ?",
+     "answer": "sqrt(3)*U/Z",
+     "unit": "A",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "En triangle, chaque élément est soumis à U.",
+   "method": "I = √3 J.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$J = [[U]]/[[Z]] \\approx$ [[=U/Z:3|A]] ; $I \\approx$ [[=sqrt(3)*U/Z:3|A]]."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-11-e",
+   "notions": [
+    "S-EL-11"
+   ],
+   "title": "Puissance d'un moteur triphasé",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "U": {
+     "unit": "",
+     "values": [
+      400
+     ]
+    },
+    "I": {
+     "unit": "",
+     "values": [
+      8,
+      15,
+      32
+     ]
+    },
+    "c": {
+     "unit": "",
+     "values": [
+      0.8,
+      0.85,
+      0.88
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un moteur triphasé absorbe [[I]] A en ligne sous [[U]] V avec un facteur de puissance de [[c]]."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Puissance active (kW) ?",
+     "answer": "sqrt(3)*U*I*c/1000",
+     "unit": "kW",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Puissance apparente (kVA) ?",
+     "answer": "sqrt(3)*U*I/1000",
+     "unit": "kVA",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "P = √3 U I cos φ.",
+   "method": "S = √3 U I.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P \\approx$ [[=sqrt(3)*U*I*c/1000:3|kW]] ; $S \\approx$ [[=sqrt(3)*U*I/1000:3]] kVA."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-12-c",
+   "notions": [
+    "S-EL-12"
+   ],
+   "title": "Fréquences des harmoniques",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "f1": {
+     "unit": "",
+     "values": [
+      50,
+      60
+     ]
+    },
+    "n": {
+     "unit": "",
+     "values": [
+      3,
+      5,
+      7,
+      11
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un courant non sinusoïdal a une fréquence fondamentale de [[f1]] Hz."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Fréquence de l'harmonique de rang [[n]] (Hz) ?",
+     "answer": "n*f1",
+     "unit": "Hz",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Une charge typiquement polluante est :",
+     "choices": [
+      "un redresseur à diodes avec condensateur",
+      "un radiateur résistif",
+      "une lampe à incandescence"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "f_n = n f₁.",
+   "method": "Les charges non linéaires absorbent des courants non sinusoïdaux.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$f_{[[n]]} = [[n]] \\times [[f1]] = [[=n*f1]]$ Hz."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-12-d",
+   "notions": [
+    "S-EL-12"
+   ],
+   "title": "Lecture d'un spectre",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "I1": {
+     "unit": "",
+     "values": [
+      10,
+      16,
+      25
+     ]
+    },
+    "I5": {
+     "unit": "",
+     "values": [
+      2,
+      3,
+      5
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Le spectre d'un courant montre un fondamental de [[I1]] A efficaces et un harmonique de rang 5 de [[I5]] A."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Taux de l'harmonique 5 (%) ?",
+     "answer": "100*I5/I1",
+     "unit": "%",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Fréquence de cet harmonique à 50 Hz (Hz) ?",
+     "answer": "250",
+     "unit": "Hz",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "Taux individuel = I_n/I₁.",
+   "method": "Rang 5 → 5 × 50 Hz.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$[[I5]]/[[I1]] \\approx$ [[=100*I5/I1:3]] % ; 250 Hz."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-12-e",
+   "notions": [
+    "S-EL-12"
+   ],
+   "title": "Identifier un rang d'harmonique",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "f1": {
+     "unit": "",
+     "values": [
+      50
+     ]
+    },
+    "fh": {
+     "unit": "",
+     "values": [
+      150,
+      350,
+      550
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Sur un réseau [[f1]] Hz, un analyseur mesure une composante à [[fh]] Hz."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Rang de l'harmonique ?",
+     "answer": "fh/f1",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "En triphasé, les harmoniques de rang 3 (et multiples) :",
+     "choices": [
+      "s'additionnent dans le neutre",
+      "s'annulent dans le neutre",
+      "n'existent pas"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "n = f/f₁.",
+   "method": "Les rangs 3k sont en phase sur les trois phases.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$n = [[fh]]/[[f1]] = [[=fh/f1]]$."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-13-c",
+   "notions": [
+    "S-EL-13"
+   ],
+   "title": "Valeur efficace (Parseval)",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "I1": {
+     "unit": "",
+     "values": [
+      10,
+      20
+     ]
+    },
+    "I3": {
+     "unit": "",
+     "values": [
+      3,
+      6
+     ]
+    },
+    "I5": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      4
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un courant comporte un fondamental de [[I1]] A, un harmonique 3 de [[I3]] A et un harmonique 5 de [[I5]] A (valeurs efficaces)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur efficace du courant (A) ?",
+     "answer": "sqrt(I1^2 + I3^2 + I5^2)",
+     "unit": "A",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "I² = Σ I_n².",
+   "method": "Théorème de Parseval.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$I = \\sqrt{[[I1]]^2 + [[I3]]^2 + [[I5]]^2} \\approx$ [[=sqrt(I1^2+I3^2+I5^2):3|A]]."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-13-d",
+   "notions": [
+    "S-EL-13"
+   ],
+   "title": "Taux de distorsion harmonique",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "I1": {
+     "unit": "",
+     "values": [
+      10,
+      15,
+      30
+     ]
+    },
+    "I3": {
+     "unit": "",
+     "values": [
+      2,
+      4
+     ]
+    },
+    "I5": {
+     "unit": "",
+     "values": [
+      1,
+      2
+     ]
+    },
+    "I7": {
+     "unit": "",
+     "values": [
+      0.5,
+      1
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Spectre d'un courant : $I_1 = [[I1]]$ A, $I_3 = [[I3]]$ A, $I_5 = [[I5]]$ A, $I_7 = [[I7]]$ A."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "THD (%) ?",
+     "answer": "100*sqrt(I3^2 + I5^2 + I7^2)/I1",
+     "unit": "%",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "THD = √(Σ_{n≥2} I_n²) / I₁.",
+   "method": "On ne prend que les harmoniques au numérateur.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$THD = \\dfrac{\\sqrt{[[I3]]^2 + [[I5]]^2 + [[I7]]^2}}{[[I1]]} \\approx$ [[=100*sqrt(I3^2+I5^2+I7^2)/I1:3]] %."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-13-e",
+   "notions": [
+    "S-EL-13"
+   ],
+   "title": "Courant dans le neutre",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "I3": {
+     "unit": "",
+     "values": [
+      3,
+      5,
+      8
+     ]
+    },
+    "I1": {
+     "unit": "",
+     "values": [
+      10,
+      16
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Trois charges monophasées identiques, réparties sur les trois phases, absorbent chacune un fondamental de [[I1]] A et un harmonique 3 de [[I3]] A."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Courant efficace dans le neutre (A) ?",
+     "answer": "3*I3",
+     "unit": "A",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Le fondamental dans le neutre est :",
+     "choices": [
+      "nul (système équilibré)",
+      "triplé",
+      "égal à celui d'une phase"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Les harmoniques 3 des trois phases sont en phase.",
+   "method": "I_N = 3 I₃.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$I_N = 3 \\times [[I3]] = [[=3*I3]]$ A."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-14-c",
+   "notions": [
+    "S-EL-14"
+   ],
+   "title": "Puissances à partir de U, I et φ",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "U": {
+     "unit": "",
+     "values": [
+      230
+     ]
+    },
+    "I": {
+     "unit": "",
+     "values": [
+      5,
+      10,
+      16
+     ]
+    },
+    "ph": {
+     "unit": "",
+     "values": [
+      25,
+      36.87,
+      45
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un récepteur monophasé absorbe [[I]] A sous [[U]] V ; le courant est en retard de [[ph]]° sur la tension."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Puissance apparente (VA) ?",
+     "answer": "U*I",
+     "unit": "VA",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Puissance active (W) ?",
+     "answer": "U*I*cos(rad(ph))",
+     "unit": "W",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "numeric",
+     "prompt": "Puissance réactive (var) ?",
+     "answer": "U*I*sin(rad(ph))",
+     "unit": "var",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "P = S cos φ ; Q = S sin φ.",
+   "method": "Triangle des puissances.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$S = [[=U*I]]$ VA ; $P \\approx$ [[=U*I*cos(rad(ph)):3|W]] ; $Q \\approx$ [[=U*I*sin(rad(ph)):3]] var."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-14-d",
+   "notions": [
+    "S-EL-14"
+   ],
+   "title": "Facteur de puissance à partir de P et Q",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "P0": {
+     "unit": "",
+     "values": [
+      3,
+      8,
+      15
+     ]
+    },
+    "Q0": {
+     "unit": "",
+     "values": [
+      2,
+      4,
+      9
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une installation consomme $P = [[P0]]$ kW et $Q = [[Q0]]$ kvar."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Puissance apparente (kVA) ?",
+     "answer": "sqrt(P0^2 + Q0^2)",
+     "unit": "kVA",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Facteur de puissance ?",
+     "answer": "P0/sqrt(P0^2 + Q0^2)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "S = √(P² + Q²).",
+   "method": "k = P/S.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$S \\approx$ [[=sqrt(P0^2+Q0^2):3]] kVA ; $k \\approx$ [[=P0/sqrt(P0^2+Q0^2):3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-14-e",
+   "notions": [
+    "S-EL-14"
+   ],
+   "title": "Courant absorbé par un moteur monophasé",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "Pa": {
+     "unit": "",
+     "values": [
+      750,
+      1100,
+      2200
+     ]
+    },
+    "c": {
+     "unit": "",
+     "values": [
+      0.75,
+      0.8,
+      0.9
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un moteur monophasé absorbe [[Pa]] W sous 230 V avec $\\cos\\varphi = [[c]]$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Courant absorbé (A) ?",
+     "answer": "Pa/(230*c)",
+     "unit": "A",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "I = P/(U cos φ).",
+   "method": "Un mauvais facteur de puissance augmente le courant.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$I = \\dfrac{[[Pa]]}{230 \\times [[c]]} \\approx$ [[=Pa/(230*c):3|A]]."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-15-c",
+   "notions": [
+    "S-EL-15"
+   ],
+   "title": "Méthode des deux wattmètres",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "P1": {
+     "unit": "",
+     "values": [
+      3000,
+      4500,
+      6000
+     ]
+    },
+    "P2": {
+     "unit": "",
+     "values": [
+      800,
+      1500,
+      2500
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Sur une charge triphasée équilibrée sans neutre, deux wattmètres indiquent $P_1 = [[P1]]$ W et $P_2 = [[P2]]$ W."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Puissance active totale (W) ?",
+     "answer": "P1 + P2",
+     "unit": "W",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Puissance réactive (var) ?",
+     "answer": "sqrt(3)*(P1 - P2)",
+     "unit": "var",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "P = P₁ + P₂ ; Q = √3 (P₁ − P₂).",
+   "method": "Méthode valable en triphasé équilibré.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P = [[=P1+P2]]$ W ; $Q \\approx$ [[=sqrt(3)*(P1-P2):3]] var."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-15-d",
+   "notions": [
+    "S-EL-15"
+   ],
+   "title": "Relevé de compteur",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      12450,
+      28730,
+      40112
+     ]
+    },
+    "d": {
+     "unit": "",
+     "values": [
+      320,
+      540,
+      910
+     ]
+    }
+   },
+   "vars": {
+    "b": "a + d"
+   },
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "L'index d'un compteur passe de [[a]] kWh à [[=b]] kWh en un mois. Tarif : 0,20 €/kWh."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Énergie consommée (kWh) ?",
+     "answer": "b - a",
+     "unit": "kWh",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Puissance moyenne sur 30 jours (W) ?",
+     "answer": "(b - a)*1000/(30*24)",
+     "unit": "W",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Énergie = différence d'index.",
+   "method": "P_moy = E / durée.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$E = [[d]]$ kWh ; $P_{moy} = [[=d*1000]]/720 \\approx$ [[=d*1000/720:3|W]]."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-15-e",
+   "notions": [
+    "S-EL-15"
+   ],
+   "title": "Puissance déformante",
+   "difficulty": 3,
+   "validated": false,
+   "params": {
+    "S": {
+     "unit": "",
+     "values": [
+      5000,
+      8000
+     ]
+    },
+    "P0": {
+     "unit": "",
+     "values": [
+      3500,
+      4000
+     ]
+    },
+    "Q0": {
+     "unit": "",
+     "values": [
+      1500,
+      2500
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une charge non linéaire : $S = [[S]]$ VA, $P = [[P0]]$ W, $Q = [[Q0]]$ var."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Puissance déformante $D$ (VAD) ?",
+     "answer": "sqrt(S^2 - P0^2 - Q0^2)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Facteur de puissance ?",
+     "answer": "P0/S",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "S² = P² + Q² + D².",
+   "method": "Avec des harmoniques, k = P/S ≠ cos φ₁.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$D = \\sqrt{[[S]]^2 - [[P0]]^2 - [[Q0]]^2} \\approx$ [[=sqrt(S^2-P0^2-Q0^2):3]] VAD ; $k = [[=P0/S:3]]$."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-16-c",
+   "notions": [
+    "S-EL-16"
+   ],
+   "title": "Courant de neutre (charges résistives)",
+   "difficulty": 3,
+   "validated": false,
+   "params": {
+    "I1": {
+     "unit": "",
+     "values": [
+      10,
+      16
+     ]
+    },
+    "I2": {
+     "unit": "",
+     "values": [
+      6,
+      10,
+      12
+     ]
+    },
+    "I3": {
+     "unit": "",
+     "values": [
+      4,
+      8
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Trois charges résistives couplées en étoile avec neutre absorbent $I_1 = [[I1]]$ A, $I_2 = [[I2]]$ A, $I_3 = [[I3]]$ A (courants en phase avec leurs tensions simples)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Courant dans le neutre (A) ?",
+     "answer": "sqrt(I1^2 + I2^2 + I3^2 - I1*I2 - I2*I3 - I3*I1)",
+     "unit": "A",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "I_N = I₁ + I₂ + I₃ en complexes (déphasés de 120°).",
+   "method": "|I_N|² = I₁² + I₂² + I₃² − I₁I₂ − I₂I₃ − I₃I₁.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$I_N \\approx$ [[=sqrt(I1^2+I2^2+I3^2-I1*I2-I2*I3-I3*I1):3|A]]."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-16-d",
+   "notions": [
+    "S-EL-16"
+   ],
+   "title": "Puissance d'un réseau déséquilibré",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "I1": {
+     "unit": "",
+     "values": [
+      10,
+      16
+     ]
+    },
+    "I2": {
+     "unit": "",
+     "values": [
+      6,
+      12
+     ]
+    },
+    "I3": {
+     "unit": "",
+     "values": [
+      4,
+      8,
+      14
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Réseau 230/400 V : trois charges résistives absorbent [[I1]] A, [[I2]] A et [[I3]] A sur les phases 1, 2 et 3."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Puissance active totale (kW) ?",
+     "answer": "230*(I1 + I2 + I3)/1000",
+     "unit": "kW",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "En régime déséquilibré, on calcule la puissance totale :",
+     "choices": [
+      "en additionnant les puissances des phases",
+      "par √3 U I cos φ avec un seul courant",
+      "en multipliant une phase par 3"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Chaque phase : P = V I (charge résistive).",
+   "method": "Somme des trois puissances.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P = 230 \\times ([[I1]] + [[I2]] + [[I3]]) \\approx$ [[=230*(I1+I2+I3)/1000:3]] kW."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-16-e",
+   "notions": [
+    "S-EL-16"
+   ],
+   "title": "Charge sur une seule phase",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "Pw": {
+     "unit": "",
+     "values": [
+      2000,
+      3000,
+      4600
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Sur un réseau 230/400 V avec neutre, seule la phase 1 alimente un four résistif de [[Pw]] W."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Courant dans le neutre (A) ?",
+     "answer": "Pw/230",
+     "unit": "A",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Un neutre coupé dans un réseau déséquilibré provoque :",
+     "choices": [
+      "des surtensions sur certaines phases",
+      "aucun effet",
+      "une baisse de fréquence"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Le courant de la phase 1 revient entièrement par le neutre.",
+   "method": "I_N = I₁ = P/V.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$I_N = [[Pw]]/230 \\approx$ [[=Pw/230:3|A]]."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-17-c",
+   "notions": [
+    "S-EL-17"
+   ],
+   "title": "Charge d'un condensateur",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "E0": {
+     "unit": "",
+     "values": [
+      5,
+      12,
+      24
+     ]
+    },
+    "R": {
+     "unit": "",
+     "values": [
+      1,
+      10
+     ]
+    },
+    "Cc": {
+     "unit": "",
+     "values": [
+      100,
+      470
+     ]
+    },
+    "t": {
+     "unit": "",
+     "values": [
+      50,
+      200,
+      500
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un condensateur de [[Cc]] µF initialement déchargé se charge sous [[E0]] V à travers $R = [[R]]$ kΩ."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Constante de temps (ms) ?",
+     "answer": "R*Cc",
+     "unit": "ms",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Tension à $t = [[t]]$ ms (V) ?",
+     "answer": "E0*(1 - exp(-t/(R*Cc)))",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "u(t) = E(1 − e^{−t/τ}).",
+   "method": "τ = RC : kΩ × µF = ms.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\tau = [[=R*Cc]]$ ms ; $u \\approx$ [[=E0*(1-exp(-t/(R*Cc))):3|V]]."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-17-d",
+   "notions": [
+    "S-EL-17"
+   ],
+   "title": "Établissement du courant dans une bobine",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "E0": {
+     "unit": "",
+     "values": [
+      12,
+      24
+     ]
+    },
+    "R": {
+     "unit": "",
+     "values": [
+      4,
+      10,
+      20
+     ]
+    },
+    "L": {
+     "unit": "",
+     "values": [
+      0.1,
+      0.5,
+      1
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une bobine ($L = [[L]]$ H, $R = [[R]]$ Ω) est mise sous tension continue [[E0]] V."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Constante de temps (ms) ?",
+     "answer": "1000*L/R",
+     "unit": "ms",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Courant final (A) ?",
+     "answer": "E0/R",
+     "unit": "A",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "numeric",
+     "prompt": "Courant après une constante de temps (A) ?",
+     "answer": "E0/R*(1 - exp(-1))",
+     "unit": "A",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "τ = L/R ; i(t) = (E/R)(1 − e^{−t/τ}).",
+   "method": "À t = τ : 63 % de la valeur finale.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\tau = [[=1000*L/R:3]]$ ms ; $I_\\infty = [[=E0/R:3]]$ A ; $i(\\tau) \\approx$ [[=E0/R*(1-exp(-1)):3|A]]."
+    }
+   ]
+  },
+  {
+   "id": "X-EL-17-e",
+   "notions": [
+    "S-EL-17"
+   ],
+   "title": "Durée de décharge",
+   "difficulty": 3,
+   "validated": false,
+   "params": {
+    "tau": {
+     "unit": "",
+     "values": [
+      2,
+      10,
+      47
+     ]
+    },
+    "x": {
+     "unit": "",
+     "values": [
+      50,
+      10,
+      5
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un condensateur se décharge dans une résistance : $u(t) = U_0 e^{-t/\\tau}$ avec $\\tau = [[tau]]$ ms."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Durée pour que $u$ tombe à [[x]] % de $U_0$ (ms) ?",
+     "answer": "-tau*ln(x/100)",
+     "unit": "ms",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "t = −τ ln(u/U₀).",
+   "method": "Prendre le logarithme népérien.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$t = -[[tau]] \\ln([[=x/100]]) \\approx$ [[=-tau*ln(x/100):3]] ms."
+    }
+   ]
+  }
+ ]
+}

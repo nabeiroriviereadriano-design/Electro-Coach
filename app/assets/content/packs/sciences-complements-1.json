@@ -1,0 +1,2913 @@
+{
+ "id": "sciences-complements-1",
+ "courses": [],
+ "examples": [],
+ "exercises": [
+  {
+   "id": "X-DE-01-c",
+   "notions": [
+    "S-DE-01"
+   ],
+   "title": "Exploiter une plaque signalétique",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "Pu": {
+     "unit": "",
+     "values": [
+      4,
+      5.5,
+      7.5,
+      11
+     ]
+    },
+    "eta": {
+     "unit": "",
+     "values": [
+      85,
+      88,
+      90
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "La plaque d'un moteur indique : 400 V ; [[Pu]] kW ; rendement [[eta]] %."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "La puissance inscrite sur la plaque est :",
+     "choices": [
+      "la puissance utile mécanique",
+      "la puissance électrique absorbée",
+      "la puissance réactive"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Puissance électrique absorbée (kW) ?",
+     "answer": "Pu/(eta/100)",
+     "unit": "kW",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Sur une plaque de moteur, la puissance est celle disponible sur l'arbre.",
+   "method": "Pa = Pu/η.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P_a = \\dfrac{[[Pu]]}{[[=eta/100]]} \\approx$ [[=Pu/(eta/100):3|kW]]."
+    }
+   ]
+  },
+  {
+   "id": "X-DE-01-d",
+   "notions": [
+    "S-DE-01"
+   ],
+   "title": "Reformuler un problème de chauffage",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "V": {
+     "unit": "",
+     "values": [
+      100,
+      150,
+      200
+     ]
+    },
+    "t1": {
+     "unit": "",
+     "values": [
+      10,
+      12,
+      15
+     ]
+    },
+    "t2": {
+     "unit": "",
+     "values": [
+      55,
+      60,
+      65
+     ]
+    },
+    "Pw": {
+     "unit": "",
+     "values": [
+      1500,
+      2200,
+      3000
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un chauffe-eau de [[V]] L chauffe l'eau de [[t1]] °C à [[t2]] °C avec une résistance de [[Pw]] W. Données : 1 L d'eau a une masse de 1 kg ; $c = 4185$ J·kg⁻¹·K⁻¹."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Énergie nécessaire (kWh) ?",
+     "answer": "V*4185*(t2 - t1)/3.6e6",
+     "unit": "kWh",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Durée de chauffe sans pertes (h) ?",
+     "answer": "V*4185*(t2 - t1)/Pw/3600",
+     "unit": "h",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Q = m c Δθ, puis t = Q/P.",
+   "method": "Identifier la grandeur cherchée (durée), puis les relations qui y mènent.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$Q = [[V]] \\times 4185 \\times [[=t2-t1]] \\approx$ [[=V*4185*(t2-t1)/3.6e6:3|kWh]] ; $t = Q/P \\approx$ [[=V*4185*(t2-t1)/Pw/3600:3|h]]."
+    }
+   ]
+  },
+  {
+   "id": "X-DE-01-e",
+   "notions": [
+    "S-DE-01"
+   ],
+   "title": "Données utiles et grandeur d'influence",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "L": {
+     "unit": "",
+     "values": [
+      25,
+      40,
+      60
+     ]
+    },
+    "S": {
+     "unit": "",
+     "values": [
+      1.5,
+      2.5,
+      4,
+      6
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On veut la résistance d'un câble en cuivre de [[L]] m (aller seul) et de section [[S]] mm². Résistivité du cuivre à 20 °C : $\\rho = 1{,}7 \\times 10^{-8}$ Ω·m."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Résistance du conducteur (mΩ) ?",
+     "answer": "1.7e-8*L/(S*1e-6)*1000",
+     "unit": "mΩ",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Grandeur d'influence absente de l'énoncé mais qui modifie R :",
+     "choices": [
+      "la température du conducteur",
+      "la couleur de l'isolant",
+      "la tension appliquée"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "R = ρL/S avec S en m².",
+   "method": "Convertir mm² → m² (× 10⁻⁶).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$R = \\dfrac{1{,}7 \\times 10^{-8} \\times [[L]]}{[[S]] \\times 10^{-6}} \\approx$ [[=1.7e-8*L/(S*1e-6)*1000:3|mΩ]] ; ρ augmente avec la température."
+    }
+   ]
+  },
+  {
+   "id": "X-DE-02-c",
+   "notions": [
+    "S-DE-02"
+   ],
+   "title": "Chute de tension dans une ligne",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "R": {
+     "unit": "",
+     "values": [
+      0.15,
+      0.25,
+      0.4
+     ]
+    },
+    "I": {
+     "unit": "",
+     "values": [
+      16,
+      25,
+      32,
+      40
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une ligne monophasée 230 V de résistance totale (aller + retour) [[R]] Ω est parcourue par [[I]] A. La norme limite la chute de tension à 3 %."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Chute de tension (V) ?",
+     "answer": "R*I",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Chute relative (%) ?",
+     "answer": "100*R*I/230",
+     "unit": "%",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "choice",
+     "prompt": "La ligne est-elle conforme ?",
+     "choices": [
+      "Oui",
+      "Non"
+     ],
+     "correct": 0,
+     "correctExpr": "1 - (lt(100*R*I/230, 3))"
+    }
+   ],
+   "hint": "ΔU = R I, puis ΔU/U.",
+   "method": "Modèle résistif de la ligne (réactance négligée).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\Delta U = [[R]] \\times [[I]] =$ [[=R*I:3|V]] soit [[=100*R*I/230:3]] % de 230 V."
+    }
+   ]
+  },
+  {
+   "id": "X-DE-02-d",
+   "notions": [
+    "S-DE-02"
+   ],
+   "title": "Effet d'une baisse de tension",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "Pn": {
+     "unit": "",
+     "values": [
+      1000,
+      2000,
+      3000
+     ]
+    },
+    "x": {
+     "unit": "",
+     "values": [
+      5,
+      8,
+      10
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un radiateur résistif absorbe [[Pn]] W sous 230 V. La tension baisse de [[x]] %."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Nouvelle puissance (W) ?",
+     "answer": "Pn*(1 - x/100)^2",
+     "unit": "W",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Hypothèse faite pour ce calcul :",
+     "choices": [
+      "la résistance ne varie pas",
+      "le courant ne varie pas",
+      "la puissance ne varie pas"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "P = U²/R : la puissance varie comme le carré de la tension.",
+   "method": "P₂/P₁ = (U₂/U₁)².",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P_2 = [[Pn]] \\times [[=1-x/100]]^2 \\approx$ [[=Pn*(1-x/100)^2:3|W]] (baisse d'environ [[=100*(1-(1-x/100)^2):2]] %)."
+    }
+   ]
+  },
+  {
+   "id": "X-DE-02-e",
+   "notions": [
+    "S-DE-02"
+   ],
+   "title": "Raisonner par proportionnalité",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "n": {
+     "unit": "",
+     "values": [
+      8,
+      12,
+      20
+     ]
+    },
+    "Pl": {
+     "unit": "",
+     "values": [
+      18,
+      36,
+      58
+     ]
+    },
+    "h": {
+     "unit": "",
+     "values": [
+      6,
+      8,
+      10
+     ]
+    },
+    "d": {
+     "unit": "",
+     "values": [
+      220,
+      250
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un atelier compte [[n]] luminaires de [[Pl]] W allumés [[h]] h par jour, [[d]] jours par an. Tarif : 0,20 €/kWh."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Énergie annuelle (kWh) ?",
+     "answer": "n*Pl*h*d/1000",
+     "unit": "kWh",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Coût annuel (€) ?",
+     "answer": "0.2*n*Pl*h*d/1000",
+     "unit": "€",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "E = P × t, en kW et en h.",
+   "method": "Puissance totale × durée totale.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$E = [[n]] \\times [[Pl]] \\times [[h]] \\times [[d]] / 1000 \\approx$ [[=n*Pl*h*d/1000:3|kWh]], soit [[=0.2*n*Pl*h*d/1000:3]] €."
+    }
+   ]
+  },
+  {
+   "id": "X-DE-04-c",
+   "notions": [
+    "S-DE-04"
+   ],
+   "title": "Écart à la valeur nominale",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "Rn": {
+     "unit": "",
+     "values": [
+      100,
+      470,
+      1000
+     ]
+    },
+    "dr": {
+     "unit": "",
+     "values": [
+      -4,
+      -2,
+      1,
+      3,
+      6
+     ]
+    },
+    "t": {
+     "unit": "",
+     "values": [
+      5
+     ]
+    }
+   },
+   "vars": {
+    "Rm": "Rn*(1 + dr/100)"
+   },
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une résistance de [[Rn]] Ω (tolérance ± [[t]] %) est mesurée à [[=Rm:4|Ω]]."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Écart relatif à la valeur nominale (%) ?",
+     "answer": "100*abs(Rm - Rn)/Rn",
+     "unit": "%",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "La résistance respecte-t-elle sa tolérance ?",
+     "choices": [
+      "Oui",
+      "Non"
+     ],
+     "correct": 0,
+     "correctExpr": "1 - (lt(abs(Rm - Rn)/Rn*100, t + 1e-9))"
+    }
+   ],
+   "hint": "Écart relatif = |mesure − nominal| / nominal.",
+   "method": "Comparer l'écart relatif à la tolérance.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Écart : [[=100*abs(Rm-Rn)/Rn:3]] % à comparer à [[t]] %."
+    }
+   ]
+  },
+  {
+   "id": "X-DE-04-d",
+   "notions": [
+    "S-DE-04"
+   ],
+   "title": "Compatibilité avec une valeur de référence",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "m": {
+     "unit": "",
+     "values": [
+      9.71,
+      9.78,
+      9.86,
+      9.95
+     ]
+    },
+    "u": {
+     "unit": "",
+     "values": [
+      0.03,
+      0.05,
+      0.08
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On mesure $g = [[m]]$ m/s² avec une incertitude-type $u = [[u]]$ m/s². Référence : $g_{ref} = 9{,}81$ m/s²."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Quotient $z = \\dfrac{|g - g_{ref}|}{u}$ ?",
+     "answer": "abs(m - 9.81)/u",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "La mesure est-elle compatible avec la référence ($z \\le 2$) ?",
+     "choices": [
+      "Oui",
+      "Non"
+     ],
+     "correct": 0,
+     "correctExpr": "1 - (lt(abs(m - 9.81)/u, 2 + 1e-9))"
+    }
+   ],
+   "hint": "On compare l'écart à l'incertitude-type.",
+   "method": "Compatible si z ≤ 2.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$z = \\dfrac{|[[m]] - 9{,}81|}{[[u]]} \\approx$ [[=abs(m-9.81)/u:3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-DE-04-e",
+   "notions": [
+    "S-DE-04"
+   ],
+   "title": "Contrôle d'homogénéité",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "Cc": {
+     "unit": "F",
+     "values": [
+      0.001,
+      0.0047,
+      0.1
+     ]
+    },
+    "U": {
+     "unit": "",
+     "values": [
+      12,
+      48,
+      400
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un condensateur de [[Cc]] est chargé sous [[U]] V."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Quelle expression est homogène à une énergie ?",
+     "choices": [
+      "$\\tfrac12 C U^2$",
+      "$\\tfrac12 C U$",
+      "$C U^2 / t$"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Énergie stockée (J) ?",
+     "answer": "0.5*Cc*U^2",
+     "unit": "J",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "C U est une charge (C), C U² une énergie (J).",
+   "method": "Analyse dimensionnelle : F·V² = C·V = J.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$W = \\tfrac12 \\times [[Cc]] \\times [[U]]^2 \\approx$ [[=0.5*Cc*U^2:3|J]]."
+    }
+   ]
+  },
+  {
+   "id": "X-DE-05-c",
+   "notions": [
+    "S-DE-05"
+   ],
+   "title": "Communiquer un résultat",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "U": {
+     "unit": "",
+     "values": [
+      229.6,
+      231.4,
+      233.2
+     ]
+    },
+    "I": {
+     "unit": "",
+     "values": [
+      3.27,
+      4.81,
+      6.12
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On mesure $U = [[U]]$ V et $I = [[I]]$ A sur un radiateur."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Puissance $P = UI$ (W), 3 chiffres significatifs ?",
+     "answer": "U*I",
+     "unit": "W",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Un résultat bien communiqué comporte :",
+     "choices": [
+      "une valeur, une unité et une précision adaptée",
+      "le plus de décimales possible",
+      "une valeur sans unité"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Le résultat n'est pas plus précis que la donnée la moins précise (3 chiffres pour I).",
+   "method": "Arrondir à 3 chiffres significatifs.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P = [[U]] \\times [[I]] \\approx$ [[=U*I:3|W]]."
+    }
+   ]
+  },
+  {
+   "id": "X-DE-05-d",
+   "notions": [
+    "S-DE-05"
+   ],
+   "title": "Choisir l'unité adaptée",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "Ej": {
+     "unit": "",
+     "values": [
+      3600000000.0,
+      72000000000.0,
+      180000000000.0
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une usine consomme [[Ej]] J par an."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "En kWh ?",
+     "answer": "Ej/3.6e6",
+     "unit": "kWh",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "En MWh ?",
+     "answer": "Ej/3.6e9",
+     "unit": "MWh",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "1 kWh = 3,6 × 10⁶ J.",
+   "method": "Diviser par 3,6 × 10⁶ puis par 1000.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "[[=Ej/3.6e6:3]] kWh soit [[=Ej/3.6e9:3]] MWh : le MWh est plus parlant."
+    }
+   ]
+  },
+  {
+   "id": "X-DE-05-e",
+   "notions": [
+    "S-DE-05"
+   ],
+   "title": "Exploiter un tableau de mesures",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "R": {
+     "unit": "",
+     "values": [
+      47,
+      100,
+      220
+     ]
+    },
+    "I1": {
+     "unit": "",
+     "values": [
+      0.02,
+      0.05
+     ]
+    },
+    "I2": {
+     "unit": "",
+     "values": [
+      0.08,
+      0.1
+     ]
+    }
+   },
+   "vars": {
+    "U1": "R*I1",
+    "U2": "R*I2"
+   },
+   "constraints": [],
+   "statement": [
+    {
+     "type": "table",
+     "rows": [
+      [
+       "I (A)",
+       "[[I1]]",
+       "[[I2]]"
+      ],
+      [
+       "U (V)",
+       "[[=U1:3]]",
+       "[[=U2:3]]"
+      ]
+     ]
+    },
+    {
+     "type": "text",
+     "text": "La caractéristique U(I) de ce dipôle est une droite passant par l'origine."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Coefficient directeur $\\Delta U / \\Delta I$ (Ω) ?",
+     "answer": "(U2 - U1)/(I2 - I1)",
+     "unit": "Ω",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Ce dipôle se comporte comme :",
+     "choices": [
+      "une résistance",
+      "un générateur idéal de tension",
+      "une diode"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Pente d'une droite : ΔU/ΔI.",
+   "method": "Deux points du tableau suffisent pour une droite.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$R = \\dfrac{[[=U2-U1:3]]}{[[=I2-I1]]} \\approx$ [[=(U2-U1)/(I2-I1):3|Ω]]."
+    }
+   ]
+  },
+  {
+   "id": "X-DE-06-c",
+   "notions": [
+    "S-DE-06"
+   ],
+   "title": "Estimer une consommation de veille",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "Pv": {
+     "unit": "",
+     "values": [
+      8,
+      12,
+      15,
+      20
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une box internet reste branchée toute l'année et consomme [[Pv]] W en permanence. Tarif : 0,20 €/kWh."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Énergie annuelle (kWh) ?",
+     "answer": "Pv*24*365/1000",
+     "unit": "kWh",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Coût annuel (€) ?",
+     "answer": "0.2*Pv*24*365/1000",
+     "unit": "€",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Une année ≈ 8760 h.",
+   "method": "E = P × 8760 h.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$E = [[Pv]] \\times 8760 / 1000 \\approx$ [[=Pv*8.76:3|kWh]] ; coût ≈ [[=0.2*Pv*8.76:3]] €."
+    }
+   ]
+  },
+  {
+   "id": "X-DE-06-d",
+   "notions": [
+    "S-DE-06"
+   ],
+   "title": "Choisir un calibre de protection",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "Pw": {
+     "unit": "",
+     "values": [
+      2500,
+      3500,
+      4500
+     ]
+    },
+    "In": {
+     "unit": "",
+     "values": [
+      16,
+      20
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un four monophasé 230 V de [[Pw]] W (charge résistive) est protégé par un disjoncteur de [[In]] A."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Courant absorbé (A) ?",
+     "answer": "Pw/230",
+     "unit": "A",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Le disjoncteur convient-il (courant d'emploi inférieur au calibre) ?",
+     "choices": [
+      "Oui",
+      "Non"
+     ],
+     "correct": 0,
+     "correctExpr": "1 - (lt(Pw/230, In))"
+    }
+   ],
+   "hint": "I = P/U pour une charge résistive.",
+   "method": "Comparer le courant d'emploi au calibre.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$I = [[Pw]]/230 \\approx$ [[=Pw/230:3|A]], à comparer à [[In]] A."
+    }
+   ]
+  },
+  {
+   "id": "X-DE-06-e",
+   "notions": [
+    "S-DE-06"
+   ],
+   "title": "Dimensionner une batterie",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "Pw": {
+     "unit": "",
+     "values": [
+      60,
+      120,
+      250
+     ]
+    },
+    "h": {
+     "unit": "",
+     "values": [
+      4,
+      8,
+      12
+     ]
+    },
+    "U": {
+     "unit": "",
+     "values": [
+      12,
+      24
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un éclairage de secours de [[Pw]] W doit fonctionner [[h]] h sur une batterie [[U]] V."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Énergie nécessaire (Wh) ?",
+     "answer": "Pw*h",
+     "unit": "Wh",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Capacité minimale (Ah) ?",
+     "answer": "Pw*h/U",
+     "unit": "Ah",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Capacité (Ah) = énergie (Wh) / tension (V).",
+   "method": "E = P t puis Q = E/U.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$E = [[=Pw*h]]$ Wh ; $Q = [[=Pw*h]]/[[U]] \\approx$ [[=Pw*h/U:3|Ah]] (prévoir une marge en pratique)."
+    }
+   ]
+  },
+  {
+   "id": "X-DE-07-c",
+   "notions": [
+    "S-DE-07"
+   ],
+   "title": "Vitesses : conversions",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "v": {
+     "unit": "",
+     "values": [
+      36,
+      54,
+      90,
+      130
+     ]
+    },
+    "n": {
+     "unit": "",
+     "values": [
+      750,
+      1500,
+      3000
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un véhicule roule à [[v]] km/h ; son moteur tourne à [[n]] tr/min."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Vitesse en m/s ?",
+     "answer": "v/3.6",
+     "unit": "m/s",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Vitesse de rotation en rad/s ?",
+     "answer": "2*pi*n/60",
+     "unit": "rad/s",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "1 m/s = 3,6 km/h ; 1 tr = 2π rad.",
+   "method": "Diviser par 3,6 ; multiplier par 2π/60.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "[[=v/3.6:3]] m/s ; $\\Omega = 2\\pi \\times [[n]]/60 \\approx$ [[=2*pi*n/60:3|rad/s]]."
+    }
+   ]
+  },
+  {
+   "id": "X-DE-07-d",
+   "notions": [
+    "S-DE-07"
+   ],
+   "title": "Énergie et pression : conversions",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "W": {
+     "unit": "",
+     "values": [
+      2.5,
+      12,
+      40
+     ]
+    },
+    "p": {
+     "unit": "",
+     "values": [
+      2,
+      6,
+      10
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un compresseur consomme [[W]] kWh et fournit de l'air à [[p]] bar."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Énergie en MJ ?",
+     "answer": "W*3.6",
+     "unit": "MJ",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Pression en kPa ?",
+     "answer": "p*100",
+     "unit": "kPa",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "1 kWh = 3,6 MJ ; 1 bar = 10⁵ Pa.",
+   "method": "Facteurs de conversion.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "[[=W*3.6:3]] MJ ; [[=p*100]] kPa."
+    }
+   ]
+  },
+  {
+   "id": "X-DE-07-e",
+   "notions": [
+    "S-DE-07"
+   ],
+   "title": "Surfaces et volumes : conversions",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "S": {
+     "unit": "",
+     "values": [
+      1.5,
+      2.5,
+      16,
+      35
+     ]
+    },
+    "V": {
+     "unit": "",
+     "values": [
+      50,
+      200,
+      750
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un câble a une section de [[S]] mm² ; une cuve contient [[V]] L."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Section en m² (notation scientifique acceptée) ?",
+     "answer": "S*1e-6",
+     "unit": "m²",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Volume en m³ ?",
+     "answer": "V/1000",
+     "unit": "m³",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "1 mm² = 10⁻⁶ m² ; 1 m³ = 1000 L.",
+   "method": "Puissance de 10 au carré ou au cube.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "[[=S*1e-6:3]] m² ; [[=V/1000:3]] m³."
+    }
+   ]
+  },
+  {
+   "id": "X-IN-01-c",
+   "notions": [
+    "S-IN-01"
+   ],
+   "title": "Décalage du zéro",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "o": {
+     "unit": "",
+     "values": [
+      0.2,
+      0.4,
+      -0.3
+     ]
+    },
+    "L": {
+     "unit": "",
+     "values": [
+      12.6,
+      24.1,
+      48.3
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un voltmètre affiche [[o]] V lorsque ses bornes sont court-circuitées. Il affiche ensuite [[L]] V sur une batterie."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur corrigée de la tension (V) ?",
+     "answer": "L - o",
+     "unit": "V",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Ce décalage est une erreur :",
+     "choices": [
+      "systématique",
+      "aléatoire",
+      "de lecture"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Le même décalage affecte toutes les mesures.",
+   "method": "Corriger en retranchant le décalage.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$U = [[L]] - ([[o]]) =$ [[=L-o:3|V]] ; une erreur systématique se corrige, elle ne se moyenne pas."
+    }
+   ]
+  },
+  {
+   "id": "X-IN-01-d",
+   "notions": [
+    "S-IN-01"
+   ],
+   "title": "Résolution d'un afficheur",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "r": {
+     "unit": "",
+     "values": [
+      0.01,
+      0.1,
+      1
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un multimètre numérique a une résolution de [[r]] V (dernier chiffre affiché)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Incertitude-type due à la résolution $u = \\dfrac{q}{\\sqrt{12}}$ (V) ?",
+     "answer": "r/sqrt(12)",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Cette source d'erreur relève d'une évaluation de type :",
+     "choices": [
+      "B",
+      "A",
+      "C"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Loi uniforme de largeur q : u = q/√12.",
+   "method": "Évaluation de type B (sans répéter la mesure).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$u = [[r]]/\\sqrt{12} \\approx$ [[=r/sqrt(12):3|V]]."
+    }
+   ]
+  },
+  {
+   "id": "X-IN-01-e",
+   "notions": [
+    "S-IN-01"
+   ],
+   "title": "Erreurs aléatoires et moyenne",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      2.31,
+      2.35
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      2.33,
+      2.29
+     ]
+    },
+    "c": {
+     "unit": "",
+     "values": [
+      2.36,
+      2.3
+     ]
+    },
+    "d": {
+     "unit": "",
+     "values": [
+      2.32,
+      2.34,
+      2.28
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Quatre mesures d'un courant donnent [[a]] A, [[b]] A, [[c]] A et [[d]] A."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Moyenne (A) ?",
+     "answer": "(a + b + c + d)/4",
+     "unit": "A",
+     "tolerance": 0.002,
+     "sig": 4
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Répéter la mesure et faire la moyenne réduit l'effet :",
+     "choices": [
+      "des erreurs aléatoires",
+      "des erreurs systématiques",
+      "de la résolution"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Les erreurs aléatoires se compensent partiellement.",
+   "method": "Moyenne arithmétique.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\bar I \\approx$ [[=(a+b+c+d)/4:3|A]]."
+    }
+   ]
+  },
+  {
+   "id": "X-IN-02-c",
+   "notions": [
+    "S-IN-02"
+   ],
+   "title": "Incertitude de répétabilité",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "s": {
+     "unit": "",
+     "values": [
+      0.08,
+      0.12,
+      0.2
+     ]
+    },
+    "n": {
+     "unit": "",
+     "values": [
+      4,
+      9,
+      16,
+      25
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une série de [[n]] mesures a un écart-type expérimental $s = [[s]]$ Ω."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Incertitude-type sur la moyenne $u = s/\\sqrt n$ (Ω) ?",
+     "answer": "s/sqrt(n)",
+     "unit": "Ω",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Quadrupler le nombre de mesures divise l'incertitude par :",
+     "choices": [
+      "2",
+      "4",
+      "16"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "u = s/√n.",
+   "method": "Évaluation de type A.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$u = [[s]]/\\sqrt{[[n]]} \\approx$ [[=s/sqrt(n):3|Ω]]."
+    }
+   ]
+  },
+  {
+   "id": "X-IN-02-d",
+   "notions": [
+    "S-IN-02"
+   ],
+   "title": "Incertitude constructeur",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "L": {
+     "unit": "",
+     "values": [
+      12.48,
+      230.4,
+      48.62
+     ]
+    },
+    "p": {
+     "unit": "",
+     "values": [
+      0.5,
+      1
+     ]
+    },
+    "dg": {
+     "unit": "",
+     "values": [
+      2,
+      3
+     ]
+    },
+    "r": {
+     "unit": "",
+     "values": [
+      0.01,
+      0.1
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Notice : précision ± ([[p]] % de la lecture + [[dg]] digits) ; résolution [[r]] V. Lecture : [[L]] V."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Demi-étendue $\\Delta$ (V) ?",
+     "answer": "p/100*L + dg*r",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Incertitude-type $u = \\Delta/\\sqrt3$ (V) ?",
+     "answer": "(p/100*L + dg*r)/sqrt(3)",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "1 digit = une unité du dernier chiffre affiché.",
+   "method": "Δ = p % × L + n × résolution ; loi uniforme : u = Δ/√3.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\Delta = [[=p/100*L:3]] + [[=dg*r:3]] \\approx$ [[=p/100*L+dg*r:3|V]] ; $u \\approx$ [[=(p/100*L+dg*r)/sqrt(3):3|V]]."
+    }
+   ]
+  },
+  {
+   "id": "X-IN-02-e",
+   "notions": [
+    "S-IN-02"
+   ],
+   "title": "Incertitude composée d'une résistance",
+   "difficulty": 3,
+   "validated": false,
+   "params": {
+    "U": {
+     "unit": "",
+     "values": [
+      10.0,
+      12.0,
+      24.0
+     ]
+    },
+    "uU": {
+     "unit": "",
+     "values": [
+      0.05,
+      0.1
+     ]
+    },
+    "I": {
+     "unit": "",
+     "values": [
+      0.5,
+      0.8,
+      1.2
+     ]
+    },
+    "uI": {
+     "unit": "",
+     "values": [
+      0.005,
+      0.01
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$R = U/I$ avec $U = [[U]]$ V ($u_U = [[uU]]$ V) et $I = [[I]]$ A ($u_I = [[uI]]$ A)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$R$ (Ω) ?",
+     "answer": "U/I",
+     "unit": "Ω",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Incertitude-type $u_R$ (Ω) ?",
+     "answer": "U/I*sqrt((uU/U)^2 + (uI/I)^2)",
+     "unit": "Ω",
+     "tolerance": 0.02,
+     "sig": 3
+    }
+   ],
+   "hint": "Pour un quotient, les incertitudes relatives s'ajoutent quadratiquement.",
+   "method": "u_R/R = √((u_U/U)² + (u_I/I)²).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$R \\approx$ [[=U/I:3|Ω]] ; $u_R \\approx$ [[=U/I*sqrt((uU/U)^2+(uI/I)^2):2|Ω]]."
+    }
+   ]
+  },
+  {
+   "id": "X-IN-03-c",
+   "notions": [
+    "S-IN-03"
+   ],
+   "title": "Incertitude élargie",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "m": {
+     "unit": "",
+     "values": [
+      4.72,
+      12.35,
+      98.6
+     ]
+    },
+    "u": {
+     "unit": "",
+     "values": [
+      0.03,
+      0.06,
+      0.4
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une mesure donne $x = [[m]]$ avec une incertitude-type $u = [[u]]$. On prend un facteur d'élargissement $k = 2$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Incertitude élargie $U = k u$ ?",
+     "answer": "2*u",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Borne haute de l'intervalle $x + U$ ?",
+     "answer": "m + 2*u",
+     "unit": "",
+     "tolerance": 0.002,
+     "sig": 4
+    }
+   ],
+   "hint": "U = k × u.",
+   "method": "Intervalle [x − U ; x + U].",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$U = 2 \\times [[u]] = [[=2*u]]$ ; intervalle $[[[=m-2*u]] ; [[=m+2*u]]]$."
+    }
+   ]
+  },
+  {
+   "id": "X-IN-03-d",
+   "notions": [
+    "S-IN-03"
+   ],
+   "title": "Incertitude relative",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "m": {
+     "unit": "",
+     "values": [
+      230,
+      400,
+      690
+     ]
+    },
+    "U": {
+     "unit": "",
+     "values": [
+      2,
+      3,
+      5
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On écrit $U_{eff} = ([[m]] \\pm [[U]])$ V."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Incertitude relative (%) ?",
+     "answer": "100*U/m",
+     "unit": "%",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "On arrondit d'abord :",
+     "choices": [
+      "l'incertitude, à 1 ou 2 chiffres significatifs",
+      "la valeur mesurée, à l'unité",
+      "rien du tout"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Incertitude relative = U/x.",
+   "method": "La valeur est ensuite arrondie au même rang que l'incertitude.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$[[U]]/[[m]] \\approx$ [[=100*U/m:2]] %."
+    }
+   ]
+  },
+  {
+   "id": "X-IN-03-e",
+   "notions": [
+    "S-IN-03"
+   ],
+   "title": "Niveau de confiance",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "u": {
+     "unit": "",
+     "values": [
+      0.5,
+      1.2,
+      2.5
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "L'incertitude-type sur une température vaut [[u]] °C."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Avec $k = 2$, le niveau de confiance est d'environ :",
+     "choices": [
+      "95 %",
+      "68 %",
+      "99,9 %"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Incertitude élargie à 95 % (°C) ?",
+     "answer": "2*u",
+     "unit": "°C",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "k = 1 → 68 % ; k = 2 → 95 % ; k = 3 → 99,7 %.",
+   "method": "Loi normale.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$U = 2 \\times [[u]] = [[=2*u]]$ °C, environ 95 % de confiance."
+    }
+   ]
+  },
+  {
+   "id": "X-FE-01-c",
+   "notions": [
+    "S-FE-01"
+   ],
+   "title": "Énergie cinétique d'un véhicule",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "m": {
+     "unit": "",
+     "values": [
+      900,
+      1200,
+      1500
+     ]
+    },
+    "v": {
+     "unit": "",
+     "values": [
+      50,
+      90,
+      130
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une voiture de [[m]] kg roule à [[v]] km/h."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Énergie cinétique (kJ) ?",
+     "answer": "0.5*m*(v/3.6)^2/1000",
+     "unit": "kJ",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Ec = ½ m v² avec v en m/s.",
+   "method": "Convertir km/h → m/s (÷ 3,6).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$E_c = \\tfrac12 \\times [[m]] \\times ([[v]]/3{,}6)^2 \\approx$ [[=0.5*m*(v/3.6)^2/1000:3|kJ]]."
+    }
+   ]
+  },
+  {
+   "id": "X-FE-01-d",
+   "notions": [
+    "S-FE-01"
+   ],
+   "title": "Volant d'inertie",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "J": {
+     "unit": "",
+     "values": [
+      5,
+      12,
+      25
+     ]
+    },
+    "n": {
+     "unit": "",
+     "values": [
+      3000,
+      6000,
+      9000
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un volant d'inertie ($J = [[J]]$ kg·m²) tourne à [[n]] tr/min."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Vitesse angulaire (rad/s) ?",
+     "answer": "2*pi*n/60",
+     "unit": "rad/s",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Énergie stockée (kWh) ?",
+     "answer": "0.5*J*(2*pi*n/60)^2/3.6e6",
+     "unit": "kWh",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Ec = ½ J Ω².",
+   "method": "Ω = 2πn/60.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\Omega \\approx$ [[=2*pi*n/60:3]] rad/s ; $E_c \\approx$ [[=0.5*J*(2*pi*n/60)^2:3|J]] soit [[=0.5*J*(2*pi*n/60)^2/3.6e6:3]] kWh."
+    }
+   ]
+  },
+  {
+   "id": "X-FE-01-e",
+   "notions": [
+    "S-FE-01"
+   ],
+   "title": "Vitesse et énergie cinétique",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "m": {
+     "unit": "",
+     "values": [
+      2,
+      5,
+      80
+     ]
+    },
+    "Ec": {
+     "unit": "",
+     "values": [
+      100,
+      400,
+      2500
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un objet de [[m]] kg possède une énergie cinétique de [[Ec]] J."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Sa vitesse (m/s) ?",
+     "answer": "sqrt(2*Ec/m)",
+     "unit": "m/s",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Si la vitesse double, l'énergie cinétique est multipliée par :",
+     "choices": [
+      "4",
+      "2",
+      "√2"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "v = √(2Ec/m).",
+   "method": "Isoler v dans Ec = ½ m v².",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$v = \\sqrt{2 \\times [[Ec]]/[[m]]} \\approx$ [[=sqrt(2*Ec/m):3|m/s]]."
+    }
+   ]
+  },
+  {
+   "id": "X-FE-02-c",
+   "notions": [
+    "S-FE-02"
+   ],
+   "title": "Réserve d'un barrage",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "V": {
+     "unit": "",
+     "values": [
+      100000.0,
+      500000.0,
+      2000000.0
+     ]
+    },
+    "h": {
+     "unit": "",
+     "values": [
+      50,
+      120,
+      300
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une retenue contient [[V]] m³ d'eau à [[h]] m au-dessus des turbines ($\\rho = 1000$ kg/m³, $g = 9{,}81$ N/kg)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Énergie potentielle (MWh) ?",
+     "answer": "1000*V*9.81*h/3.6e9",
+     "unit": "MWh",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Ep = m g h avec m = ρV.",
+   "method": "Puis 1 MWh = 3,6 × 10⁹ J.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$E_p = 1000 \\times [[V]] \\times 9{,}81 \\times [[h]] \\approx$ [[=1000*V*9.81*h:3|J]] soit [[=1000*V*9.81*h/3.6e9:3]] MWh."
+    }
+   ]
+  },
+  {
+   "id": "X-FE-02-d",
+   "notions": [
+    "S-FE-02"
+   ],
+   "title": "Énergie élastique d'un ressort",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "k": {
+     "unit": "",
+     "values": [
+      200,
+      500,
+      1200
+     ]
+    },
+    "x": {
+     "unit": "",
+     "values": [
+      2,
+      5,
+      8
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un ressort de raideur $k = [[k]]$ N/m est comprimé de [[x]] cm."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Énergie potentielle élastique (J) ?",
+     "answer": "0.5*k*(x/100)^2",
+     "unit": "J",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Ee = ½ k x² avec x en m.",
+   "method": "Convertir cm → m.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$E_e = \\tfrac12 \\times [[k]] \\times [[=x/100]]^2 \\approx$ [[=0.5*k*(x/100)^2:3|J]]."
+    }
+   ]
+  },
+  {
+   "id": "X-FE-02-e",
+   "notions": [
+    "S-FE-02"
+   ],
+   "title": "Énergie d'un réservoir d'air comprimé",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "p": {
+     "unit": "",
+     "values": [
+      6,
+      8,
+      10
+     ]
+    },
+    "V": {
+     "unit": "",
+     "values": [
+      50,
+      100,
+      300
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un réservoir de [[V]] L contient de l'air à une surpression de [[p]] bar. On estime l'énergie de pression par $E \\approx p V$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Énergie (kJ) ?",
+     "answer": "p*1e5*V/1000/1000",
+     "unit": "kJ",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "p en Pa, V en m³.",
+   "method": "1 bar = 10⁵ Pa ; 1 L = 10⁻³ m³.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$E \\approx [[=p*1e5]] \\times [[=V/1000]] \\approx$ [[=p*1e5*V/1000/1000:3|kJ]]."
+    }
+   ]
+  },
+  {
+   "id": "X-FE-03-c",
+   "notions": [
+    "S-FE-03"
+   ],
+   "title": "Énergie stockée dans une bobine",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "L": {
+     "unit": "",
+     "values": [
+      10,
+      50,
+      200
+     ]
+    },
+    "I": {
+     "unit": "",
+     "values": [
+      2,
+      5,
+      10
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une bobine de [[L]] mH est parcourue par [[I]] A."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Énergie magnétique (J) ?",
+     "answer": "0.5*L/1000*I^2",
+     "unit": "J",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "W = ½ L I².",
+   "method": "L en henry.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$W = \\tfrac12 \\times [[=L/1000]] \\times [[I]]^2 \\approx$ [[=0.5*L/1000*I^2:3|J]]."
+    }
+   ]
+  },
+  {
+   "id": "X-FE-03-d",
+   "notions": [
+    "S-FE-03"
+   ],
+   "title": "Supercondensateur",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "Cc": {
+     "unit": "",
+     "values": [
+      100,
+      350,
+      3000
+     ]
+    },
+    "U": {
+     "unit": "",
+     "values": [
+      2.7,
+      2.85
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un supercondensateur de [[Cc]] F est chargé sous [[U]] V."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Énergie stockée (kJ) ?",
+     "answer": "0.5*Cc*U^2/1000",
+     "unit": "kJ",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Énergie en Wh ?",
+     "answer": "0.5*Cc*U^2/3600",
+     "unit": "Wh",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "W = ½ C U².",
+   "method": "1 Wh = 3600 J.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$W = \\tfrac12 \\times [[Cc]] \\times [[U]]^2 \\approx$ [[=0.5*Cc*U^2:3|J]] soit [[=0.5*Cc*U^2/3600:3]] Wh."
+    }
+   ]
+  },
+  {
+   "id": "X-FE-03-e",
+   "notions": [
+    "S-FE-03"
+   ],
+   "title": "Courant pour une énergie donnée",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "L": {
+     "unit": "",
+     "values": [
+      0.5,
+      2,
+      5
+     ]
+    },
+    "W": {
+     "unit": "",
+     "values": [
+      10,
+      100,
+      500
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On veut stocker [[W]] J dans une inductance de [[L]] H."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Courant nécessaire (A) ?",
+     "answer": "sqrt(2*W/L)",
+     "unit": "A",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Si le courant double, l'énergie est multipliée par :",
+     "choices": [
+      "4",
+      "2",
+      "8"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "I = √(2W/L).",
+   "method": "Isoler I dans W = ½ L I².",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$I = \\sqrt{2 \\times [[W]]/[[L]]} \\approx$ [[=sqrt(2*W/L):3|A]]."
+    }
+   ]
+  },
+  {
+   "id": "X-FE-04-c",
+   "notions": [
+    "S-FE-04"
+   ],
+   "title": "Échelles de température",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "t": {
+     "unit": "",
+     "values": [
+      -18,
+      20,
+      37,
+      85
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une température vaut [[t]] °C."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "En kelvins ?",
+     "answer": "t + 273.15",
+     "unit": "K",
+     "tolerance": 0.0005,
+     "sig": 5
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "En degrés Fahrenheit ?",
+     "answer": "1.8*t + 32",
+     "unit": "°F",
+     "tolerance": 0.002,
+     "sig": 3
+    }
+   ],
+   "hint": "T = θ + 273,15 ; θ_F = 1,8 θ + 32.",
+   "method": "Relations affines entre échelles.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "[[=t+273.15]] K ; [[=1.8*t+32]] °F."
+    }
+   ]
+  },
+  {
+   "id": "X-FE-04-d",
+   "notions": [
+    "S-FE-04"
+   ],
+   "title": "Sonde Pt100",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "t": {
+     "unit": "",
+     "values": [
+      25,
+      60,
+      120,
+      200
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une sonde Pt100 suit $R = R_0(1 + \\alpha\\theta)$ avec $R_0 = 100$ Ω et $\\alpha = 3{,}85 \\times 10^{-3}$ °C⁻¹."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Résistance à [[t]] °C (Ω) ?",
+     "answer": "100*(1 + 3.85e-3*t)",
+     "unit": "Ω",
+     "tolerance": 0.002,
+     "sig": 4
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Température si $R = 115{,}4$ Ω (°C) ?",
+     "answer": "(115.4/100 - 1)/3.85e-3",
+     "unit": "°C",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Relation affine R(θ).",
+   "method": "θ = (R/R₀ − 1)/α.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$R = 100(1 + 3{,}85 \\times 10^{-3} \\times [[t]]) \\approx$ [[=100*(1+3.85e-3*t):4|Ω]] ; $\\theta = (1{,}154 - 1)/3{,}85 \\times 10^{-3} =$ 40 °C."
+    }
+   ]
+  },
+  {
+   "id": "X-FE-04-e",
+   "notions": [
+    "S-FE-04"
+   ],
+   "title": "Thermocouple type K",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "U": {
+     "unit": "",
+     "values": [
+      1.23,
+      2.87,
+      4.1
+     ]
+    },
+    "tr": {
+     "unit": "",
+     "values": [
+      20,
+      25
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un thermocouple K (sensibilité ≈ 41 µV/°C) délivre [[U]] mV ; la soudure froide est à [[tr]] °C."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Écart de température entre les soudures (°C) ?",
+     "answer": "U/0.041",
+     "unit": "°C",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Température mesurée (°C) ?",
+     "answer": "U/0.041 + tr",
+     "unit": "°C",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Le thermocouple mesure une différence de température.",
+   "method": "θ = U/s + θ_froide.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\Delta\\theta = [[U]]/0{,}041 \\approx$ [[=U/0.041:3]] °C ; $\\theta \\approx$ [[=U/0.041+tr:3]] °C."
+    }
+   ]
+  },
+  {
+   "id": "X-FE-05-c",
+   "notions": [
+    "S-FE-05"
+   ],
+   "title": "Premier principe",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "W": {
+     "unit": "",
+     "values": [
+      200,
+      500,
+      1200
+     ]
+    },
+    "Q": {
+     "unit": "",
+     "values": [
+      -300,
+      -150,
+      400
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un système reçoit un travail $W = [[W]]$ J et un transfert thermique $Q = [[Q]]$ J (compté positif s'il est reçu)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Variation d'énergie interne (J) ?",
+     "answer": "W + Q",
+     "unit": "J",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "L'énergie interne regroupe :",
+     "choices": [
+      "les énergies microscopiques (agitation, interactions)",
+      "l'énergie cinétique du système en mouvement",
+      "l'énergie potentielle de pesanteur"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "ΔU = W + Q.",
+   "method": "Respecter les signes (reçu > 0, cédé < 0).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\Delta U = [[W]] + ([[Q]]) = [[=W+Q]]$ J."
+    }
+   ]
+  },
+  {
+   "id": "X-FE-05-d",
+   "notions": [
+    "S-FE-05"
+   ],
+   "title": "Bilan d'un compresseur",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "Pm": {
+     "unit": "",
+     "values": [
+      2,
+      4,
+      7.5
+     ]
+    },
+    "Pq": {
+     "unit": "",
+     "values": [
+      1.5,
+      3,
+      6
+     ]
+    },
+    "t": {
+     "unit": "",
+     "values": [
+      10,
+      30
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [
+    "Pq < Pm"
+   ],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un compresseur reçoit [[Pm]] kW de travail et cède [[Pq]] kW de chaleur à l'extérieur pendant [[t]] min."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Variation d'énergie interne de l'air comprimé (kJ) ?",
+     "answer": "(Pm - Pq)*t*60",
+     "unit": "kJ",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Chaleur cédée : Q < 0.",
+   "method": "ΔU = (P_W − P_Q) × t.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\Delta U = ([[Pm]] - [[Pq]]) \\times [[=t*60]] =$ [[=(Pm-Pq)*t*60:3|kJ]]."
+    }
+   ]
+  },
+  {
+   "id": "X-FE-05-e",
+   "notions": [
+    "S-FE-05"
+   ],
+   "title": "Chauffage par effet Joule",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "Pw": {
+     "unit": "",
+     "values": [
+      500,
+      1000,
+      2000
+     ]
+    },
+    "t": {
+     "unit": "",
+     "values": [
+      5,
+      15,
+      30
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une résistance de [[Pw]] W chauffe une enceinte isolée pendant [[t]] min (aucune perte)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Énergie reçue par l'enceinte (kJ) ?",
+     "answer": "Pw*t*60/1000",
+     "unit": "kJ",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Cette énergie augmente :",
+     "choices": [
+      "l'énergie interne de l'enceinte",
+      "son énergie cinétique",
+      "son énergie potentielle"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Q = P t.",
+   "method": "Système isolé : toute l'énergie électrique devient énergie interne.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$Q = [[Pw]] \\times [[=t*60]] =$ [[=Pw*t*60/1000:3|kJ]]."
+    }
+   ]
+  },
+  {
+   "id": "X-FE-06-c",
+   "notions": [
+    "S-FE-06"
+   ],
+   "title": "Chauffer de l'huile",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "m": {
+     "unit": "",
+     "values": [
+      20,
+      50,
+      120
+     ]
+    },
+    "dt": {
+     "unit": "",
+     "values": [
+      30,
+      60,
+      90
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On chauffe [[m]] kg d'huile ($c = 2000$ J·kg⁻¹·K⁻¹) de [[dt]] °C."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Énergie nécessaire (MJ) ?",
+     "answer": "m*2000*dt/1e6",
+     "unit": "MJ",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Q = m c Δθ.",
+   "method": "Un écart de 1 °C = un écart de 1 K.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$Q = [[m]] \\times 2000 \\times [[dt]] =$ [[=m*2000*dt/1e6:3|MJ]]."
+    }
+   ]
+  },
+  {
+   "id": "X-FE-06-d",
+   "notions": [
+    "S-FE-06"
+   ],
+   "title": "Fondre de la glace",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "m": {
+     "unit": "",
+     "values": [
+      2,
+      5,
+      10
+     ]
+    },
+    "t2": {
+     "unit": "",
+     "values": [
+      10,
+      20,
+      30
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On fait fondre [[m]] kg de glace à 0 °C puis on chauffe l'eau jusqu'à [[t2]] °C. $L_f = 334$ kJ/kg ; $c_{eau} = 4{,}18$ kJ·kg⁻¹·K⁻¹."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Énergie de fusion (kJ) ?",
+     "answer": "m*334",
+     "unit": "kJ",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Énergie totale (kJ) ?",
+     "answer": "m*334 + m*4.18*t2",
+     "unit": "kJ",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Changement d'état : Q = m L, sans variation de température.",
+   "method": "Additionner fusion et échauffement.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Fusion : [[=m*334]] kJ ; échauffement : [[=m*4.18*t2:3]] kJ ; total ≈ [[=m*334+m*4.18*t2:3|kJ]]."
+    }
+   ]
+  },
+  {
+   "id": "X-FE-06-e",
+   "notions": [
+    "S-FE-06"
+   ],
+   "title": "Température d'équilibre d'un mélange",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "m1": {
+     "unit": "",
+     "values": [
+      2,
+      5,
+      8
+     ]
+    },
+    "t1": {
+     "unit": "",
+     "values": [
+      15,
+      20
+     ]
+    },
+    "m2": {
+     "unit": "",
+     "values": [
+      1,
+      3,
+      4
+     ]
+    },
+    "t2": {
+     "unit": "",
+     "values": [
+      60,
+      80
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On mélange [[m1]] kg d'eau à [[t1]] °C et [[m2]] kg d'eau à [[t2]] °C dans un récipient isolé de capacité thermique négligeable."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Température finale (°C) ?",
+     "answer": "(m1*t1 + m2*t2)/(m1 + m2)",
+     "unit": "°C",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "L'énergie cédée par l'eau chaude est reçue par l'eau froide.",
+   "method": "m₁c(θ_f − θ₁) + m₂c(θ_f − θ₂) = 0.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\theta_f = \\dfrac{[[m1]] \\times [[t1]] + [[m2]] \\times [[t2]]}{[[=m1+m2]]} \\approx$ [[=(m1*t1+m2*t2)/(m1+m2):3]] °C."
+    }
+   ]
+  }
+ ]
+}

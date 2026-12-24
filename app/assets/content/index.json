@@ -19,6 +19,7 @@
   "packs/sciences-mecanique.json",
   "packs/sciences-chimie-rayonnement.json",
   "packs/sciences-dynamique-procedes.json",
-  "packs/sciences-programme-etablissement.json"
+  "packs/sciences-programme-etablissement.json",
+  "packs/sciences-complements-1.json"
  ]
 }

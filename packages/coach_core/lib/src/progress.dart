@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'game.dart';
 import 'models.dart';
 
 /// Répartition des notions entre 1re et 2e année (exigence 4 : configurable).
@@ -64,6 +65,9 @@ class ProgressState {
   /// Réglages de l'interface (thème…).
   final Map<String, String> settings = {};
 
+  /// XP, série, vies, niveaux par notion, succès (système façon Duolingo).
+  GameState game = GameState();
+
   static const maxBox = 5;
 
   double mastery(String notionId) => (boxes[notionId] ?? 0) / maxBox;
@@ -119,6 +123,7 @@ class ProgressState {
         'yearOverrides': yearOverrides,
         'lastNotion': lastNotion,
         'settings': settings,
+        'game': game.toJson(),
       };
 
   String encode() => const JsonEncoder.withIndent(' ').convert(toJson());
@@ -134,6 +139,7 @@ class ProgressState {
     (j['yearOverrides'] as Map<String, dynamic>? ?? const {}).forEach((k, v) => s.yearOverrides[k] = v as int);
     s.lastNotion = j['lastNotion'] as String?;
     (j['settings'] as Map<String, dynamic>? ?? const {}).forEach((k, v) => s.settings[k] = '$v');
+    if (j['game'] is Map<String, dynamic>) s.game = GameState.fromJson(j['game'] as Map<String, dynamic>);
     return s;
   }
 

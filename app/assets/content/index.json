@@ -10,6 +10,7 @@
   "packs/maths-complements-1.json",
   "packs/maths-complements-2.json",
   "packs/maths-complements-3.json",
+  "packs/maths-complements-4.json",
   "packs/problemes-2e-annee.json",
   "packs/sciences-demarche-incertitudes.json",
   "packs/sciences-energie.json",
@@ -24,6 +25,8 @@
   "packs/sciences-complements-2.json",
   "packs/sciences-complements-3.json",
   "packs/sciences-complements-4.json",
-  "packs/sciences-complements-5.json"
+  "packs/sciences-complements-5.json",
+  "packs/sciences-complements-6.json",
+  "packs/sciences-complements-7.json"
  ]
 }

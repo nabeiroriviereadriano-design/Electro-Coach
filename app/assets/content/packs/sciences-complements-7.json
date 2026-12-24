@@ -1,0 +1,1365 @@
+{
+ "id": "sciences-complements-7",
+ "courses": [],
+ "examples": [],
+ "exercises": [
+  {
+   "id": "X-PR-01-c",
+   "notions": [
+    "S-PR-01"
+   ],
+   "title": "Transmetteur 4-20 mA",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "xmax": {
+     "unit": "",
+     "values": [
+      100,
+      150,
+      200
+     ]
+    },
+    "x": {
+     "unit": "",
+     "values": [
+      25,
+      60,
+      90
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [
+    "x < xmax"
+   ],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un transmetteur de température d'étendue 0 – [[xmax]] °C délivre un signal 4 – 20 mA. La température vaut [[x]] °C."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Courant délivré (mA) ?",
+     "answer": "4 + 16*x/xmax",
+     "unit": "mA",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "L'intérêt du zéro à 4 mA est :",
+     "choices": [
+      "de détecter une rupture de ligne (0 mA)",
+      "de consommer moins",
+      "de mesurer des valeurs négatives"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "I = 4 + 16 × x/étendue.",
+   "method": "Relation affine entre la mesure et le courant.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$I = 4 + 16 \\times [[x]]/[[xmax]] \\approx$ [[=4+16*x/xmax:3]] mA."
+    }
+   ]
+  },
+  {
+   "id": "X-PR-01-d",
+   "notions": [
+    "S-PR-01"
+   ],
+   "title": "Exploiter un signal 4-20 mA",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "pmax": {
+     "unit": "",
+     "values": [
+      6,
+      10,
+      16
+     ]
+    },
+    "I": {
+     "unit": "",
+     "values": [
+      8,
+      12.5,
+      17
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un capteur de pression 0 – [[pmax]] bar / 4 – 20 mA délivre [[I]] mA."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Pression mesurée (bar) ?",
+     "answer": "(I - 4)/16*pmax",
+     "unit": "bar",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "x = (I − 4)/16 × étendue.",
+   "method": "Inverser la relation affine.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$p = \\dfrac{[[I]] - 4}{16} \\times [[pmax]] \\approx$ [[=(I-4)/16*pmax:3]] bar."
+    }
+   ]
+  },
+  {
+   "id": "X-PR-01-e",
+   "notions": [
+    "S-PR-01"
+   ],
+   "title": "Résolution d'un convertisseur analogique-numérique",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "n": {
+     "unit": "",
+     "values": [
+      8,
+      10,
+      12,
+      16
+     ]
+    },
+    "V": {
+     "unit": "",
+     "values": [
+      5,
+      10
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un convertisseur analogique-numérique de [[n]] bits a une pleine échelle de [[V]] V."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Nombre de niveaux ?",
+     "answer": "2^n",
+     "unit": "",
+     "tolerance": 0.0005,
+     "sig": 6
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Quantum (mV) ?",
+     "answer": "V/2^n*1000",
+     "unit": "mV",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "q = V_pe/2ⁿ.",
+   "method": "Plus de bits → meilleure résolution.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$2^{[[n]]} = [[=2^n]]$ niveaux ; $q \\approx$ [[=V/2^n*1000:3]] mV."
+    }
+   ]
+  },
+  {
+   "id": "X-PR-02-c",
+   "notions": [
+    "S-PR-02"
+   ],
+   "title": "Temps de réponse d'une sonde",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "tau": {
+     "unit": "",
+     "values": [
+      2,
+      8,
+      30
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une sonde de température se comporte comme un premier ordre de constante de temps [[tau]] s."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Temps de réponse à 5 % (s) ?",
+     "answer": "3*tau",
+     "unit": "s",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Une sonde sous doigt de gant (protection) a un temps de réponse :",
+     "choices": [
+      "plus long",
+      "plus court",
+      "identique"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "t₅% ≈ 3τ.",
+   "method": "La protection ajoute une inertie thermique.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$t_{5\\%} = [[=3*tau]]$ s."
+    }
+   ]
+  },
+  {
+   "id": "X-PR-02-d",
+   "notions": [
+    "S-PR-02"
+   ],
+   "title": "Classe de précision",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "c": {
+     "unit": "",
+     "values": [
+      0.5,
+      1,
+      1.5
+     ]
+    },
+    "E": {
+     "unit": "",
+     "values": [
+      10,
+      100,
+      250
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un manomètre de classe [[c]] a une étendue de mesure de 0 à [[E]] bar."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Erreur maximale (bar) ?",
+     "answer": "c/100*E",
+     "unit": "bar",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "Erreur max = classe % × étendue.",
+   "method": "La même erreur sur toute l'échelle.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\Delta = [[c]] \\% \\times [[E]] = [[=c/100*E]]$ bar."
+    }
+   ]
+  },
+  {
+   "id": "X-PR-02-e",
+   "notions": [
+    "S-PR-02"
+   ],
+   "title": "Erreur relative selon la lecture",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "c": {
+     "unit": "",
+     "values": [
+      1,
+      1.5
+     ]
+    },
+    "E": {
+     "unit": "",
+     "values": [
+      100,
+      200
+     ]
+    },
+    "x": {
+     "unit": "",
+     "values": [
+      10,
+      50,
+      90
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [
+    "x < E"
+   ],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un appareil de classe [[c]] (étendue [[E]] unités) indique [[x]]."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Erreur relative sur cette lecture (%) ?",
+     "answer": "c*E/x",
+     "unit": "%",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Pour être précis, on choisit une étendue telle que la mesure soit :",
+     "choices": [
+      "dans le haut de l'échelle",
+      "proche de zéro",
+      "hors de l'échelle"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Δ fixe, donc Δ/x grand pour x petit.",
+   "method": "Δ/x = classe × E/x.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\dfrac{\\Delta}{x} = \\dfrac{[[=c/100*E]]}{[[x]]} \\approx$ [[=c*E/x:3]] %."
+    }
+   ]
+  },
+  {
+   "id": "X-PR-03-c",
+   "notions": [
+    "S-PR-03"
+   ],
+   "title": "Gain d'une chaîne directe",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "K1": {
+     "unit": "",
+     "values": [
+      2,
+      5
+     ]
+    },
+    "K2": {
+     "unit": "",
+     "values": [
+      0.5,
+      1.2,
+      3
+     ]
+    },
+    "K3": {
+     "unit": "",
+     "values": [
+      0.8,
+      4,
+      10
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une chaîne directe comporte trois blocs en série de gains [[K1]], [[K2]] et [[K3]]."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Gain de la chaîne ?",
+     "answer": "K1*K2*K3",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "Blocs en série : les gains se multiplient.",
+   "method": "K = K₁ K₂ K₃.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$K = [[K1]] \\times [[K2]] \\times [[K3]] = [[=K1*K2*K3]]$."
+    }
+   ]
+  },
+  {
+   "id": "X-PR-03-d",
+   "notions": [
+    "S-PR-03"
+   ],
+   "title": "Boucle fermée à retour unitaire ou non",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "A": {
+     "unit": "",
+     "values": [
+      5,
+      20,
+      100
+     ]
+    },
+    "B": {
+     "unit": "",
+     "values": [
+      0.1,
+      0.5,
+      1
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une chaîne directe de gain $A = [[A]]$ est bouclée par un retour de gain $B = [[B]]$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Gain en boucle fermée $\\dfrac{A}{1 + AB}$ ?",
+     "answer": "A/(1 + A*B)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Si $AB$ est très grand, le gain en boucle fermée tend vers :",
+     "choices": [
+      "1/B",
+      "A",
+      "0"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Formule de Black.",
+   "method": "H = A/(1 + AB).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$H = [[A]]/(1 + [[=A*B]]) \\approx$ [[=A/(1+A*B):3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-PR-03-e",
+   "notions": [
+    "S-PR-03"
+   ],
+   "title": "Écart de régulation",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "w": {
+     "unit": "",
+     "values": [
+      60,
+      80,
+      120
+     ]
+    },
+    "x": {
+     "unit": "",
+     "values": [
+      55,
+      78,
+      125
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "La consigne d'une régulation de température vaut [[w]] °C ; la mesure vaut [[x]] °C."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Écart consigne − mesure (°C) ?",
+     "answer": "w - x",
+     "unit": "°C",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "En boucle fermée, le régulateur agit à partir :",
+     "choices": [
+      "de l'écart entre consigne et mesure",
+      "de la consigne seule",
+      "de la perturbation seule"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "ε = W − X.",
+   "method": "Le comparateur forme l'écart.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\varepsilon = [[w]] - [[x]] = [[=w-x]]$ °C."
+    }
+   ]
+  },
+  {
+   "id": "X-PR-04-c",
+   "notions": [
+    "S-PR-04"
+   ],
+   "title": "Précision d'une boucle proportionnelle",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "K": {
+     "unit": "",
+     "values": [
+      3,
+      9,
+      24
+     ]
+    },
+    "w": {
+     "unit": "",
+     "values": [
+      50,
+      100
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une boucle à retour unitaire a un gain statique en boucle ouverte $K = [[K]]$ ; la consigne vaut [[w]]."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur finale de la mesure ?",
+     "answer": "w*K/(1 + K)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Erreur statique ?",
+     "answer": "w/(1 + K)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "s∞ = W K/(1 + K).",
+   "method": "Augmenter K réduit l'erreur, au détriment de la stabilité.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$s_\\infty \\approx$ [[=w*K/(1+K):3]] ; erreur ≈ [[=w/(1+K):3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-PR-04-d",
+   "notions": [
+    "S-PR-04"
+   ],
+   "title": "Dépassement relevé sur une réponse",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "s0": {
+     "unit": "",
+     "values": [
+      20
+     ]
+    },
+    "sf": {
+     "unit": "",
+     "values": [
+      60,
+      80
+     ]
+    },
+    "sm": {
+     "unit": "",
+     "values": [
+      66,
+      72,
+      88
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [
+    "sm > sf"
+   ],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Après un échelon de consigne, la mesure passe de [[s0]] °C à [[sf]] °C en atteignant un maximum de [[sm]] °C."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Premier dépassement (%) ?",
+     "answer": "100*(sm - sf)/(sf - s0)",
+     "unit": "%",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Un fort dépassement traduit :",
+     "choices": [
+      "un amortissement faible",
+      "un amortissement fort",
+      "une erreur statique nulle"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "D = (s_max − s∞)/(s∞ − s₀).",
+   "method": "Rapport à la variation totale.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$D = \\dfrac{[[sm]] - [[sf]]}{[[sf]] - [[s0]]} \\approx$ [[=100*(sm-sf)/(sf-s0):3]] %."
+    }
+   ]
+  },
+  {
+   "id": "X-PR-04-e",
+   "notions": [
+    "S-PR-04"
+   ],
+   "title": "Bande à ±5 %",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "s0": {
+     "unit": "",
+     "values": [
+      0,
+      20
+     ]
+    },
+    "sf": {
+     "unit": "",
+     "values": [
+      50,
+      100,
+      120
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une mesure évolue de [[s0]] à [[sf]] après un échelon."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Borne basse de la bande à ±5 % de la variation ?",
+     "answer": "sf - 0.05*(sf - s0)",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Borne haute ?",
+     "answer": "sf + 0.05*(sf - s0)",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "La bande se calcule sur la variation, pas sur la valeur finale.",
+   "method": "s∞ ± 5 % × Δs.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Bande : $[[[=sf-0.05*(sf-s0)]] ; [[=sf+0.05*(sf-s0)]]]$ ; le temps de réponse est l'instant d'entrée définitive dans cette bande."
+    }
+   ]
+  },
+  {
+   "id": "X-PR-05-c",
+   "notions": [
+    "S-PR-05"
+   ],
+   "title": "Gain statique d'un procédé",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "dy": {
+     "unit": "",
+     "values": [
+      10,
+      20
+     ]
+    },
+    "dx": {
+     "unit": "",
+     "values": [
+      6,
+      15,
+      24
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "La commande d'une vanne passe de 40 % à [[=40+dy]] % ; la température du procédé, d'abord stable, se stabilise [[dx]] °C plus haut."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Gain statique (°C/%) ?",
+     "answer": "dx/dy",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "K = Δx/Δy.",
+   "method": "Essai en boucle ouverte.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$K = [[dx]]/[[dy]] =$ [[=dx/dy:3]] °C/%."
+    }
+   ]
+  },
+  {
+   "id": "X-PR-05-d",
+   "notions": [
+    "S-PR-05"
+   ],
+   "title": "Réglabilité d'un procédé",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "tau": {
+     "unit": "",
+     "values": [
+      60,
+      120,
+      300
+     ]
+    },
+    "T": {
+     "unit": "",
+     "values": [
+      10,
+      30,
+      60
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un modèle de Broïda donne une constante de temps de [[tau]] s et un retard de [[T]] s."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Rapport $\\tau/T$ ?",
+     "answer": "tau/T",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Un retard important rend le procédé :",
+     "choices": [
+      "plus difficile à réguler",
+      "plus facile à réguler",
+      "instable en boucle ouverte"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Plus τ/T est grand, plus le procédé est facile à réguler.",
+   "method": "Comparer constante de temps et retard.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\tau/T = [[tau]]/[[T]] \\approx$ [[=tau/T:3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-PR-05-e",
+   "notions": [
+    "S-PR-05"
+   ],
+   "title": "Effet d'une perturbation en boucle ouverte",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "Kp": {
+     "unit": "",
+     "values": [
+      0.5,
+      1.5,
+      3
+     ]
+    },
+    "dp": {
+     "unit": "",
+     "values": [
+      2,
+      5,
+      10
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "En boucle ouverte, une perturbation de débit de [[dp]] m³/h modifie la température de sortie avec un gain de [[Kp]] °C par m³/h."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Variation de température (°C) ?",
+     "answer": "Kp*dp",
+     "unit": "°C",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Pour compenser automatiquement cette perturbation, on utilise :",
+     "choices": [
+      "une boucle fermée",
+      "une chaîne ouverte",
+      "un afficheur"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Δx = K_p Δp.",
+   "method": "Sans régulation, rien ne corrige l'écart.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\Delta x = [[Kp]] \\times [[dp]] = [[=Kp*dp]]$ °C."
+    }
+   ]
+  },
+  {
+   "id": "X-PR-06-c",
+   "notions": [
+    "S-PR-06"
+   ],
+   "title": "Thermostat à hystérésis",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "w": {
+     "unit": "",
+     "values": [
+      19,
+      20,
+      55
+     ]
+    },
+    "h": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      4
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un thermostat a une consigne de [[w]] °C et un différentiel (hystérésis) de [[h]] °C centré sur la consigne."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Seuil de mise en marche du chauffage (°C) ?",
+     "answer": "w - h/2",
+     "unit": "°C",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Seuil d'arrêt (°C) ?",
+     "answer": "w + h/2",
+     "unit": "°C",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "Deux seuils : consigne ± différentiel/2.",
+   "method": "L'hystérésis évite des commutations trop fréquentes.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Marche à [[=w-h/2]] °C ; arrêt à [[=w+h/2]] °C."
+    }
+   ]
+  },
+  {
+   "id": "X-PR-06-d",
+   "notions": [
+    "S-PR-06"
+   ],
+   "title": "Période d'un cycle tout ou rien",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "h": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    },
+    "vm": {
+     "unit": "",
+     "values": [
+      0.5,
+      1
+     ]
+    },
+    "vd": {
+     "unit": "",
+     "values": [
+      0.2,
+      0.25,
+      0.4
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Régulation tout ou rien avec un différentiel de [[h]] °C : en chauffe, la température monte de [[vm]] °C/min ; à l'arrêt, elle baisse de [[vd]] °C/min."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Durée de chauffe par cycle (min) ?",
+     "answer": "h/vm",
+     "unit": "min",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Période du cycle (min) ?",
+     "answer": "h/vm + h/vd",
+     "unit": "min",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Chaque phase parcourt tout le différentiel.",
+   "method": "t = différentiel / vitesse.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$t_{on} = [[=h/vm:3]]$ min ; $t_{off} = [[=h/vd:3]]$ min ; période ≈ [[=h/vm+h/vd:3]] min."
+    }
+   ]
+  },
+  {
+   "id": "X-PR-06-e",
+   "notions": [
+    "S-PR-06"
+   ],
+   "title": "Puissance moyenne en tout ou rien",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "Pw": {
+     "unit": "",
+     "values": [
+      2,
+      3,
+      6
+     ]
+    },
+    "ton": {
+     "unit": "",
+     "values": [
+      4,
+      6,
+      10
+     ]
+    },
+    "toff": {
+     "unit": "",
+     "values": [
+      6,
+      12,
+      20
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un chauffage de [[Pw]] kW fonctionne en tout ou rien : [[ton]] min en marche, [[toff]] min à l'arrêt."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Taux de fonctionnement (%) ?",
+     "answer": "100*ton/(ton + toff)",
+     "unit": "%",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Puissance moyenne (kW) ?",
+     "answer": "Pw*ton/(ton + toff)",
+     "unit": "kW",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "P_moy = P × t_on/(t_on + t_off).",
+   "method": "Rapport cyclique.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Taux ≈ [[=100*ton/(ton+toff):3]] % ; $P_{moy} \\approx$ [[=Pw*ton/(ton+toff):3]] kW."
+    }
+   ]
+  },
+  {
+   "id": "X-PR-07-c",
+   "notions": [
+    "S-PR-07"
+   ],
+   "title": "Bande proportionnelle et gain",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "Xp": {
+     "unit": "",
+     "values": [
+      20,
+      50,
+      200
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un régulateur a une bande proportionnelle de [[Xp]] %."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Gain proportionnel $K_p = 100/X_p$ ?",
+     "answer": "100/Xp",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Si le procédé est direct (la mesure augmente quand la commande augmente), le régulateur doit être :",
+     "choices": [
+      "inverse",
+      "direct",
+      "sans importance"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "K_p = 100/X_p (X_p en %).",
+   "method": "Le sens du régulateur s'oppose à celui du procédé.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$K_p = 100/[[Xp]] = [[=100/Xp]]$."
+    }
+   ]
+  },
+  {
+   "id": "X-PR-07-d",
+   "notions": [
+    "S-PR-07"
+   ],
+   "title": "Sortie d'un régulateur P",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "Kp": {
+     "unit": "",
+     "values": [
+      0.5,
+      2,
+      4
+     ]
+    },
+    "e": {
+     "unit": "",
+     "values": [
+      2,
+      5,
+      10
+     ]
+    },
+    "u0": {
+     "unit": "",
+     "values": [
+      30,
+      50
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un régulateur proportionnel ($K_p = [[Kp]]$, commande de repos [[u0]] %) voit un écart de [[e]] %."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Commande délivrée (%) ?",
+     "answer": "u0 + Kp*e",
+     "unit": "%",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Avec une action proportionnelle seule, il subsiste en général :",
+     "choices": [
+      "une erreur statique",
+      "aucune erreur",
+      "une oscillation permanente"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "u = u₀ + K_p ε.",
+   "method": "Action P.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$u = [[u0]] + [[Kp]] \\times [[e]] = [[=u0+Kp*e]]$ %."
+    }
+   ]
+  },
+  {
+   "id": "X-PR-07-e",
+   "notions": [
+    "S-PR-07"
+   ],
+   "title": "Effet de l'action intégrale",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "Kp": {
+     "unit": "",
+     "values": [
+      1,
+      2
+     ]
+    },
+    "e": {
+     "unit": "",
+     "values": [
+      2,
+      4
+     ]
+    },
+    "Ti": {
+     "unit": "",
+     "values": [
+      30,
+      60,
+      120
+     ]
+    },
+    "t": {
+     "unit": "",
+     "values": [
+      30,
+      60
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un régulateur PI ($K_p = [[Kp]]$, $T_i = [[Ti]]$ s) voit un écart constant de [[e]] %."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Saut immédiat dû à l'action P (%) ?",
+     "answer": "Kp*e",
+     "unit": "%",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Variation supplémentaire due à l'action I après [[t]] s (%) ?",
+     "answer": "Kp*e*t/Ti",
+     "unit": "%",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "choice",
+     "prompt": "L'action intégrale permet :",
+     "choices": [
+      "d'annuler l'erreur statique",
+      "de rendre le système plus stable dans tous les cas",
+      "d'anticiper les variations"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Action I : la sortie croît de K_p ε t/T_i.",
+   "method": "Tant que l'écart persiste, la commande évolue.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Saut : [[=Kp*e]] % ; intégrale : [[=Kp*e*t/Ti:3]] %."
+    }
+   ]
+  }
+ ]
+}

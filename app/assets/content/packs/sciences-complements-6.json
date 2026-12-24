@@ -1,0 +1,3727 @@
+{
+ "id": "sciences-complements-6",
+ "courses": [],
+ "examples": [],
+ "exercises": [
+  {
+   "id": "X-ME-01-c",
+   "notions": [
+    "S-ME-01"
+   ],
+   "title": "Vitesse d'une bande transporteuse",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "n": {
+     "unit": "",
+     "values": [
+      30,
+      60,
+      120
+     ]
+    },
+    "D": {
+     "unit": "",
+     "values": [
+      200,
+      315,
+      400
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Le tambour d'entraînement d'un convoyeur, de diamètre [[D]] mm, tourne à [[n]] tr/min."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Vitesse angulaire (rad/s) ?",
+     "answer": "2*pi*n/60",
+     "unit": "rad/s",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Vitesse de la bande (m/s) ?",
+     "answer": "2*pi*n/60*D/2000",
+     "unit": "m/s",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "v = Ω R.",
+   "method": "R = D/2 en mètres.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\Omega \\approx$ [[=2*pi*n/60:3]] rad/s ; $v = \\Omega R \\approx$ [[=2*pi*n/60*D/2000:3|m/s]]."
+    }
+   ]
+  },
+  {
+   "id": "X-ME-01-d",
+   "notions": [
+    "S-ME-01"
+   ],
+   "title": "Réducteur et système vis-écrou",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "n1": {
+     "unit": "",
+     "values": [
+      1450,
+      2900
+     ]
+    },
+    "k": {
+     "unit": "",
+     "values": [
+      10,
+      20,
+      40
+     ]
+    },
+    "p": {
+     "unit": "",
+     "values": [
+      2,
+      4,
+      5
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un moteur à [[n1]] tr/min entraîne, via un réducteur de rapport 1/[[k]], une vis de pas [[p]] mm."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Vitesse de la vis (tr/min) ?",
+     "answer": "n1/k",
+     "unit": "tr/min",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Vitesse de translation de l'écrou (mm/s) ?",
+     "answer": "n1/k*p/60",
+     "unit": "mm/s",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Un tour de vis fait avancer l'écrou d'un pas.",
+   "method": "v = pas × vitesse (tr/s).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$n_2 = [[=n1/k:4]]$ tr/min ; $v = [[p]] \\times [[=n1/k:4]]/60 \\approx$ [[=n1/k*p/60:3]] mm/s."
+    }
+   ]
+  },
+  {
+   "id": "X-ME-01-e",
+   "notions": [
+    "S-ME-01"
+   ],
+   "title": "Mouvement uniformément accéléré",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      0.5,
+      1,
+      2
+     ]
+    },
+    "t": {
+     "unit": "",
+     "values": [
+      3,
+      5,
+      8
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un chariot part du repos avec une accélération constante de [[a]] m/s² pendant [[t]] s."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Vitesse atteinte (m/s) ?",
+     "answer": "a*t",
+     "unit": "m/s",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Distance parcourue (m) ?",
+     "answer": "0.5*a*t^2",
+     "unit": "m",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "v = a t ; d = ½ a t².",
+   "method": "Départ arrêté.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$v = [[=a*t]]$ m/s ; $d = [[=0.5*a*t^2]]$ m."
+    }
+   ]
+  },
+  {
+   "id": "X-ME-02-c",
+   "notions": [
+    "S-ME-02"
+   ],
+   "title": "Moment d'une force",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "F": {
+     "unit": "",
+     "values": [
+      50,
+      120,
+      300
+     ]
+    },
+    "d": {
+     "unit": "",
+     "values": [
+      0.2,
+      0.35,
+      0.5
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une force de [[F]] N s'exerce perpendiculairement à une clé, à [[d]] m de l'axe."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Moment par rapport à l'axe (N·m) ?",
+     "answer": "F*d",
+     "unit": "N·m",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "M = F × d (bras de levier).",
+   "method": "Force perpendiculaire au bras.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$M = [[F]] \\times [[d]] = [[=F*d]]$ N·m."
+    }
+   ]
+  },
+  {
+   "id": "X-ME-02-d",
+   "notions": [
+    "S-ME-02"
+   ],
+   "title": "Poids et capteur de force",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "m": {
+     "unit": "",
+     "values": [
+      25,
+      150,
+      800
+     ]
+    },
+    "s": {
+     "unit": "",
+     "values": [
+      2,
+      5
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une masse de [[m]] kg est suspendue à un capteur de force de sensibilité [[s]] mV/kN ($g = 9{,}81$ N/kg)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Poids (N) ?",
+     "answer": "m*9.81",
+     "unit": "N",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Tension délivrée par le capteur (mV) ?",
+     "answer": "m*9.81/1000*s",
+     "unit": "mV",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "P = m g.",
+   "method": "U = sensibilité × force (en kN).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P \\approx$ [[=m*9.81:4|N]] ; $U \\approx$ [[=m*9.81/1000*s:3]] mV."
+    }
+   ]
+  },
+  {
+   "id": "X-ME-02-e",
+   "notions": [
+    "S-ME-02"
+   ],
+   "title": "Couple sur un tambour de levage",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "m": {
+     "unit": "",
+     "values": [
+      100,
+      250,
+      500
+     ]
+    },
+    "D": {
+     "unit": "",
+     "values": [
+      0.2,
+      0.3,
+      0.4
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un treuil de tambour [[D]] m de diamètre soulève à vitesse constante une charge de [[m]] kg ($g = 9{,}81$)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Couple résistant sur le tambour (N·m) ?",
+     "answer": "m*9.81*D/2",
+     "unit": "N·m",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "C = F × R.",
+   "method": "F = m g à vitesse constante.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$C = [[m]] \\times 9{,}81 \\times [[=D/2]] \\approx$ [[=m*9.81*D/2:3]] N·m."
+    }
+   ]
+  },
+  {
+   "id": "X-ME-03-c",
+   "notions": [
+    "S-ME-03"
+   ],
+   "title": "Charge à couple quadratique",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "C1": {
+     "unit": "",
+     "values": [
+      20,
+      40,
+      80
+     ]
+    },
+    "n1": {
+     "unit": "",
+     "values": [
+      1500,
+      3000
+     ]
+    },
+    "n2": {
+     "unit": "",
+     "values": [
+      750,
+      1000,
+      1200
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un ventilateur demande [[C1]] N·m à [[n1]] tr/min ; son couple est proportionnel au carré de la vitesse."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Couple à [[n2]] tr/min (N·m) ?",
+     "answer": "C1*(n2/n1)^2",
+     "unit": "N·m",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Rapport des puissances $P_2/P_1$ ?",
+     "answer": "(n2/n1)^3",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "C ∝ n² donc P = C Ω ∝ n³.",
+   "method": "Réduire la vitesse fait chuter la puissance.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$C_2 \\approx$ [[=C1*(n2/n1)^2:3]] N·m ; $P_2/P_1 \\approx$ [[=(n2/n1)^3:3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-ME-03-d",
+   "notions": [
+    "S-ME-03"
+   ],
+   "title": "Économie d'un variateur sur une pompe",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "P1": {
+     "unit": "",
+     "values": [
+      7.5,
+      15,
+      30
+     ]
+    },
+    "r": {
+     "unit": "",
+     "values": [
+      70,
+      80,
+      90
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une pompe centrifuge absorbe [[P1]] kW à vitesse nominale. Un variateur réduit la vitesse à [[r]] %."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Nouvelle puissance (kW) ?",
+     "answer": "P1*(r/100)^3",
+     "unit": "kW",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Charge quadratique : P ∝ n³.",
+   "method": "P₂ = P₁ (n₂/n₁)³.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P_2 = [[P1]] \\times [[=r/100]]^3 \\approx$ [[=P1*(r/100)^3:3|kW]]."
+    }
+   ]
+  },
+  {
+   "id": "X-ME-03-e",
+   "notions": [
+    "S-ME-03"
+   ],
+   "title": "Charge à couple constant",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "Cr": {
+     "unit": "",
+     "values": [
+      30,
+      60,
+      100
+     ]
+    },
+    "n": {
+     "unit": "",
+     "values": [
+      500,
+      1000,
+      1450
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un convoyeur impose un couple résistant constant de [[Cr]] N·m ; il tourne à [[n]] tr/min."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Un convoyeur ou un appareil de levage est une charge :",
+     "choices": [
+      "à couple constant",
+      "à couple quadratique",
+      "à puissance nulle"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Puissance mécanique demandée (kW) ?",
+     "answer": "Cr*2*pi*n/60/1000",
+     "unit": "kW",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "P = C Ω.",
+   "method": "À couple constant, P est proportionnelle à la vitesse.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P = [[Cr]] \\times 2\\pi \\times [[n]]/60 \\approx$ [[=Cr*2*pi*n/60/1000:3]] kW."
+    }
+   ]
+  },
+  {
+   "id": "X-ME-04-c",
+   "notions": [
+    "S-ME-04"
+   ],
+   "title": "Accélération d'un véhicule",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "m": {
+     "unit": "",
+     "values": [
+      800,
+      1200,
+      2000
+     ]
+    },
+    "F": {
+     "unit": "",
+     "values": [
+      2000,
+      3000,
+      5000
+     ]
+    },
+    "Fr": {
+     "unit": "",
+     "values": [
+      300,
+      500
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une force motrice de [[F]] N s'exerce sur un véhicule de [[m]] kg soumis à [[Fr]] N de résistances."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Accélération (m/s²) ?",
+     "answer": "(F - Fr)/m",
+     "unit": "m/s²",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Σ F = m a.",
+   "method": "PFD en translation.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$a = \\dfrac{[[F]] - [[Fr]]}{[[m]]} \\approx$ [[=(F-Fr)/m:3]] m/s²."
+    }
+   ]
+  },
+  {
+   "id": "X-ME-04-d",
+   "notions": [
+    "S-ME-04"
+   ],
+   "title": "Durée de démarrage d'un moteur",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "J": {
+     "unit": "",
+     "values": [
+      0.1,
+      0.5,
+      2
+     ]
+    },
+    "Cm": {
+     "unit": "",
+     "values": [
+      50,
+      100
+     ]
+    },
+    "Cr": {
+     "unit": "",
+     "values": [
+      10,
+      30
+     ]
+    },
+    "n": {
+     "unit": "",
+     "values": [
+      1450,
+      2900
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un ensemble d'inertie $J = [[J]]$ kg·m² démarre sous un couple moteur moyen de [[Cm]] N·m contre un couple résistant de [[Cr]] N·m, jusqu'à [[n]] tr/min."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Accélération angulaire (rad/s²) ?",
+     "answer": "(Cm - Cr)/J",
+     "unit": "rad/s²",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Durée du démarrage (s) ?",
+     "answer": "J*2*pi*n/60/(Cm - Cr)",
+     "unit": "s",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "J dΩ/dt = C_m − C_r.",
+   "method": "t = J Ω/(C_m − C_r).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\dot\\Omega \\approx$ [[=(Cm-Cr)/J:3]] rad/s² ; $t \\approx$ [[=J*2*pi*n/60/(Cm-Cr):3|s]]."
+    }
+   ]
+  },
+  {
+   "id": "X-ME-04-e",
+   "notions": [
+    "S-ME-04"
+   ],
+   "title": "Arrêt en roue libre",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "J": {
+     "unit": "",
+     "values": [
+      1,
+      5,
+      20
+     ]
+    },
+    "Cr": {
+     "unit": "",
+     "values": [
+      5,
+      10,
+      25
+     ]
+    },
+    "n": {
+     "unit": "",
+     "values": [
+      750,
+      1500
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un volant d'inertie $J = [[J]]$ kg·m² tournant à [[n]] tr/min n'est plus entraîné ; il est freiné par un couple constant de [[Cr]] N·m."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Durée jusqu'à l'arrêt (s) ?",
+     "answer": "J*2*pi*n/60/Cr",
+     "unit": "s",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "J dΩ/dt = −C_r.",
+   "method": "Décélération constante.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$t = \\dfrac{[[J]] \\times 2\\pi \\times [[n]]/60}{[[Cr]]} \\approx$ [[=J*2*pi*n/60/Cr:3|s]]."
+    }
+   ]
+  },
+  {
+   "id": "X-ME-05-c",
+   "notions": [
+    "S-ME-05"
+   ],
+   "title": "Travail d'une force",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "F": {
+     "unit": "",
+     "values": [
+      100,
+      250,
+      400
+     ]
+    },
+    "d": {
+     "unit": "",
+     "values": [
+      5,
+      10,
+      20
+     ]
+    },
+    "a": {
+     "unit": "",
+     "values": [
+      0,
+      20,
+      45
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On tire un chariot sur [[d]] m avec une force de [[F]] N faisant un angle de [[a]]° avec le déplacement."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Travail de la force (J) ?",
+     "answer": "F*d*cos(rad(a))",
+     "unit": "J",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "W = F d cos α.",
+   "method": "Seule la composante parallèle au déplacement travaille.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$W = [[F]] \\times [[d]] \\times \\cos [[a]]° \\approx$ [[=F*d*cos(rad(a)):3|J]]."
+    }
+   ]
+  },
+  {
+   "id": "X-ME-05-d",
+   "notions": [
+    "S-ME-05"
+   ],
+   "title": "Puissance d'un ascenseur",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "m": {
+     "unit": "",
+     "values": [
+      600,
+      900,
+      1200
+     ]
+    },
+    "h": {
+     "unit": "",
+     "values": [
+      10,
+      15,
+      30
+     ]
+    },
+    "t": {
+     "unit": "",
+     "values": [
+      10,
+      15,
+      20
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un ascenseur chargé ([[m]] kg) monte de [[h]] m en [[t]] s à vitesse constante ($g = 9{,}81$)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Travail du poids changé de signe, $mgh$ (kJ) ?",
+     "answer": "m*9.81*h/1000",
+     "unit": "kJ",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Puissance mécanique moyenne (kW) ?",
+     "answer": "m*9.81*h/t/1000",
+     "unit": "kW",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "P = W/t.",
+   "method": "Énergie potentielle gagnée sur la durée.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$W \\approx$ [[=m*9.81*h/1000:3]] kJ ; $P \\approx$ [[=m*9.81*h/t/1000:3]] kW."
+    }
+   ]
+  },
+  {
+   "id": "X-ME-05-e",
+   "notions": [
+    "S-ME-05"
+   ],
+   "title": "Énergie mécanique et frottements",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "m": {
+     "unit": "",
+     "values": [
+      2,
+      10
+     ]
+    },
+    "h": {
+     "unit": "",
+     "values": [
+      3,
+      5,
+      10
+     ]
+    },
+    "v": {
+     "unit": "",
+     "values": [
+      5,
+      7
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [
+    "v^2 < 2*9.81*h"
+   ],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un objet de [[m]] kg glisse depuis le repos le long d'une pente de [[h]] m de dénivelé ; il arrive en bas à [[v]] m/s."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Énergie perdue par frottements (J) ?",
+     "answer": "m*9.81*h - 0.5*m*v^2",
+     "unit": "J",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Perte = Ep initiale − Ec finale.",
+   "method": "Bilan d'énergie mécanique.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\Delta E = [[=m*9.81*h:3]] - [[=0.5*m*v^2]] \\approx$ [[=m*9.81*h-0.5*m*v^2:3|J]]."
+    }
+   ]
+  },
+  {
+   "id": "X-ME-06-c",
+   "notions": [
+    "S-ME-06"
+   ],
+   "title": "Débits dans une conduite",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "D": {
+     "unit": "",
+     "values": [
+      50,
+      80,
+      100
+     ]
+    },
+    "v": {
+     "unit": "",
+     "values": [
+      1,
+      1.5,
+      2.5
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "De l'eau ($\\rho = 1000$ kg/m³) circule à [[v]] m/s dans une conduite de [[D]] mm de diamètre intérieur."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Débit volumique (L/s) ?",
+     "answer": "pi*(D/2000)^2*v*1000",
+     "unit": "L/s",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Débit massique (kg/s) ?",
+     "answer": "pi*(D/2000)^2*v*1000",
+     "unit": "kg/s",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Q_v = S v ; Q_m = ρ Q_v.",
+   "method": "S = π D²/4.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$Q_v \\approx$ [[=pi*(D/2000)^2*v*1000:3]] L/s ; $Q_m \\approx$ [[=pi*(D/2000)^2*v*1000:3]] kg/s."
+    }
+   ]
+  },
+  {
+   "id": "X-ME-06-d",
+   "notions": [
+    "S-ME-06"
+   ],
+   "title": "Puissance hydraulique",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "dp": {
+     "unit": "",
+     "values": [
+      2,
+      5,
+      8
+     ]
+    },
+    "Q": {
+     "unit": "",
+     "values": [
+      10,
+      30,
+      60
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une pompe crée une différence de pression de [[dp]] bar pour un débit de [[Q]] m³/h."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Puissance hydraulique (kW) ?",
+     "answer": "dp*1e5*Q/3600/1000",
+     "unit": "kW",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "P = Δp × Q_v.",
+   "method": "bar → Pa, m³/h → m³/s.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P = [[=dp*1e5]] \\times [[Q]]/3600 \\approx$ [[=dp*1e5*Q/3600/1000:3]] kW."
+    }
+   ]
+  },
+  {
+   "id": "X-ME-06-e",
+   "notions": [
+    "S-ME-06"
+   ],
+   "title": "Masse volumique et pression",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "m": {
+     "unit": "",
+     "values": [
+      18,
+      46,
+      92
+     ]
+    },
+    "V": {
+     "unit": "",
+     "values": [
+      20,
+      50,
+      100
+     ]
+    },
+    "F": {
+     "unit": "",
+     "values": [
+      500,
+      2000
+     ]
+    },
+    "S": {
+     "unit": "",
+     "values": [
+      10,
+      50
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "[[V]] L d'huile ont une masse de [[m]] kg. Par ailleurs, un vérin applique [[F]] N sur une surface de [[S]] cm²."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Masse volumique de l'huile (kg/m³) ?",
+     "answer": "m/(V/1000)",
+     "unit": "kg/m³",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Pression exercée par le vérin (bar) ?",
+     "answer": "F/(S*1e-4)/1e5",
+     "unit": "bar",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "ρ = m/V ; p = F/S.",
+   "method": "Unités SI puis conversion.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\rho = [[=m/(V/1000)]]$ kg/m³ ; $p \\approx$ [[=F/(S*1e-4)/1e5:3]] bar."
+    }
+   ]
+  },
+  {
+   "id": "X-ME-07-c",
+   "notions": [
+    "S-ME-07"
+   ],
+   "title": "Pression au fond d'une cuve",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "h": {
+     "unit": "",
+     "values": [
+      2,
+      5,
+      12
+     ]
+    },
+    "rho": {
+     "unit": "",
+     "values": [
+      1000,
+      850,
+      1200
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une cuve contient [[h]] m de liquide de masse volumique [[rho]] kg/m³ ($g = 9{,}81$)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Surpression au fond (kPa) ?",
+     "answer": "rho*9.81*h/1000",
+     "unit": "kPa",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Δp = ρ g h.",
+   "method": "Principe fondamental de l'hydrostatique.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\Delta p = [[rho]] \\times 9{,}81 \\times [[h]] \\approx$ [[=rho*9.81*h/1000:3]] kPa."
+    }
+   ]
+  },
+  {
+   "id": "X-ME-07-d",
+   "notions": [
+    "S-ME-07"
+   ],
+   "title": "Pression absolue en profondeur",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "h": {
+     "unit": "",
+     "values": [
+      5,
+      10,
+      25
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un capteur est immergé à [[h]] m dans l'eau ($\\rho = 1000$ kg/m³) ; pression atmosphérique 1013 hPa."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Pression absolue (bar) ?",
+     "answer": "1.013 + 1000*9.81*h/1e5",
+     "unit": "bar",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Un capteur de pression « relative » mesure :",
+     "choices": [
+      "la pression au-dessus de la pression atmosphérique",
+      "la pression absolue",
+      "le vide parfait"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "p = p_atm + ρ g h.",
+   "method": "1 bar = 10⁵ Pa.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$p \\approx 1{,}013 + [[=1000*9.81*h/1e5:3]] \\approx$ [[=1.013+1000*9.81*h/1e5:3]] bar."
+    }
+   ]
+  },
+  {
+   "id": "X-ME-07-e",
+   "notions": [
+    "S-ME-07"
+   ],
+   "title": "Presse hydraulique",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "F1": {
+     "unit": "",
+     "values": [
+      100,
+      200
+     ]
+    },
+    "d1": {
+     "unit": "",
+     "values": [
+      2,
+      3
+     ]
+    },
+    "d2": {
+     "unit": "",
+     "values": [
+      10,
+      20,
+      30
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une presse hydraulique : petit piston de [[d1]] cm de diamètre poussé par [[F1]] N, grand piston de [[d2]] cm."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Force sur le grand piston (kN) ?",
+     "answer": "F1*(d2/d1)^2/1000",
+     "unit": "kN",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "La pression est la même : F₂/S₂ = F₁/S₁.",
+   "method": "F₂ = F₁ (d₂/d₁)².",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$F_2 = [[F1]] \\times ([[d2]]/[[d1]])^2 \\approx$ [[=F1*(d2/d1)^2/1000:3]] kN."
+    }
+   ]
+  },
+  {
+   "id": "X-ME-08-c",
+   "notions": [
+    "S-ME-08"
+   ],
+   "title": "Conservation du débit",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "v1": {
+     "unit": "",
+     "values": [
+      1,
+      2
+     ]
+    },
+    "D1": {
+     "unit": "",
+     "values": [
+      100,
+      80
+     ]
+    },
+    "D2": {
+     "unit": "",
+     "values": [
+      50,
+      40,
+      25
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une conduite passe d'un diamètre de [[D1]] mm à [[D2]] mm ; la vitesse dans la grande section est [[v1]] m/s."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Vitesse dans la petite section (m/s) ?",
+     "answer": "v1*(D1/D2)^2",
+     "unit": "m/s",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "S₁ v₁ = S₂ v₂.",
+   "method": "Fluide incompressible.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$v_2 = [[v1]] \\times ([[D1]]/[[D2]])^2 \\approx$ [[=v1*(D1/D2)^2:3|m/s]]."
+    }
+   ]
+  },
+  {
+   "id": "X-ME-08-d",
+   "notions": [
+    "S-ME-08"
+   ],
+   "title": "Puissance perdue en pertes de charge",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "dp": {
+     "unit": "",
+     "values": [
+      0.3,
+      0.8,
+      1.5
+     ]
+    },
+    "Q": {
+     "unit": "",
+     "values": [
+      20,
+      50,
+      100
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un réseau de tuyauteries provoque une perte de charge de [[dp]] bar pour un débit de [[Q]] m³/h."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Puissance dissipée (W) ?",
+     "answer": "dp*1e5*Q/3600",
+     "unit": "W",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Les pertes de charge augmentent avec :",
+     "choices": [
+      "la vitesse et la longueur de la conduite",
+      "le diamètre de la conduite",
+      "la baisse du débit"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "P = Δp Q_v.",
+   "method": "Pertes régulières et singulières.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P = [[=dp*1e5]] \\times [[Q]]/3600 \\approx$ [[=dp*1e5*Q/3600:3|W]]."
+    }
+   ]
+  },
+  {
+   "id": "X-ME-08-e",
+   "notions": [
+    "S-ME-08"
+   ],
+   "title": "Nombre de Reynolds",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "v": {
+     "unit": "",
+     "values": [
+      0.02,
+      0.5,
+      2
+     ]
+    },
+    "D": {
+     "unit": "",
+     "values": [
+      20,
+      50
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "De l'eau (viscosité cinématique $\\nu = 10^{-6}$ m²/s) circule à [[v]] m/s dans un tube de [[D]] mm."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Nombre de Reynolds ?",
+     "answer": "v*D/1000/1e-6",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "L'écoulement est-il laminaire ($Re < 2000$) ?",
+     "choices": [
+      "Oui",
+      "Non"
+     ],
+     "correct": 0,
+     "correctExpr": "1 - (lt(v*D/1000/1e-6, 2000))"
+    }
+   ],
+   "hint": "Re = v D/ν.",
+   "method": "Re < 2000 : laminaire ; > 4000 : turbulent.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$Re = \\dfrac{[[v]] \\times [[=D/1000]]}{10^{-6}} \\approx$ [[=v*D/1000/1e-6:3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-ME-09-c",
+   "notions": [
+    "S-ME-09"
+   ],
+   "title": "Puissance d'une pompe",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "Q": {
+     "unit": "",
+     "values": [
+      20,
+      50,
+      120
+     ]
+    },
+    "H": {
+     "unit": "",
+     "values": [
+      15,
+      30,
+      60
+     ]
+    },
+    "eta": {
+     "unit": "",
+     "values": [
+      60,
+      70,
+      75
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une pompe élève [[Q]] m³/h d'eau à une hauteur manométrique de [[H]] m ; rendement [[eta]] %."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Puissance hydraulique (kW) ?",
+     "answer": "1000*9.81*Q/3600*H/1000",
+     "unit": "kW",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Puissance absorbée sur l'arbre (kW) ?",
+     "answer": "1000*9.81*Q/3600*H/1000/(eta/100)",
+     "unit": "kW",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "P_h = ρ g Q_v H.",
+   "method": "P_a = P_h/η.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P_h \\approx$ [[=1000*9.81*Q/3600*H/1000:3]] kW ; $P_a \\approx$ [[=1000*9.81*Q/3600*H/1000/(eta/100):3]] kW."
+    }
+   ]
+  },
+  {
+   "id": "X-ME-09-d",
+   "notions": [
+    "S-ME-09"
+   ],
+   "title": "Puissance d'une turbine",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "Q": {
+     "unit": "",
+     "values": [
+      2,
+      10,
+      50
+     ]
+    },
+    "H": {
+     "unit": "",
+     "values": [
+      20,
+      100,
+      400
+     ]
+    },
+    "eta": {
+     "unit": "",
+     "values": [
+      85,
+      90
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une turbine reçoit [[Q]] m³/s sous une chute nette de [[H]] m ; rendement [[eta]] %."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Puissance mécanique produite (MW) ?",
+     "answer": "eta/100*1000*9.81*Q*H/1e6",
+     "unit": "MW",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "P = η ρ g Q H.",
+   "method": "Q en m³/s.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P \\approx [[=eta/100]] \\times 9810 \\times [[Q]] \\times [[H]] \\approx$ [[=eta/100*1000*9.81*Q*H/1e6:3]] MW."
+    }
+   ]
+  },
+  {
+   "id": "X-ME-09-e",
+   "notions": [
+    "S-ME-09"
+   ],
+   "title": "Lois de similitude d'une pompe",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "Q1": {
+     "unit": "",
+     "values": [
+      30,
+      60
+     ]
+    },
+    "H1": {
+     "unit": "",
+     "values": [
+      20,
+      40
+     ]
+    },
+    "r": {
+     "unit": "",
+     "values": [
+      0.6,
+      0.8,
+      1.2
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "À vitesse nominale, une pompe centrifuge donne [[Q1]] m³/h sous [[H1]] m. On multiplie sa vitesse par [[r]]."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Nouveau débit (m³/h) ?",
+     "answer": "Q1*r",
+     "unit": "m³/h",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Nouvelle hauteur (m) ?",
+     "answer": "H1*r^2",
+     "unit": "m",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Q ∝ n ; H ∝ n² ; P ∝ n³.",
+   "method": "Lois de similitude.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$Q_2 = [[=Q1*r]]$ m³/h ; $H_2 \\approx$ [[=H1*r^2:3]] m."
+    }
+   ]
+  },
+  {
+   "id": "X-ME-10-c",
+   "notions": [
+    "S-ME-10"
+   ],
+   "title": "Puissance du vent",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "D": {
+     "unit": "",
+     "values": [
+      40,
+      80,
+      120
+     ]
+    },
+    "v": {
+     "unit": "",
+     "values": [
+      6,
+      10,
+      12
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un rotor d'éolienne a un diamètre de [[D]] m ; vent de [[v]] m/s ; $\\rho_{air} = 1{,}2$ kg/m³."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Puissance du vent traversant le rotor (MW) ?",
+     "answer": "0.5*1.2*pi*(D/2)^2*v^3/1e6",
+     "unit": "MW",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "P = ½ ρ S v³.",
+   "method": "S = π D²/4.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P = \\tfrac12 \\times 1{,}2 \\times \\pi \\times [[=D/2]]^2 \\times [[v]]^3 \\approx$ [[=0.5*1.2*pi*(D/2)^2*v^3/1e6:3]] MW."
+    }
+   ]
+  },
+  {
+   "id": "X-ME-10-d",
+   "notions": [
+    "S-ME-10"
+   ],
+   "title": "Limite de Betz",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "Pv": {
+     "unit": "",
+     "values": [
+      1.5,
+      4,
+      9
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "La puissance du vent traversant un rotor est de [[Pv]] MW."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Puissance maximale récupérable (limite de Betz) (MW) ?",
+     "answer": "16/27*Pv",
+     "unit": "MW",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "La limite de Betz vaut environ :",
+     "choices": [
+      "59 %",
+      "100 %",
+      "25 %"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "P_max = 16/27 P_vent.",
+   "method": "L'air ne peut pas être arrêté complètement.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P_{max} = \\dfrac{16}{27} \\times [[Pv]] \\approx$ [[=16/27*Pv:3]] MW."
+    }
+   ]
+  },
+  {
+   "id": "X-ME-10-e",
+   "notions": [
+    "S-ME-10"
+   ],
+   "title": "Influence de la vitesse du vent",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "v1": {
+     "unit": "",
+     "values": [
+      5,
+      6,
+      8
+     ]
+    },
+    "v2": {
+     "unit": "",
+     "values": [
+      10,
+      12
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "La vitesse du vent passe de [[v1]] m/s à [[v2]] m/s."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Rapport des puissances du vent $P_2/P_1$ ?",
+     "answer": "(v2/v1)^3",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "P ∝ v³.",
+   "method": "Doubler la vitesse multiplie la puissance par 8.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$([[v2]]/[[v1]])^3 \\approx$ [[=(v2/v1)^3:3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-CH-01-c",
+   "notions": [
+    "S-CH-01"
+   ],
+   "title": "Énergie d'un accumulateur",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "U": {
+     "unit": "",
+     "values": [
+      3.6,
+      12,
+      48
+     ]
+    },
+    "Q": {
+     "unit": "",
+     "values": [
+      2.5,
+      60,
+      100
+     ]
+    },
+    "m": {
+     "unit": "",
+     "values": [
+      0.05,
+      15,
+      25
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un accumulateur de [[U]] V et [[Q]] Ah pèse [[m]] kg."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Énergie stockée (Wh) ?",
+     "answer": "U*Q",
+     "unit": "Wh",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Énergie massique (Wh/kg) ?",
+     "answer": "U*Q/m",
+     "unit": "Wh/kg",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "E = U Q.",
+   "method": "Énergie massique = E/m.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$E = [[=U*Q]]$ Wh ; [[=U*Q/m:3]] Wh/kg."
+    }
+   ]
+  },
+  {
+   "id": "X-CH-01-d",
+   "notions": [
+    "S-CH-01"
+   ],
+   "title": "Pile à combustible",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "N": {
+     "unit": "",
+     "values": [
+      100,
+      200,
+      400
+     ]
+    },
+    "u": {
+     "unit": "",
+     "values": [
+      0.6,
+      0.7
+     ]
+    },
+    "I": {
+     "unit": "",
+     "values": [
+      100,
+      200
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une pile à combustible comporte [[N]] cellules en série de [[u]] V chacune, débitant [[I]] A."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Tension de la pile (V) ?",
+     "answer": "N*u",
+     "unit": "V",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Puissance électrique (kW) ?",
+     "answer": "N*u*I/1000",
+     "unit": "kW",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "choice",
+     "prompt": "Une pile à combustible à hydrogène rejette :",
+     "choices": [
+      "de l'eau",
+      "du CO₂",
+      "du plomb"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Cellules en série : les tensions s'ajoutent.",
+   "method": "P = U I.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$U = [[=N*u]]$ V ; $P \\approx$ [[=N*u*I/1000:3]] kW."
+    }
+   ]
+  },
+  {
+   "id": "X-CH-01-e",
+   "notions": [
+    "S-CH-01"
+   ],
+   "title": "Pile ou accumulateur",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "E": {
+     "unit": "",
+     "values": [
+      100,
+      250
+     ]
+    },
+    "m": {
+     "unit": "",
+     "values": [
+      0.5,
+      2,
+      5
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un générateur électrochimique stocke [[E]] Wh pour une masse de [[m]] kg."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Ce qui distingue un accumulateur d'une pile :",
+     "choices": [
+      "il est rechargeable",
+      "il ne contient pas d'électrolyte",
+      "il produit du courant alternatif"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Énergie massique (Wh/kg) ?",
+     "answer": "E/m",
+     "unit": "Wh/kg",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "Énergie massique = E/m.",
+   "method": "Réaction chimique réversible pour un accumulateur.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$[[E]]/[[m]] = [[=E/m]]$ Wh/kg."
+    }
+   ]
+  },
+  {
+   "id": "X-CH-02-c",
+   "notions": [
+    "S-CH-02"
+   ],
+   "title": "Autonomie avec profondeur de décharge",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "Q": {
+     "unit": "",
+     "values": [
+      100,
+      200
+     ]
+    },
+    "dod": {
+     "unit": "",
+     "values": [
+      50,
+      80
+     ]
+    },
+    "I": {
+     "unit": "",
+     "values": [
+      5,
+      10,
+      20
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une batterie de [[Q]] Ah ne doit pas être déchargée au-delà de [[dod]] % de sa capacité. Elle alimente une charge de [[I]] A."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Capacité utilisable (Ah) ?",
+     "answer": "Q*dod/100",
+     "unit": "Ah",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Autonomie (h) ?",
+     "answer": "Q*dod/100/I",
+     "unit": "h",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Limiter la profondeur de décharge prolonge la durée de vie.",
+   "method": "t = Q_utile/I.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$Q_u = [[=Q*dod/100]]$ Ah ; $t = [[=Q*dod/100/I:3]]$ h."
+    }
+   ]
+  },
+  {
+   "id": "X-CH-02-d",
+   "notions": [
+    "S-CH-02"
+   ],
+   "title": "Durée de charge",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "Q": {
+     "unit": "",
+     "values": [
+      40,
+      60,
+      100
+     ]
+    },
+    "I": {
+     "unit": "",
+     "values": [
+      5,
+      10
+     ]
+    },
+    "eta": {
+     "unit": "",
+     "values": [
+      80,
+      85,
+      90
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On recharge complètement une batterie de [[Q]] Ah sous [[I]] A ; rendement en charge [[eta]] %."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Durée de charge (h) ?",
+     "answer": "Q/(I*eta/100)",
+     "unit": "h",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Il faut fournir Q/η ampères-heures.",
+   "method": "t = Q/(η I).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$t = \\dfrac{[[Q]]}{[[I]] \\times [[=eta/100]]} \\approx$ [[=Q/(I*eta/100):3|h]]."
+    }
+   ]
+  },
+  {
+   "id": "X-CH-02-e",
+   "notions": [
+    "S-CH-02"
+   ],
+   "title": "Association de batteries",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "U": {
+     "unit": "",
+     "values": [
+      6,
+      12
+     ]
+    },
+    "Q": {
+     "unit": "",
+     "values": [
+      50,
+      100
+     ]
+    },
+    "ns": {
+     "unit": "",
+     "values": [
+      2,
+      4
+     ]
+    },
+    "np": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On associe des batteries de [[U]] V, [[Q]] Ah : [[np]] branche(s) en parallèle, chacune de [[ns]] batteries en série."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Tension du parc (V) ?",
+     "answer": "U*ns",
+     "unit": "V",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Capacité du parc (Ah) ?",
+     "answer": "Q*np",
+     "unit": "Ah",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "numeric",
+     "prompt": "Énergie (kWh) ?",
+     "answer": "U*ns*Q*np/1000",
+     "unit": "kWh",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "Série : tensions additionnées ; parallèle : capacités additionnées.",
+   "method": "E = U Q.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$U = [[=U*ns]]$ V ; $Q = [[=Q*np]]$ Ah ; $E = [[=U*ns*Q*np/1000]]$ kWh."
+    }
+   ]
+  },
+  {
+   "id": "X-CH-03-c",
+   "notions": [
+    "S-CH-03"
+   ],
+   "title": "Énergie libérée par une combustion",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "m": {
+     "unit": "",
+     "values": [
+      10,
+      50,
+      200
+     ]
+    },
+    "pci": {
+     "unit": "",
+     "values": [
+      42,
+      45,
+      50
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On brûle [[m]] kg d'un combustible de pouvoir calorifique inférieur [[pci]] MJ/kg."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Énergie libérée (MJ) ?",
+     "answer": "m*pci",
+     "unit": "MJ",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "En kWh ?",
+     "answer": "m*pci/3.6",
+     "unit": "kWh",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Q = m × PCI.",
+   "method": "1 kWh = 3,6 MJ.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$Q = [[=m*pci]]$ MJ ≈ [[=m*pci/3.6:3]] kWh."
+    }
+   ]
+  },
+  {
+   "id": "X-CH-03-d",
+   "notions": [
+    "S-CH-03"
+   ],
+   "title": "Rendement d'une chaudière",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "V": {
+     "unit": "",
+     "values": [
+      2,
+      5,
+      10
+     ]
+    },
+    "E": {
+     "unit": "",
+     "values": [
+      17,
+      45,
+      92
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [
+    "E < 10*V"
+   ],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une chaudière consomme [[V]] m³ de gaz naturel (PCI ≈ 10 kWh/m³) et fournit [[E]] kWh de chaleur utile."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Énergie consommée (kWh) ?",
+     "answer": "10*V",
+     "unit": "kWh",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Rendement (%) ?",
+     "answer": "100*E/(10*V)",
+     "unit": "%",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "η = énergie utile / énergie du combustible.",
+   "method": "Énergie combustible = V × PCI.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\eta = [[E]]/[[=10*V]] \\approx$ [[=100*E/(10*V):3]] %."
+    }
+   ]
+  },
+  {
+   "id": "X-CH-03-e",
+   "notions": [
+    "S-CH-03"
+   ],
+   "title": "Masse de combustible nécessaire",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "Q": {
+     "unit": "",
+     "values": [
+      500,
+      2000,
+      10000
+     ]
+    },
+    "eta": {
+     "unit": "",
+     "values": [
+      85,
+      90,
+      95
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On veut [[Q]] kWh de chaleur utile avec une chaudière au fioul (PCI ≈ 11,8 kWh/kg) de rendement [[eta]] %."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Masse de fioul (kg) ?",
+     "answer": "Q/(11.8*eta/100)",
+     "unit": "kg",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Une combustion incomplète produit un gaz toxique :",
+     "choices": [
+      "le monoxyde de carbone (CO)",
+      "le diazote",
+      "le dioxygène"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "m = Q/(PCI × η).",
+   "method": "Prévoir une bonne ventilation des chaufferies.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$m = \\dfrac{[[Q]]}{11{,}8 \\times [[=eta/100]]} \\approx$ [[=Q/(11.8*eta/100):3]] kg."
+    }
+   ]
+  },
+  {
+   "id": "X-CH-04-c",
+   "notions": [
+    "S-CH-04"
+   ],
+   "title": "Anode sacrificielle",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "m": {
+     "unit": "",
+     "values": [
+      5,
+      10,
+      20
+     ]
+    },
+    "c": {
+     "unit": "",
+     "values": [
+      0.5,
+      1,
+      2
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une anode en zinc de [[m]] kg protège une coque en acier ; elle se consomme à raison de [[c]] kg par an."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Durée de vie de l'anode (ans) ?",
+     "answer": "m/c",
+     "unit": "ans",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Le zinc protège l'acier car :",
+     "choices": [
+      "il est plus réducteur que le fer et s'oxyde à sa place",
+      "il est plus noble que le fer",
+      "il isole électriquement la coque"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Durée = masse / consommation.",
+   "method": "Protection par anode sacrificielle.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$[[m]]/[[c]] = [[=m/c]]$ ans."
+    }
+   ]
+  },
+  {
+   "id": "X-CH-04-d",
+   "notions": [
+    "S-CH-04"
+   ],
+   "title": "Masse de métal corrodée (loi de Faraday)",
+   "difficulty": 3,
+   "validated": false,
+   "params": {
+    "I": {
+     "unit": "",
+     "values": [
+      0.01,
+      0.05,
+      0.2
+     ]
+    },
+    "t": {
+     "unit": "",
+     "values": [
+      1,
+      5,
+      10
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un courant de corrosion de [[I]] A circule pendant [[t]] an(s) dans une pièce en fer ($M = 55{,}8$ g/mol, Fe → Fe²⁺ : 2 électrons ; $F = 96\\,500$ C/mol ; 1 an ≈ 3,15 × 10⁷ s)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Masse de fer dissoute (g) ?",
+     "answer": "55.8*I*t*3.15e7/(2*96500)",
+     "unit": "g",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "m = M I t/(n F).",
+   "method": "Charge Q = I t.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$m = \\dfrac{55{,}8 \\times [[I]] \\times [[t]] \\times 3{,}15 \\times 10^7}{2 \\times 96\\,500} \\approx$ [[=55.8*I*t*3.15e7/(2*96500):3]] g."
+    }
+   ]
+  },
+  {
+   "id": "X-CH-04-e",
+   "notions": [
+    "S-CH-04"
+   ],
+   "title": "Protection par courant imposé",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "S": {
+     "unit": "",
+     "values": [
+      50,
+      200,
+      1000
+     ]
+    },
+    "j": {
+     "unit": "",
+     "values": [
+      10,
+      20,
+      50
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une canalisation enterrée de [[S]] m² est protégée par courant imposé ; densité de courant nécessaire [[j]] mA/m²."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Courant de protection (A) ?",
+     "answer": "S*j/1000",
+     "unit": "A",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Dans cette protection, la structure à protéger est reliée :",
+     "choices": [
+      "au pôle négatif du générateur",
+      "au pôle positif du générateur",
+      "à aucun pôle"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "I = j × S.",
+   "method": "La structure devient cathode.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$I = [[S]] \\times [[j]] \\times 10^{-3} = [[=S*j/1000]]$ A."
+    }
+   ]
+  },
+  {
+   "id": "X-RA-01-c",
+   "notions": [
+    "S-RA-01"
+   ],
+   "title": "Longueur d'onde d'une onde radio",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "f": {
+     "unit": "",
+     "values": [
+      100000.0,
+      98000000.0,
+      5000000000.0
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une onde électromagnétique a une fréquence de [[f]] Hz ($c = 3 \\times 10^8$ m/s)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Longueur d'onde (m) ?",
+     "answer": "3e8/f",
+     "unit": "m",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "λ = c/f.",
+   "method": "Propagation dans le vide (ou l'air).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\lambda = 3 \\times 10^8/[[f]] \\approx$ [[=3e8/f:3|m]]."
+    }
+   ]
+  },
+  {
+   "id": "X-RA-01-d",
+   "notions": [
+    "S-RA-01"
+   ],
+   "title": "Structure de l'onde",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "f": {
+     "unit": "",
+     "values": [
+      50,
+      2400000000.0,
+      500000000000000.0
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On étudie une onde électromagnétique de [[f]] Hz."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Dans une onde électromagnétique, les champs E et B sont :",
+     "choices": [
+      "perpendiculaires entre eux et à la direction de propagation",
+      "parallèles à la direction de propagation",
+      "toujours nuls"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Période de l'onde (s) ?",
+     "answer": "1/f",
+     "unit": "s",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "T = 1/f.",
+   "method": "Onde transversale.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$T = 1/[[f]] \\approx$ [[=1/f:3|s]]."
+    }
+   ]
+  },
+  {
+   "id": "X-RA-01-e",
+   "notions": [
+    "S-RA-01"
+   ],
+   "title": "Énergie d'un photon",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "f": {
+     "unit": "",
+     "values": [
+      430000000000000.0,
+      550000000000000.0,
+      750000000000000.0,
+      1000000000000000.0
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un photon a une fréquence de [[f]] Hz. $h = 6{,}63 \\times 10^{-34}$ J·s ; 1 eV = 1,6 × 10⁻¹⁹ J."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Énergie du photon (eV) ?",
+     "answer": "6.63e-34*f/1.6e-19",
+     "unit": "eV",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "E = h f.",
+   "method": "Convertir J → eV.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$E = 6{,}63 \\times 10^{-34} \\times [[f]] \\approx$ [[=6.63e-34*f/1.6e-19:3]] eV."
+    }
+   ]
+  },
+  {
+   "id": "X-RA-02-c",
+   "notions": [
+    "S-RA-02"
+   ],
+   "title": "Domaine d'une radiation",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "l": {
+     "unit": "",
+     "values": [
+      250,
+      365,
+      550,
+      650,
+      950,
+      1500
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une radiation a une longueur d'onde de [[l]] nm dans le vide."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Domaine de cette radiation :",
+     "choices": [
+      "Ultraviolet",
+      "Visible",
+      "Infrarouge"
+     ],
+     "correct": 0,
+     "correctExpr": "gt(l, 400)*lt(l, 800) + 2*gt(l, 800)"
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Fréquence (Hz) ?",
+     "answer": "3e8/(l*1e-9)",
+     "unit": "Hz",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Visible : environ 400 à 800 nm.",
+   "method": "f = c/λ.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$f = 3 \\times 10^8/([[l]] \\times 10^{-9}) \\approx$ [[=3e8/(l*1e-9):3|Hz]]."
+    }
+   ]
+  },
+  {
+   "id": "X-RA-02-d",
+   "notions": [
+    "S-RA-02"
+   ],
+   "title": "Micro-ondes",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "f": {
+     "unit": "",
+     "values": [
+      2.45,
+      5.8,
+      24
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un appareil émet des micro-ondes à [[f]] GHz."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Longueur d'onde (cm) ?",
+     "answer": "3e8/(f*1e9)*100",
+     "unit": "cm",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "λ = c/f.",
+   "method": "GHz → Hz, m → cm.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\lambda \\approx$ [[=3e8/(f*1e9)*100:3]] cm."
+    }
+   ]
+  },
+  {
+   "id": "X-RA-02-e",
+   "notions": [
+    "S-RA-02"
+   ],
+   "title": "Classer par énergie",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "l": {
+     "unit": "",
+     "values": [
+      300,
+      500,
+      3000
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On compare une radiation de [[l]] nm à une onde radio de 1 m."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Quand la longueur d'onde diminue, l'énergie des photons :",
+     "choices": [
+      "augmente",
+      "diminue",
+      "ne change pas"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Rapport des énergies des photons (radiation / onde radio) ?",
+     "answer": "1/(l*1e-9)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "E = h c/λ.",
+   "method": "Rapport des inverses des longueurs d'onde.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\dfrac{E_1}{E_2} = \\dfrac{1}{[[l]] \\times 10^{-9}} \\approx$ [[=1/(l*1e-9):3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-RA-03-c",
+   "notions": [
+    "S-RA-03"
+   ],
+   "title": "Énergie d'un photon à partir de λ",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "l": {
+     "unit": "",
+     "values": [
+      400,
+      532,
+      650,
+      850
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une diode émet une radiation de [[l]] nm. $hc \\approx 1240$ eV·nm."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Énergie d'un photon (eV) ?",
+     "answer": "1240/l",
+     "unit": "eV",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "E (eV) ≈ 1240/λ (nm).",
+   "method": "E = hc/λ.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$E \\approx 1240/[[l]] \\approx$ [[=1240/l:3]] eV."
+    }
+   ]
+  },
+  {
+   "id": "X-RA-03-d",
+   "notions": [
+    "S-RA-03"
+   ],
+   "title": "Raie d'émission",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "dE": {
+     "unit": "",
+     "values": [
+      1.89,
+      2.55,
+      3.4
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un atome passe d'un niveau d'énergie à un niveau inférieur en libérant [[dE]] eV. $hc \\approx 1240$ eV·nm."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Longueur d'onde de la raie émise (nm) ?",
+     "answer": "1240/dE",
+     "unit": "nm",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Le spectre d'une lampe à vapeur de gaz est :",
+     "choices": [
+      "un spectre de raies",
+      "un spectre continu",
+      "un spectre vide"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "λ = hc/ΔE.",
+   "method": "Chaque transition donne une raie.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\lambda = 1240/[[dE]] \\approx$ [[=1240/dE:3]] nm."
+    }
+   ]
+  },
+  {
+   "id": "X-RA-03-e",
+   "notions": [
+    "S-RA-03"
+   ],
+   "title": "Nombre de photons émis",
+   "difficulty": 3,
+   "validated": false,
+   "params": {
+    "Pw": {
+     "unit": "",
+     "values": [
+      1,
+      5,
+      100
+     ]
+    },
+    "l": {
+     "unit": "",
+     "values": [
+      450,
+      532,
+      650
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un laser de [[Pw]] mW émet à [[l]] nm. $h = 6{,}63 \\times 10^{-34}$ J·s ; $c = 3 \\times 10^8$ m/s."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Nombre de photons émis par seconde ?",
+     "answer": "Pw/1000*l*1e-9/(6.63e-34*3e8)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "N = P/E_photon = P λ/(hc).",
+   "method": "Unités SI.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$N = \\dfrac{[[=Pw/1000]] \\times [[l]] \\times 10^{-9}}{6{,}63 \\times 10^{-34} \\times 3 \\times 10^8} \\approx$ [[=Pw/1000*l*1e-9/(6.63e-34*3e8):3]] photons/s."
+    }
+   ]
+  },
+  {
+   "id": "X-RA-04-c",
+   "notions": [
+    "S-RA-04"
+   ],
+   "title": "Température de couleur",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "T": {
+     "unit": "",
+     "values": [
+      2700,
+      4000,
+      6500
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une source a une température de couleur de [[T]] K. Loi de Wien : $\\lambda_{max} T = 2{,}898 \\times 10^{-3}$ m·K."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Longueur d'onde du maximum d'un corps noir à cette température (nm) ?",
+     "answer": "2.898e-3/T*1e9",
+     "unit": "nm",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Une lumière de 2700 K est perçue comme :",
+     "choices": [
+      "chaude (jaune-orangé)",
+      "froide (bleutée)",
+      "invisible"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "λ_max = 2,898 × 10⁻³/T.",
+   "method": "Plus T est grande, plus la lumière paraît bleue.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\lambda_{max} \\approx$ [[=2.898e-3/T*1e9:3]] nm."
+    }
+   ]
+  },
+  {
+   "id": "X-RA-04-d",
+   "notions": [
+    "S-RA-04"
+   ],
+   "title": "Risques optiques",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "l": {
+     "unit": "",
+     "values": [
+      200,
+      280,
+      315
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une lampe de désinfection émet un rayonnement de [[l]] nm."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Ce rayonnement présente surtout un risque pour :",
+     "choices": [
+      "la peau et les yeux (UV)",
+      "l'audition",
+      "aucun organe"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Énergie des photons (eV), avec $hc \\approx 1240$ eV·nm ?",
+     "answer": "1240/l",
+     "unit": "eV",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Les UV sont énergétiques et ionisants pour les plus courts.",
+   "method": "E ≈ 1240/λ.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$E \\approx$ [[=1240/l:3]] eV : protection par lunettes et écrans adaptés."
+    }
+   ]
+  },
+  {
+   "id": "X-RA-04-e",
+   "notions": [
+    "S-RA-04"
+   ],
+   "title": "Remplacer des lampes",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "P1": {
+     "unit": "",
+     "values": [
+      60,
+      75,
+      100
+     ]
+    },
+    "P2": {
+     "unit": "",
+     "values": [
+      8,
+      10,
+      14
+     ]
+    },
+    "h": {
+     "unit": "",
+     "values": [
+      1000,
+      2000,
+      3000
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une lampe halogène de [[P1]] W est remplacée par une lampe à LED de [[P2]] W, pour [[h]] h d'utilisation par an."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Énergie économisée par an (kWh) ?",
+     "answer": "(P1 - P2)*h/1000",
+     "unit": "kWh",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Le spectre d'une lampe halogène est :",
+     "choices": [
+      "continu",
+      "à raies",
+      "limité à l'ultraviolet"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "ΔE = ΔP × t.",
+   "method": "W × h → kWh.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\Delta E = [[=P1-P2]] \\times [[h]]/1000 = [[=(P1-P2)*h/1000]]$ kWh."
+    }
+   ]
+  },
+  {
+   "id": "X-RA-05-c",
+   "notions": [
+    "S-RA-05"
+   ],
+   "title": "Éclairement d'une surface",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "F": {
+     "unit": "",
+     "values": [
+      3000,
+      5000,
+      12000
+     ]
+    },
+    "S": {
+     "unit": "",
+     "values": [
+      6,
+      10,
+      25
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un flux lumineux utile de [[F]] lm se répartit uniformément sur [[S]] m²."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Éclairement (lx) ?",
+     "answer": "F/S",
+     "unit": "lx",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "E = Φ/S.",
+   "method": "1 lx = 1 lm/m².",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$E = [[F]]/[[S]] \\approx$ [[=F/S:3]] lx."
+    }
+   ]
+  },
+  {
+   "id": "X-RA-05-d",
+   "notions": [
+    "S-RA-05"
+   ],
+   "title": "Efficacité lumineuse",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "F": {
+     "unit": "",
+     "values": [
+      800,
+      1600,
+      4000
+     ]
+    },
+    "Pw": {
+     "unit": "",
+     "values": [
+      9,
+      15,
+      30,
+      60
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une lampe de [[Pw]] W émet [[F]] lm."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Efficacité lumineuse (lm/W) ?",
+     "answer": "F/Pw",
+     "unit": "lm/W",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "L'indice de rendu des couleurs (IRC) indique :",
+     "choices": [
+      "la fidélité des couleurs éclairées",
+      "la puissance de la lampe",
+      "la durée de vie"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "η = Φ/P.",
+   "method": "Comparer les technologies à flux égal.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\eta = [[F]]/[[Pw]] \\approx$ [[=F/Pw:3]] lm/W."
+    }
+   ]
+  },
+  {
+   "id": "X-RA-05-e",
+   "notions": [
+    "S-RA-05"
+   ],
+   "title": "Nombre de luminaires",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "Em": {
+     "unit": "",
+     "values": [
+      300,
+      500
+     ]
+    },
+    "S": {
+     "unit": "",
+     "values": [
+      50,
+      120,
+      200
+     ]
+    },
+    "F": {
+     "unit": "",
+     "values": [
+      3600,
+      5000
+     ]
+    },
+    "u": {
+     "unit": "",
+     "values": [
+      0.5,
+      0.6
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un atelier de [[S]] m² doit recevoir [[Em]] lx. Chaque luminaire émet [[F]] lm ; facteur d'utilisation global [[u]]."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Flux total à installer (lm) ?",
+     "answer": "Em*S/u",
+     "unit": "lm",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Nombre de luminaires (valeur non arrondie) ?",
+     "answer": "Em*S/(u*F)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Φ_total = E S/u.",
+   "method": "Arrondir ensuite à l'entier supérieur.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\Phi = [[Em]] \\times [[S]]/[[u]] \\approx$ [[=Em*S/u:4]] lm ; $N \\approx$ [[=Em*S/(u*F):3]], à arrondir à l'entier supérieur."
+    }
+   ]
+  },
+  {
+   "id": "X-RA-06-c",
+   "notions": [
+    "S-RA-06"
+   ],
+   "title": "Puissance d'un panneau",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "G": {
+     "unit": "",
+     "values": [
+      600,
+      800,
+      1000
+     ]
+    },
+    "S": {
+     "unit": "",
+     "values": [
+      1.6,
+      1.9
+     ]
+    },
+    "eta": {
+     "unit": "",
+     "values": [
+      19,
+      21
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un panneau de [[S]] m² (rendement [[eta]] %) reçoit un éclairement de [[G]] W/m², mesuré au solarimètre."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Puissance électrique (W) ?",
+     "answer": "G*S*eta/100",
+     "unit": "W",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "P = G S η.",
+   "method": "Le solarimètre mesure l'éclairement énergétique.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P = [[G]] \\times [[S]] \\times [[=eta/100]] \\approx$ [[=G*S*eta/100:3|W]]."
+    }
+   ]
+  },
+  {
+   "id": "X-RA-06-d",
+   "notions": [
+    "S-RA-06"
+   ],
+   "title": "Production annuelle d'une installation",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "Pc": {
+     "unit": "",
+     "values": [
+      3,
+      6,
+      9
+     ]
+    },
+    "irr": {
+     "unit": "",
+     "values": [
+      1100,
+      1300,
+      1500
+     ]
+    },
+    "pr": {
+     "unit": "",
+     "values": [
+      0.75,
+      0.8,
+      0.85
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une installation de [[Pc]] kWc reçoit [[irr]] kWh/m² par an ; ratio de performance [[pr]]."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Production annuelle (kWh) ?",
+     "answer": "Pc*irr*pr",
+     "unit": "kWh",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "E = P_c × H × PR (H en kWh/m² ≈ heures équivalentes à 1 kW/m²).",
+   "method": "Le kWc est défini pour 1000 W/m².",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$E = [[Pc]] \\times [[irr]] \\times [[pr]] \\approx$ [[=Pc*irr*pr:4]] kWh."
+    }
+   ]
+  },
+  {
+   "id": "X-RA-06-e",
+   "notions": [
+    "S-RA-06"
+   ],
+   "title": "Point de puissance maximale d'une cellule",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "U": {
+     "unit": "",
+     "values": [
+      0.5,
+      0.55
+     ]
+    },
+    "I": {
+     "unit": "",
+     "values": [
+      8,
+      9,
+      10
+     ]
+    },
+    "S": {
+     "unit": "",
+     "values": [
+      0.024,
+      0.0244
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Au point de puissance maximale, une cellule de [[S]] m² fournit [[I]] A sous [[U]] V, sous 1000 W/m²."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Puissance maximale (W) ?",
+     "answer": "U*I",
+     "unit": "W",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Rendement de la cellule (%) ?",
+     "answer": "100*U*I/(1000*S)",
+     "unit": "%",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "P = U I ; η = P/(G S).",
+   "method": "Le régulateur MPPT maintient ce point.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P = [[=U*I]]$ W ; $\\eta \\approx$ [[=100*U*I/(1000*S):3]] %."
+    }
+   ]
+  }
+ ]
+}

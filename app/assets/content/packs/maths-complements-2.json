@@ -3757,6 +3757,14 @@
       2,
       4
      ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      3
+     ]
     }
    },
    "vars": {},
@@ -3764,7 +3772,7 @@
    "statement": [
     {
      "type": "text",
-     "text": "On approche $\\int_0^1 x^2\\,dx$ par la méthode des rectangles à gauche avec [[n]] sous-intervalles."
+     "text": "On approche $\\int_0^{[[b]]} x^2\\,dx$ par la méthode des rectangles à gauche avec [[n]] sous-intervalles."
     }
    ],
    "questions": [
@@ -3772,19 +3780,19 @@
      "id": "q1",
      "kind": "numeric",
      "prompt": "Valeur approchée ?",
-     "answer": "eq(n, 2)*(0 + 0.25)/2 + eq(n, 4)*(0 + 1/16 + 4/16 + 9/16)/4",
+     "answer": "(b/n)^3*(n - 1)*n*(2*n - 1)/6",
      "unit": "",
      "tolerance": 0.005,
-     "sig": 3
+     "sig": 4
     },
     {
      "id": "q2",
      "kind": "numeric",
      "prompt": "Valeur exacte ?",
-     "answer": "1/3",
+     "answer": "b^3/3",
      "unit": "",
      "tolerance": 0.005,
-     "sig": 3
+     "sig": 4
     }
    ],
    "hint": "h × [f(0) + f(h) + …].",
@@ -3792,7 +3800,7 @@
    "solution": [
     {
      "type": "text",
-     "text": "Approximation ≈ [[=eq(n,2)*(0.25)/2+eq(n,4)*(14/16)/4:3]], valeur exacte 1/3."
+     "text": "Approximation ≈ [[=(b/n)^3*(n-1)*n*(2*n-1)/6:4]], valeur exacte [[=b^3/3:4]] : les rectangles à gauche sous-estiment une fonction croissante."
     }
    ]
   },

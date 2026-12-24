@@ -371,7 +371,7 @@ E = [
        solution=[T("$s_\\infty = [[=K*E]]$ ; $s(2\\tau) \\approx$ [[=K*E*(1-exp(-2)):3]].")]),
     # ---------- Statistique ----------
     ex("X-ST-01-c", "M-ST-01", "Quartiles", 1,
-       params={"k": P(values=[0, 100])},
+       params={"k": P(values=[0, 50, 100, 200])},
        statement=[T("Durées de vie (h, +[[k]]) de 8 lampes, rangées : 820 ; 850 ; 900 ; 910 ; 950 ; 980 ; 1000 ; 1100 (chacune augmentée de [[k]]).")],
        questions=[num("q1", "Médiane ?", "930 + k", tol=0.001), num("q2", "Étendue ?", "280", tol=0.001)],
        hint="Avec 8 valeurs, médiane = moyenne des 4ᵉ et 5ᵉ.", method="Série ordonnée.",

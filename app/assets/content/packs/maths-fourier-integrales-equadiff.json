@@ -1756,14 +1756,24 @@
       2,
       4
      ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      3
+     ]
     }
    },
-   "vars": {},
+   "vars": {
+    "h": "b/n"
+   },
    "constraints": [],
    "statement": [
     {
      "type": "text",
-     "text": "On approche $I = \\int_0^1 x^2\\,dx$ par la méthode des trapèzes avec $n = [[n]]$ intervalles."
+     "text": "On approche $I = \\int_0^{[[b]]} x^2\\,dx$ par la méthode des trapèzes avec $n = [[n]]$ intervalles."
     }
    ],
    "questions": [
@@ -1771,16 +1781,16 @@
      "id": "q1",
      "kind": "numeric",
      "prompt": "Pas $h$ ?",
-     "answer": "1/n",
+     "answer": "b/n",
      "unit": "",
      "tolerance": 0.001,
-     "sig": 3
+     "sig": 4
     },
     {
      "id": "q2",
      "kind": "numeric",
      "prompt": "Valeur approchée de $I$ ?",
-     "answer": "1/n*((0 + 1)/2 + (eq(n,2)*0.25 + eq(n,4)*(0.0625 + 0.25 + 0.5625)))",
+     "answer": "h*(b^2/2 + h^2*(n - 1)*n*(2*n - 1)/6)",
      "unit": "",
      "tolerance": 0.002,
      "sig": 5
@@ -1789,18 +1799,18 @@
      "id": "q3",
      "kind": "numeric",
      "prompt": "Valeur exacte de $I$ ?",
-     "answer": "1/3",
+     "answer": "b^3/3",
      "unit": "",
      "tolerance": 0.002,
      "sig": 5
     }
    ],
-   "hint": "Trapèzes : h[(f(0) + f(1))/2 + somme des valeurs intermédiaires].",
+   "hint": "Trapèzes : h[(f(0) + f(b))/2 + somme des valeurs intermédiaires].",
    "method": "Calculer les valeurs de x² aux points intermédiaires.",
    "solution": [
     {
      "type": "text",
-     "text": "Avec $h = [[=1/n]]$, on trouve [[=1/n*(0.5+eq(n,2)*0.25+eq(n,4)*(0.0625+0.25+0.5625)):4]] (valeur exacte 1/3 ≈ 0,3333) : la méthode surestime ici."
+     "text": "Avec $h = [[=h:4]]$, on trouve [[=h*(b^2/2+h^2*(n-1)*n*(2*n-1)/6):4]] (valeur exacte [[=b^3/3:4]]) : la méthode surestime ici, car $x^2$ est convexe."
     }
    ]
   },
@@ -1819,6 +1829,14 @@
       1,
       2
      ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      3
+     ]
     }
    },
    "vars": {},
@@ -1826,7 +1844,7 @@
    "statement": [
     {
      "type": "text",
-     "text": "On approche $\\int_0^2 x^3\\,dx$ par la méthode du point milieu avec $n = [[n]]$."
+     "text": "On approche $\\int_0^{[[b]]} x^3\\,dx$ par la méthode du point milieu avec $n = [[n]]$."
     }
    ],
    "questions": [
@@ -1834,7 +1852,7 @@
      "id": "q1",
      "kind": "numeric",
      "prompt": "Valeur approchée ?",
-     "answer": "eq(n,1)*2*1 + eq(n,2)*1*(0.125 + 3.375)",
+     "answer": "eq(n,1)*b^4/8 + eq(n,2)*3.5*b^4/16",
      "unit": "",
      "tolerance": 0.002,
      "sig": 5
@@ -1843,18 +1861,18 @@
      "id": "q2",
      "kind": "numeric",
      "prompt": "Valeur exacte ?",
-     "answer": "4",
+     "answer": "b^4/4",
      "unit": "",
-     "tolerance": 0.001,
-     "sig": 3
+     "tolerance": 0.002,
+     "sig": 5
     }
    ],
    "hint": "Point milieu : h × Σ f(milieux).",
-   "method": "Milieux : 1 si n = 1 ; 0,5 et 1,5 si n = 2.",
+   "method": "Milieux : b/2 si n = 1 ; b/4 et 3b/4 si n = 2.",
    "solution": [
     {
      "type": "text",
-     "text": "Approximation : [[=eq(n,1)*2+eq(n,2)*3.5:4]] ; valeur exacte $\\left[\\dfrac{x^4}{4}\\right]_0^2 = 4$."
+     "text": "Approximation : [[=eq(n,1)*b^4/8+eq(n,2)*3.5*b^4/16:4]] ; valeur exacte $\\left[\\dfrac{x^4}{4}\\right]_0^{[[b]]} = [[=b^4/4:4]]$."
     }
    ]
   },

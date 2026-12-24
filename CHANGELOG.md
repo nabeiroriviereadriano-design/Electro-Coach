@@ -1,5 +1,15 @@
 # Nouveautés
 
+## 0.5.0
+
+- Système façon Duolingo : l'onglet Parcours devient un chemin d'unités et de notions à débloquer, avec des leçons courtes (une question à la fois, correction immédiate, erreurs reprises en fin de leçon).
+- XP, série de jours (avec gels qui pardonnent un jour manqué), objectif du jour réglable (10 à 50 XP), 5 vies dans les leçons (régénérées toutes les 30 min ou par un entraînement), niveaux 1 à 5 par notion, tests de passage pour sauter une unité, 16 succès.
+- Entraînement : les questions ratées (exercices, leçons, examens blancs) reviennent avec le même énoncé jusqu'à être réussies.
+- Bilan de leçon : XP, précision, temps, série, objectif du jour, niveau atteint, questions à retenir.
+- Progression : profil (XP, série, record, leçons), semaine en graphique, défi hebdomadaire, succès.
+- Calcul : correction tolérante (virgule, puissances de 10, unités et préfixes, degrés ou radians, forme polaire), diagnostic de l'erreur (facteur 1000, √2, √3, 2π, carré oublié, signe, degrés/radians…), calcul détaillé avec les valeurs de l'énoncé, calculatrice intégrée (complexes, historique, Ans).
+- Au moins 5 exercices par notion au programme : 896 exercices au total (dont 16 problèmes).
+
 ## 0.4.1
 
 - Périmètre tranché : l'automate programmable et les manipulations expérimentales (« Réaliser ») sont retirés du programme et de l'appli ; la lecture et le tracé de schémas normalisés restent au programme (sans câblage).

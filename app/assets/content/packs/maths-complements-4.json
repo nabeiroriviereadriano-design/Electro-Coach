@@ -1,0 +1,1058 @@
+{
+ "id": "maths-complements-4",
+ "courses": [],
+ "examples": [],
+ "exercises": [
+  {
+   "id": "X-NC-01-e",
+   "notions": [
+    "M-NC-01"
+   ],
+   "title": "Produit et quotient de complexes",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      -2,
+      1,
+      4
+     ]
+    },
+    "c": {
+     "unit": "",
+     "values": [
+      1,
+      2
+     ]
+    },
+    "d": {
+     "unit": "",
+     "values": [
+      -1,
+      1,
+      3
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$z_1 = [[a]] + [[b]]j$ et $z_2 = [[c]] + [[d]]j$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "complex",
+     "prompt": "$z_1 z_2$ ?",
+     "answer": "(a + b*j)*(c + d*j)",
+     "tolerance": 0.01,
+     "sig": 3,
+     "polar": false
+    },
+    {
+     "id": "q2",
+     "kind": "complex",
+     "prompt": "$z_1 / z_2$ ?",
+     "answer": "(a + b*j)/(c + d*j)",
+     "tolerance": 0.01,
+     "sig": 3,
+     "polar": false
+    }
+   ],
+   "hint": "Pour un quotient, multiplier par le conjugué du dénominateur.",
+   "method": "(a + jb)(c + jd) = ac − bd + j(ad + bc).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$z_1 z_2 = [[=a*c-b*d]] + [[=a*d+b*c]]j$ ; $z_1/z_2 = \\dfrac{z_1 \\bar z_2}{|z_2|^2}$."
+    }
+   ]
+  },
+  {
+   "id": "X-NC-02-e",
+   "notions": [
+    "M-NC-02"
+   ],
+   "title": "Racines complexes conjuguées",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      1,
+      2
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      2,
+      4,
+      6
+     ]
+    },
+    "c": {
+     "unit": "",
+     "values": [
+      5,
+      10,
+      13
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [
+    "b^2 - 4*a*c < 0"
+   ],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On résout $[[a]]x^2 + [[b]]x + [[c]] = 0$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Discriminant ?",
+     "answer": "b^2 - 4*a*c",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Partie réelle des racines ?",
+     "answer": "-b/(2*a)",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "numeric",
+     "prompt": "Partie imaginaire positive ?",
+     "answer": "sqrt(4*a*c - b^2)/(2*a)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Δ < 0 : x = (−b ± j√(−Δ))/(2a).",
+   "method": "Deux racines conjuguées.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\Delta = [[=b^2-4*a*c]]$ ; $x = [[=-b/(2*a)]] \\pm j\\,[[=sqrt(4*a*c-b^2)/(2*a):3]]$."
+    }
+   ]
+  },
+  {
+   "id": "X-NC-04-e",
+   "notions": [
+    "M-NC-04"
+   ],
+   "title": "Module et argument",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      -3,
+      1,
+      4
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      -4,
+      2,
+      3
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$z = [[a]] + [[b]]j$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Module ?",
+     "answer": "sqrt(a^2 + b^2)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Argument (°, entre −180 et 180) ?",
+     "answer": "deg(arg(a + b*j))",
+     "unit": "°",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Placer le point pour choisir le bon quadrant.",
+   "method": "|z| = √(a² + b²) ; tan θ = b/a.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$|z| \\approx$ [[=sqrt(a^2+b^2):3]] ; $\\theta \\approx$ [[=deg(arg(a+b*j)):3]]°."
+    }
+   ]
+  },
+  {
+   "id": "X-SF-01-e",
+   "notions": [
+    "M-SF-01"
+   ],
+   "title": "Somme d'une série géométrique",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "q": {
+     "unit": "",
+     "values": [
+      0.2,
+      0.5,
+      0.8
+     ]
+    },
+    "n": {
+     "unit": "",
+     "values": [
+      5,
+      10
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On considère $S_n = \\sum_{k=0}^{n} q^k$ avec $q = [[q]]$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$S_{[[n]]}$ ?",
+     "answer": "(1 - q^(n + 1))/(1 - q)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Limite de la série (somme infinie) ?",
+     "answer": "1/(1 - q)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Σ q^k = (1 − q^{n+1})/(1 − q).",
+   "method": "Converge car |q| < 1.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$S_{[[n]]} \\approx$ [[=(1-q^(n+1))/(1-q):3]] ; limite $1/(1 - q) \\approx$ [[=1/(1-q):3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-SF-03-e",
+   "notions": [
+    "M-SF-03"
+   ],
+   "title": "Coefficients d'un créneau impair",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "A": {
+     "unit": "",
+     "values": [
+      5,
+      10,
+      24
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un signal créneau impair d'amplitude $\\pm[[A]]$ a pour coefficients $b_n = \\dfrac{4A}{n\\pi}$ pour $n$ impair, 0 sinon."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$b_1$ ?",
+     "answer": "4*A/pi",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "$b_3$ ?",
+     "answer": "4*A/(3*pi)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "numeric",
+     "prompt": "$b_2$ ?",
+     "answer": "0",
+     "unit": "",
+     "tolerance": 0.001,
+     "sig": 3
+    }
+   ],
+   "hint": "Un signal impair n'a que des coefficients bₙ.",
+   "method": "Symétrie de demi-onde : rangs pairs nuls.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$b_1 \\approx$ [[=4*A/pi:3]] ; $b_3 \\approx$ [[=4*A/(3*pi):3]] ; $b_2 = 0$."
+    }
+   ]
+  },
+  {
+   "id": "X-SF-06-d",
+   "notions": [
+    "M-SF-06"
+   ],
+   "title": "Valeur efficace par Parseval",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "U0": {
+     "unit": "",
+     "values": [
+      2,
+      5
+     ]
+    },
+    "U1": {
+     "unit": "",
+     "values": [
+      10,
+      20
+     ]
+    },
+    "U3": {
+     "unit": "",
+     "values": [
+      3,
+      5
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$u(t) = [[U0]] + [[U1]]\\sin(\\omega t) + [[U3]]\\sin(3\\omega t)$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur efficace de $u$ ?",
+     "answer": "sqrt(U0^2 + U1^2/2 + U3^2/2)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "U² = U₀² + Σ (amplitude²/2).",
+   "method": "Formule de Parseval.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$U = \\sqrt{[[U0]]^2 + \\dfrac{[[U1]]^2}{2} + \\dfrac{[[U3]]^2}{2}} \\approx$ [[=sqrt(U0^2+U1^2/2+U3^2/2):3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-SF-06-e",
+   "notions": [
+    "M-SF-06"
+   ],
+   "title": "Spectre d'un créneau",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "A": {
+     "unit": "",
+     "values": [
+      10,
+      48,
+      100
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un créneau $\\pm[[A]]$ V a un fondamental d'amplitude $4A/\\pi$ et des harmoniques impairs d'amplitude $4A/(n\\pi)$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur efficace du fondamental (V) ?",
+     "answer": "4*A/(pi*sqrt(2))",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Rapport amplitude harmonique 5 / fondamental ?",
+     "answer": "1/5",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "numeric",
+     "prompt": "Part de la puissance portée par le fondamental (%) ?",
+     "answer": "100*(4/(pi*sqrt(2)))^2",
+     "unit": "%",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Valeur efficace du créneau : A ; Parseval.",
+   "method": "(U₁/U)² = 8/π² ≈ 81 %.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$U_1 \\approx$ [[=4*A/(pi*sqrt(2)):3|V]] ; $(U_1/U)^2 = 8/\\pi^2 \\approx 81$ %."
+    }
+   ]
+  },
+  {
+   "id": "X-CI-01-e",
+   "notions": [
+    "M-CI-01"
+   ],
+   "title": "Primitive de la forme u'/u",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "k": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      4
+     ]
+    },
+    "x": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$f(x) = \\dfrac{2x}{x^2 + [[k]]}$ sur $\\mathbb R$. On note $F$ la primitive de $f$ nulle en 0."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$F([[x]])$ ?",
+     "answer": "ln((x^2 + k)/k)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Une primitive de $f$ est :",
+     "choices": [
+      "$\\ln(x^2 + k)$",
+      "$\\dfrac{1}{x^2 + k}$",
+      "$2\\ln x$"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "f = u'/u avec u = x² + k.",
+   "method": "F(x) = ln(x² + k) − ln k.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$F([[x]]) = \\ln\\dfrac{[[=x^2+k]]}{[[k]]} \\approx$ [[=ln((x^2+k)/k):3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-CI-02-e",
+   "notions": [
+    "M-CI-02"
+   ],
+   "title": "Intégrale d'une exponentielle décroissante",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "tau": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      5
+     ]
+    },
+    "T": {
+     "unit": "",
+     "values": [
+      1,
+      3,
+      10
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On calcule $I = \\int_0^{[[T]]} e^{-t/[[tau]]}\\,dt$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$I$ ?",
+     "answer": "tau*(1 - exp(-T/tau))",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Une primitive de e^{−t/τ} est −τ e^{−t/τ}.",
+   "method": "F(T) − F(0).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$I = [[tau]](1 - e^{-[[T]]/[[tau]]}) \\approx$ [[=tau*(1-exp(-T/tau)):3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-CI-04-e",
+   "notions": [
+    "M-CI-04"
+   ],
+   "title": "Méthode des trapèzes",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "b": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On approche $\\int_0^{[[b]]} x^2\\,dx$ par la méthode des trapèzes avec deux intervalles ($h = [[b]]/2$)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur approchée $\\dfrac h2\\left(f(0) + 2f(h) + f(b)\\right)$ ?",
+     "answer": "b/4*(2*(b/2)^2 + b^2)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Valeur exacte ?",
+     "answer": "b^3/3",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "h = b/2 : points 0, b/2, b.",
+   "method": "La méthode surestime l'intégrale d'une fonction convexe.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Approché : [[=b/4*(2*(b/2)^2+b^2):3]] ; exact : [[=b^3/3:3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-CI-05-d",
+   "notions": [
+    "M-CI-05"
+   ],
+   "title": "Valeur moyenne et efficace d'une rampe",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      2,
+      5,
+      10
+     ]
+    },
+    "T": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      4
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$f(t) = [[a]]\\,t$ sur $[0 ; [[T]]]$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur moyenne ?",
+     "answer": "a*T/2",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Valeur efficace ?",
+     "answer": "a*T/sqrt(3)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Moyenne = (1/T)∫f ; efficace = √((1/T)∫f²).",
+   "method": "∫₀ᵀ t² dt = T³/3.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\bar f = [[=a*T/2]]$ ; $F_{eff} = [[a]] \\times [[T]]/\\sqrt3 \\approx$ [[=a*T/sqrt(3):3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-CI-05-e",
+   "notions": [
+    "M-CI-05"
+   ],
+   "title": "Sinusoïde redressée",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "Um": {
+     "unit": "",
+     "values": [
+      10,
+      230,
+      325
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$u(t) = [[Um]]\\,|\\sin(\\omega t)|$ (redressement double alternance)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur moyenne ?",
+     "answer": "2*Um/pi",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Valeur efficace ?",
+     "answer": "Um/sqrt(2)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Sur une demi-période, ∫ sin = 2.",
+   "method": "Le redressement ne change pas la valeur efficace.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\bar u = 2 \\times [[Um]]/\\pi \\approx$ [[=2*Um/pi:3]] ; $U = [[Um]]/\\sqrt2 \\approx$ [[=Um/sqrt(2):3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-ED-02-e",
+   "notions": [
+    "M-ED-02"
+   ],
+   "title": "Deux pas de la méthode d'Euler",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      0.5,
+      1,
+      2
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      1,
+      4
+     ]
+    },
+    "y0": {
+     "unit": "",
+     "values": [
+      0,
+      1
+     ]
+    },
+    "h": {
+     "unit": "",
+     "values": [
+      0.1,
+      0.2
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$y' = -[[a]]\\,y + [[b]]$, $y(0) = [[y0]]$, pas $h = [[h]]$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$y_1$ ?",
+     "answer": "y0 + h*(-a*y0 + b)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "$y_2$ ?",
+     "answer": "(y0 + h*(-a*y0 + b)) + h*(-a*(y0 + h*(-a*y0 + b)) + b)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "y_{k+1} = y_k + h f(t_k, y_k).",
+   "method": "Appliquer deux fois la relation.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$y_1 \\approx$ [[=y0+h*(-a*y0+b):4]] ; $y_2 \\approx$ [[=(y0+h*(-a*y0+b))+h*(-a*(y0+h*(-a*y0+b))+b):4]]."
+    }
+   ]
+  },
+  {
+   "id": "X-P1-01-e",
+   "notions": [
+    "M-P1-01"
+   ],
+   "title": "Probabilités totales et formule de Bayes",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "p": {
+     "unit": "",
+     "values": [
+      0.3,
+      0.6
+     ]
+    },
+    "q": {
+     "unit": "",
+     "values": [
+      0.02,
+      0.05
+     ]
+    },
+    "r": {
+     "unit": "",
+     "values": [
+      0.01,
+      0.03
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une pièce vient de la machine A avec la probabilité [[p]], sinon de la machine B. Elle est défectueuse avec la probabilité [[q]] si elle vient de A, [[r]] si elle vient de B."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Probabilité qu'une pièce soit défectueuse ?",
+     "answer": "p*q + (1 - p)*r",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Probabilité qu'une pièce défectueuse vienne de A ?",
+     "answer": "p*q/(p*q + (1 - p)*r)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "P(D) = P(A)P_A(D) + P(B)P_B(D).",
+   "method": "P_D(A) = P(A ∩ D)/P(D).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P(D) \\approx$ [[=p*q+(1-p)*r:3]] ; $P_D(A) \\approx$ [[=p*q/(p*q+(1-p)*r):3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-P1-03-e",
+   "notions": [
+    "M-P1-03"
+   ],
+   "title": "Loi binomiale : contrôle qualité",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "n": {
+     "unit": "",
+     "values": [
+      10,
+      20
+     ]
+    },
+    "p": {
+     "unit": "",
+     "values": [
+      0.05,
+      0.1
+     ]
+    },
+    "k": {
+     "unit": "",
+     "values": [
+      0,
+      1,
+      2
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On prélève [[n]] pièces ; chacune est défectueuse avec la probabilité [[p]], indépendamment. $X$ compte les pièces défectueuses."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$P(X = [[k]])$ ?",
+     "answer": "C(n, k)*p^k*(1 - p)^(n - k)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Espérance de $X$ ?",
+     "answer": "n*p",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "P(X = k) = C(n, k) pᵏ (1 − p)ⁿ⁻ᵏ.",
+   "method": "E(X) = np.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P(X = [[k]]) \\approx$ [[=C(n,k)*p^k*(1-p)^(n-k):3]] ; $E(X) = [[=n*p]]$."
+    }
+   ]
+  },
+  {
+   "id": "X-P1-06-e",
+   "notions": [
+    "M-P1-06"
+   ],
+   "title": "Intervalle à 95 % d'une loi normale",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "mu": {
+     "unit": "",
+     "values": [
+      50,
+      230,
+      1000
+     ]
+    },
+    "s": {
+     "unit": "",
+     "values": [
+      0.5,
+      2,
+      5
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une grandeur suit la loi normale $\\mathcal N([[mu]] ; [[s]])$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Borne basse de l'intervalle $[\\mu - 2\\sigma ; \\mu + 2\\sigma]$ ?",
+     "answer": "mu - 2*s",
+     "unit": "",
+     "tolerance": 0.002,
+     "sig": 5
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Borne haute ?",
+     "answer": "mu + 2*s",
+     "unit": "",
+     "tolerance": 0.002,
+     "sig": 5
+    },
+    {
+     "id": "q3",
+     "kind": "choice",
+     "prompt": "Probabilité d'être dans cet intervalle :",
+     "choices": [
+      "environ 95 %",
+      "environ 68 %",
+      "environ 99,7 %"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "μ ± 2σ contient environ 95 % des valeurs.",
+   "method": "Règle 68 – 95 – 99,7.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$[[[=mu-2*s]] ; [[=mu+2*s]]]$, environ 95 %."
+    }
+   ]
+  }
+ ]
+}

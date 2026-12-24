@@ -176,7 +176,10 @@ class _LessonScreenState extends State<LessonScreen> {
                       child: Row(children: [
                         const Icon(Icons.local_fire_department_rounded, color: GameColors.flame, size: 20),
                         const SizedBox(width: 4),
-                        Text('${session.combo} bonnes réponses d\'affilée', style: const TextStyle(color: GameColors.flame, fontWeight: FontWeight.w700)),
+                        Flexible(
+                          child: Text('${session.combo} bonnes réponses d\'affilée',
+                              style: const TextStyle(color: GameColors.flame, fontWeight: FontWeight.w700)),
+                        ),
                       ]),
                     ),
                   const SizedBox(height: 10),

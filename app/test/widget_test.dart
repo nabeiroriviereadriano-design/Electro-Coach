@@ -151,6 +151,7 @@ void main() {
     await t.pumpWidget(wrap(s, LessonScreen(plan: plan)));
     await t.pumpAndSettle();
     await t.enterText(find.byKey(const Key('lesson-input')), '3 ++* (');
+    await t.pump();
     await t.tap(find.byKey(const Key('lesson-check')));
     await t.pump();
     expect(find.textContaining('Saisie illisible'), findsOneWidget);

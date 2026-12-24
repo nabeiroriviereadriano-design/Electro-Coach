@@ -96,6 +96,7 @@ void main() {
     final plan = buildLesson(s.library, s.library.byId['S-EL-14']!, 1, 3);
     return shot(t, '15-lecon-erreur', phone, LessonScreen(plan: plan), s, before: (t) async {
       await t.enterText(find.byKey(const Key('lesson-input')), '0,0012');
+      await t.pump();
       await t.tap(find.byKey(const Key('lesson-check')));
       await t.pumpAndSettle();
       final more = find.text('Voir le calcul détaillé');

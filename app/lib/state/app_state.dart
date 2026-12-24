@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math' as math;
 
 import 'package:coach_core/coach_core.dart';
 import 'package:flutter/material.dart';
@@ -59,10 +60,14 @@ typedef AssetReader = Future<String> Function(String path);
 Future<String> bundleReader(String path) => rootBundle.loadString('assets/content/$path');
 
 class AppState extends ChangeNotifier {
-  AppState({ProgressStore? store, AssetReader? reader, Updater? updater, this.checkUpdates = true})
+  AppState({ProgressStore? store, AssetReader? reader, Updater? updater, this.checkUpdates = true, DateTime Function()? clock})
       : _store = store,
         _reader = reader ?? bundleReader,
+        clock = clock ?? DateTime.now,
         updater = updater ?? Updater(currentVersion: version);
+
+  /// Horloge (remplaçable dans les tests).
+  final DateTime Function() clock;
 
   ProgressStore? _store;
   final AssetReader _reader;
@@ -100,6 +105,8 @@ class AppState extends ChangeNotifier {
         ..clear()
         ..addAll(progress.yearOverrides);
       themeMode = progress.settings['theme'] == 'light' ? ThemeMode.light : ThemeMode.dark;
+      // jours manqués : gels de série consommés au démarrage
+      if (progress.game.refresh(clock()) > 0) await _save();
       ready = true;
       if (checkUpdates) unawaited(_autoCheck());
     } catch (e, st) {
@@ -166,8 +173,72 @@ class AppState extends ChangeNotifier {
     await _save();
   }
 
-  Future<void> recordAttempt(Exercise ex, int seed, bool correct) async {
-    progress.recordAttempt(ex, seed, correct);
+  /// Exercice libre : progression, erreurs à retravailler, 1 XP par bonne réponse.
+  Future<void> recordAttempt(Exercise ex, int seed, bool correct, {List<String> wrong = const [], int rightCount = 0}) async {
+    final now = clock();
+    progress.recordAttempt(ex, seed, correct, now: now);
+    for (final q in wrong) {
+      game.addMistake(ex.id, q, seed, now);
+    }
+    if (rightCount > 0) game.addXp(rightCount, now);
+    await _save();
+  }
+
+  // ---------- Système façon Duolingo ----------
+
+  GameState get game => progress.game;
+
+  int get hearts => game.currentHearts(clock());
+
+  /// Plus de vies : les leçons du chemin attendent (l'entraînement reste ouvert).
+  bool get outOfHearts => game.heartsEnabled && hearts <= 0;
+
+  int get streak => game.currentStreak(clock());
+
+  LearningPath path(String subject) => LearningPath.build(library, parcours, year, subject);
+
+  int _seed(String salt) => clock().millisecondsSinceEpoch % 100000 + game.lessonsDone * 7919 + salt.hashCode.abs() % 997;
+
+  LessonPlan lessonFor(Notion n) => buildLesson(library, n, (game.levelOf(n.id) + 1).clamp(1, GameRules.maxLevel), _seed(n.id));
+
+  LessonPlan practicePlan() => buildPractice(library, game, progress, _seed('practice'));
+
+  LessonPlan checkpointPlan(PathUnit u) => buildCheckpoint(library, u, _seed(u.key));
+
+  /// Réponse dans une leçon : verdict, progression, vie perdue, erreurs mémorisées.
+  Verdict answerLesson(LessonSession s, String input) {
+    final it = s.current;
+    final v = s.answer(input);
+    if (v.invalid) return v;
+    final now = clock();
+    progress.recordAttempt(it.inst.exercise, it.inst.seed, v.correct, now: now);
+    if (!v.correct) {
+      game.addMistake(it.inst.exercise.id, it.question.id, it.inst.seed, now);
+      if (s.plan.kind == LessonKind.lesson) game.loseHeart(now);
+    } else if (s.plan.kind == LessonKind.practice || it.retry) {
+      game.fixMistake(it.inst.exercise.id, it.question.id);
+    }
+    unawaited(_save());
+    return v;
+  }
+
+  /// Fin de leçon : XP, série, niveau, succès.
+  Future<LessonResult> finishLesson(LessonSession s) async {
+    final subject = s.plan.notionId == null ? null : library.byId[s.plan.notionId!]?.subject;
+    final r = completeLesson(game, s, clock(),
+        path: subject == null ? null : path(subject), bestExam: math.max(examBest(ExamKind.maths) ?? 0.0, examBest(ExamKind.sciences) ?? 0.0));
+    await _save();
+    return r;
+  }
+
+  Future<void> setDailyGoal(DailyGoal g) async {
+    game.dailyGoalXp = g.xp;
+    await _save();
+  }
+
+  Future<void> setHeartsEnabled(bool on) async {
+    game.heartsEnabled = on;
+    if (on) game.hearts = GameRules.maxHearts;
     await _save();
   }
 
@@ -178,6 +249,10 @@ class AppState extends ChangeNotifier {
     progress.settings['$k.last'] = '$mark';
     progress.settings['$k.best'] = '${best == null || mark > best ? mark : best}';
     progress.settings['$k.count'] = '${examCount(kind) + 1}';
+    final now = clock();
+    game.addXp(mark.round(), now);
+    game.markActive(now);
+    game.checkAchievements(now, bestExam: mark);
     await _save();
   }
 
@@ -195,10 +270,14 @@ class AppState extends ChangeNotifier {
     final keep = Map<String, int>.from(progress.yearOverrides);
     final settings = Map<String, String>.from(progress.settings)..removeWhere((k, _) => k.startsWith('exam.'));
     final y = progress.year;
+    final goal = game.dailyGoalXp, heartsOn = game.heartsEnabled;
     progress = ProgressState()
       ..year = y
       ..yearOverrides.addAll(keep)
       ..settings.addAll(settings);
+    progress.game
+      ..dailyGoalXp = goal
+      ..heartsEnabled = heartsOn;
     await _save();
   }
 

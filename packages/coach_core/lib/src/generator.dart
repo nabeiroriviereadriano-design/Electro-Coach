@@ -168,10 +168,13 @@ bool hasTemplate(String text) => _tpl.hasMatch(text) || text.contains('[[') || t
 
 /// Résultat de la correction d'une réponse.
 class Verdict {
-  Verdict(this.correct, this.message, {this.value, this.hint});
+  Verdict(this.correct, this.message, {this.value, this.hint, this.invalid = false});
   final bool correct;
   final String message;
   final Complex? value;
+
+  /// Saisie impossible à lire (vide, mal formée) : ce n'est pas une erreur de fond.
+  final bool invalid;
 
   /// Piste sur l'origine probable de l'erreur (facteur 1000, √2, signe…).
   final String? hint;
@@ -317,7 +320,7 @@ String _texOf(Complex v) {
 /// Corrige la saisie d'un étudiant pour une question.
 Verdict check(Question q, Complex expected, String input) {
   final raw = input.trim();
-  if (raw.isEmpty) return Verdict(false, 'Réponse vide.');
+  if (raw.isEmpty) return Verdict(false, 'Réponse vide.', invalid: true);
   if (q.kind == 'choice') {
     final i = int.tryParse(raw);
     final ok = i != null && i == expected.re.round();
@@ -327,7 +330,7 @@ Verdict check(Question q, Complex expected, String input) {
     final digits = raw.replaceAll(RegExp(r'[\s\u202f\u00a0]'), '').replaceFirst(RegExp(r'^0[xXbB]'), '').replaceFirst(RegExp(r'[hH₂]$'), '');
     final v = int.tryParse(digits, radix: q.base);
     if (v == null) {
-      return Verdict(false, q.base == 2 ? 'Écris uniquement des 0 et des 1.' : 'Écris un nombre hexadécimal (chiffres 0–9 et lettres A–F).');
+      return Verdict(false, q.base == 2 ? 'Écris uniquement des 0 et des 1.' : 'Écris un nombre hexadécimal (chiffres 0–9 et lettres A–F).', invalid: true);
     }
     final ok = v == expected.re.round();
     return Verdict(ok, ok ? 'Bonne réponse.' : 'Ce n\'est pas la valeur attendue.', value: Complex(v.toDouble()));
@@ -352,10 +355,10 @@ Verdict check(Question q, Complex expected, String input) {
         retry = null;
       }
     }
-    if (retry == null) return Verdict(false, 'Saisie illisible : ${e.message}.');
+    if (retry == null) return Verdict(false, 'Saisie illisible : ${e.message}.', invalid: true);
     v = retry;
   }
-  if (!v.isFinite) return Verdict(false, 'Saisie illisible.');
+  if (!v.isFinite) return Verdict(false, 'Saisie illisible.', invalid: true);
   v = v.scale(split.factor);
   final tol = q.tolerance;
   bool close(Complex a, Complex b) {

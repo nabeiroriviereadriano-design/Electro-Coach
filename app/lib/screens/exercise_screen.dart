@@ -75,7 +75,8 @@ class _ExerciseScreenState extends State<ExerciseScreen> {
     setState(() => verdicts = v);
     if (!recorded) {
       recorded = true;
-      AppScope.of(context).recordAttempt(widget.exercise, i.seed, v.values.every((x) => x.correct));
+      AppScope.of(context).recordAttempt(widget.exercise, i.seed, v.values.every((x) => x.correct),
+          wrong: [for (final e in v.entries) if (!e.value.correct) e.key], rightCount: v.values.where((x) => x.correct).length);
     }
   }
 

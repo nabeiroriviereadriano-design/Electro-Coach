@@ -23,6 +23,25 @@ class SettingsScreen extends StatelessWidget {
           showSelectedIcon: false,
           onSelectionChanged: (v) => s.setYear(v.first),
         ),
+        const SectionLabel('Objectif du jour'),
+        for (final goal in DailyGoal.values)
+          ListTile(
+            key: Key('goal-${goal.xp}'),
+            contentPadding: EdgeInsets.zero,
+            onTap: () => s.setDailyGoal(goal),
+            leading: Icon(s.game.dailyGoalXp == goal.xp ? Icons.radio_button_checked : Icons.radio_button_off,
+                color: s.game.dailyGoalXp == goal.xp ? NColors.red : n.mid),
+            title: Text('${goal.label} · ${goal.xp} XP'),
+            subtitle: Text(goal.hint, style: TextStyle(color: n.mid, fontSize: 12.5)),
+          ),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: const Text('Vies dans les leçons'),
+          subtitle: Text('5 vies, une perdue par erreur dans une leçon du chemin, une regagnée toutes les 30 min ou par un entraînement. '
+              'Les exercices libres et l\'examen blanc ne sont jamais limités.', style: TextStyle(color: n.mid, fontSize: 12.5)),
+          value: s.game.heartsEnabled,
+          onChanged: s.setHeartsEnabled,
+        ),
         const SectionLabel('Apparence'),
         SegmentedButton<ThemeMode>(
           segments: const [

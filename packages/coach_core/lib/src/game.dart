@@ -87,6 +87,8 @@ const achievements = <Achievement>[
 
 /// État de jeu façon Duolingo : XP, série, vies, niveaux par notion, succès.
 class GameState {
+  GameState();
+
   int totalXp = 0;
 
   /// XP gagnée par jour (AAAA-MM-JJ).

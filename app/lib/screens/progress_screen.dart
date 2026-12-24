@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/game_widgets.dart';
 
 /// Progression de l'étudiant et couverture du programme par l'application.
 class ProgressScreen extends StatelessWidget {
@@ -16,9 +17,57 @@ class ProgressScreen extends StatelessWidget {
     final lib = s.library;
     final year = s.notionsOfYear(s.year);
     final cov = s.coverage;
+    final g = s.game;
+    final now = s.clock();
+    final week = g.weekTotal(now), last = g.previousWeekTotal(now);
     return PageBody(children: [
       const DotTitle('Progression', size: 26),
       const SizedBox(height: 14),
+      Row(children: [
+        _Big(icon: Icons.bolt_rounded, color: GameColors.gold, value: '${g.totalXp}', label: 'XP au total'),
+        const SizedBox(width: 10),
+        _Big(icon: Icons.local_fire_department_rounded, color: GameColors.flame, value: '${g.currentStreak(now)}', label: 'série (record ${g.bestStreak})'),
+      ]),
+      const SizedBox(height: 10),
+      Row(children: [
+        _Big(icon: Icons.school_rounded, color: n.fg, value: '${g.lessonsDone}', label: 'leçons'),
+        const SizedBox(width: 10),
+        _Big(icon: Icons.star_rounded, color: GameColors.gold, value: '${g.perfectLessons}', label: 'leçons parfaites'),
+      ]),
+      const SectionLabel('Cette semaine'),
+      AppCard(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          WeekChart(values: g.week(now), goal: g.dailyGoalXp, today: now),
+          const SizedBox(height: 12),
+          Row(children: [
+            Icon(Icons.flag_rounded, color: week > last ? GameColors.ok : n.mid, size: 20),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                week > last
+                    ? 'Défi de la semaine relevé : $week XP contre $last la semaine dernière.'
+                    : 'Défi de la semaine : dépasse ta semaine dernière ($last XP). Encore ${last - week + 1} XP.',
+                style: TextStyle(fontSize: 13, color: n.mid),
+              ),
+            ),
+          ]),
+        ]),
+      ),
+      SectionLabel('Succès · ${g.unlocked.length} / ${achievements.length}'),
+      for (var i = 0; i < achievements.length; i += 2)
+        Padding(
+          padding: const EdgeInsets.only(bottom: 8),
+          child: Row(children: [
+            Expanded(child: AchievementTile(achievement: achievements[i], unlockedOn: g.unlocked[achievements[i].id])),
+            const SizedBox(width: 8),
+            Expanded(
+              child: i + 1 < achievements.length
+                  ? AchievementTile(achievement: achievements[i + 1], unlockedOn: g.unlocked[achievements[i + 1].id])
+                  : const SizedBox(),
+            ),
+          ]),
+        ),
+      const SectionLabel('Maîtrise'),
       AppCard(
         child: Row(children: [
           ProgressRing(value: s.progress.masteryOf(year, lib), size: 104, caption: 'maîtrise'),
@@ -91,4 +140,29 @@ class ProgressScreen extends StatelessWidget {
       ),
     ]);
   }
+}
+
+class _Big extends StatelessWidget {
+  const _Big({required this.icon, required this.color, required this.value, required this.label});
+  final IconData icon;
+  final Color color;
+  final String value;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => Expanded(
+        child: AppCard(
+          padding: const EdgeInsets.all(14),
+          child: Row(children: [
+            Icon(icon, color: color, size: 30),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(value, style: const TextStyle(fontFamily: kFontDot, fontWeight: FontWeight.w900, fontSize: 24)),
+                Text(label, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: context.nn.mid, fontSize: 12)),
+              ]),
+            ),
+          ]),
+        ),
+      );
 }

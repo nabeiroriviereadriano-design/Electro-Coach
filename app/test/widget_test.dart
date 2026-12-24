@@ -2,6 +2,8 @@ import 'package:coach_core/coach_core.dart';
 import 'package:electro_coach/screens/exam_screen.dart';
 import 'package:electro_coach/screens/exercise_screen.dart';
 import 'package:electro_coach/screens/home_shell.dart';
+import 'package:electro_coach/screens/lesson_screen.dart';
+import 'package:electro_coach/screens/path_screen.dart';
 import 'package:electro_coach/screens/notion_screen.dart';
 import 'package:electro_coach/screens/settings_screen.dart';
 import 'package:electro_coach/state/app_state.dart';
@@ -26,7 +28,9 @@ void main() {
     await t.pumpWidget(wrap(s, const HomeShell()));
     await t.pumpAndSettle();
     expect(find.text('Reprendre mon parcours'), findsOneWidget);
-    expect(find.text('Maths'), findsOneWidget);
+    expect(find.text('Objectif du jour'), findsOneWidget);
+    expect(find.byKey(const Key('streak-chip')), findsWidgets);
+    expect(find.text('Maths'), findsWidgets);
     expect(find.textContaining('Sciences'), findsWidgets);
   });
 
@@ -55,7 +59,133 @@ void main() {
     await t.tap(find.text('2e année').first);
     await t.pumpAndSettle();
     expect(s.year, 2);
-    expect(find.text('Séries de Fourier'), findsOneWidget);
+    final first = s.path('Mathématiques').notions.first;
+    expect(find.byKey(Key('node-${first.id}')), findsOneWidget);
+    expect(find.text('COMMENCER'), findsOneWidget);
+    await t.tap(find.descendant(of: find.byType(PathScreen), matching: find.text('Sciences')));
+    await t.pumpAndSettle();
+    expect(find.byKey(Key('node-${s.path('Sciences appliquées').notions.first.id}')), findsOneWidget);
+  });
+
+  /// Répond à la question en cours de la leçon, juste ou faux.
+  Future<bool> answerCurrent(WidgetTester t, {required bool right}) async {
+    final st = t.state(find.byType(LessonScreen)) as dynamic;
+    final LessonItem it = st.session.current;
+    final q = it.question;
+    final v = it.inst.expected[q.id]!;
+    if (q.kind == 'choice') {
+      final c = right ? v.re.round() : (v.re.round() + 1) % q.choices.length;
+      await reveal(t, find.byKey(Key('choice-$c')));
+      await t.tap(find.byKey(Key('choice-$c')));
+    } else {
+      await reveal(t, find.byKey(const Key('lesson-input')));
+      await t.enterText(find.byKey(const Key('lesson-input')), right ? formatExpected(q, v) : '123456789');
+    }
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('lesson-check')));
+    await t.pumpAndSettle();
+    final ok = find.byKey(const Key('feedback-ok')).evaluate().isNotEmpty;
+    await t.tap(find.byKey(const Key('lesson-continue')));
+    await t.pumpAndSettle();
+    return ok;
+  }
+
+  testWidgets('leçon depuis le chemin : erreur reprise en fin de leçon, bilan, niveau 1', (t) async {
+    await phone(t);
+    await t.pumpWidget(wrap(s, const HomeShell()));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Parcours').last);
+    await t.pumpAndSettle();
+    final n = s.path('Mathématiques').notions.first;
+    await t.tap(find.byKey(Key('node-${n.id}')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('start-lesson')));
+    await t.pumpAndSettle();
+    expect(find.byType(LessonScreen), findsOneWidget);
+
+    expect(await answerCurrent(t, right: false), isFalse);
+    expect(s.hearts, 4, reason: 'une vie perdue');
+    expect(s.game.mistakes, isNotEmpty);
+    var steps = 1;
+    while (find.byType(LessonScreen).evaluate().isNotEmpty) {
+      expect(await answerCurrent(t, right: true), isTrue, reason: 'étape $steps');
+      steps++;
+      expect(steps, lessThan(12));
+    }
+    expect(steps, 7, reason: '6 questions + la question ratée reprise');
+    expect(t.takeException(), isNull);
+    expect(find.byKey(const Key('result-title')), findsOneWidget);
+    expect(find.text('Leçon terminée !'), findsOneWidget);
+    expect(s.game.levelOf(n.id), 1);
+    expect(s.game.lessonsDone, 1);
+    expect(s.game.totalXp, greaterThanOrEqualTo(GameRules.lessonXp + 5));
+    expect(s.game.currentStreak(DateTime.now()), 1);
+    expect(s.game.unlocked.containsKey('premiere_lecon'), isTrue);
+    expect(s.game.mistakes, isEmpty, reason: 'erreur corrigée à la reprise');
+
+    await t.tap(find.byKey(const Key('result-continue')));
+    await t.pumpAndSettle();
+    expect(find.byType(LessonResultScreen), findsNothing);
+    expect(find.text('COMMENCER'), findsOneWidget, reason: 'nœud suivant proposé');
+    expect(s.path('Mathématiques').current(s.game)!.id, isNot(n.id));
+  });
+
+  testWidgets('leçon parfaite : bilan et confettis', (t) async {
+    await phone(t);
+    final plan = s.lessonFor(s.path('Sciences appliquées').notions.first);
+    await t.pumpWidget(wrap(s, Builder(builder: (c) => Scaffold(body: Center(child: FilledButton(
+        onPressed: () => Navigator.of(c).push(MaterialPageRoute(builder: (_) => LessonScreen(plan: plan))), child: const Text('go')))))));
+    await t.tap(find.text('go'));
+    await t.pumpAndSettle();
+    while (find.byType(LessonScreen).evaluate().isNotEmpty) {
+      expect(await answerCurrent(t, right: true), isTrue);
+    }
+    expect(find.text('Leçon parfaite !'), findsOneWidget);
+    expect(s.game.perfectLessons, 1);
+    expect(s.hearts, 5);
+  });
+
+  testWidgets('leçon : saisie illisible signalée sans perte de vie', (t) async {
+    await phone(t);
+    final plan = buildLesson(s.library, s.library.byId['S-EL-14']!, 1, 3);
+    await t.pumpWidget(wrap(s, LessonScreen(plan: plan)));
+    await t.pumpAndSettle();
+    await t.enterText(find.byKey(const Key('lesson-input')), '3 ++* (');
+    await t.tap(find.byKey(const Key('lesson-check')));
+    await t.pump();
+    expect(find.textContaining('Saisie illisible'), findsOneWidget);
+    expect(find.byKey(const Key('feedback-ko')), findsNothing);
+    expect(s.hearts, 5);
+  });
+
+  testWidgets('plus de vies : la leçon ne démarre pas, entraînement proposé', (t) async {
+    await phone(t);
+    s.game.hearts = 0;
+    s.game.heartsAt = DateTime.now();
+    await t.pumpWidget(wrap(s, const HomeShell()));
+    await t.pumpAndSettle();
+    await t.tap(find.text('Parcours').last);
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(Key('node-${s.path('Mathématiques').notions.first.id}')));
+    await t.pumpAndSettle();
+    await t.tap(find.byKey(const Key('start-lesson')));
+    await t.pumpAndSettle();
+    expect(find.text('Plus de vies'), findsOneWidget);
+    expect(find.byType(LessonScreen), findsNothing);
+  });
+
+  testWidgets('réglages : objectif du jour et vies', (t) async {
+    await phone(t);
+    await t.pumpWidget(wrap(s, const SettingsScreen()));
+    await t.pumpAndSettle();
+    await reveal(t, find.byKey(const Key('goal-30')));
+    await t.tap(find.byKey(const Key('goal-30')));
+    await t.pumpAndSettle();
+    expect(s.game.dailyGoalXp, 30);
+    await reveal(t, find.text('Vies dans les leçons'));
+    await t.tap(find.text('Vies dans les leçons'));
+    await t.pumpAndSettle();
+    expect(s.game.heartsEnabled, isFalse);
   });
 
   testWidgets('cours : tableau, schéma et courbe se dessinent', (t) async {

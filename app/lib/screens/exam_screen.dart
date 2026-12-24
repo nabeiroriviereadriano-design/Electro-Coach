@@ -172,7 +172,8 @@ class _ExamRunScreenState extends State<ExamRunScreen> {
     });
     final s = AppScope.of(context);
     for (final p in d.parts) {
-      s.recordAttempt(p.exercise, p.seed, v[p.exercise.id]!.values.every((x) => x.correct));
+      s.recordAttempt(p.exercise, p.seed, v[p.exercise.id]!.values.every((x) => x.correct),
+          wrong: [for (final e in v[p.exercise.id]!.entries) if (!e.value.correct) e.key]);
     }
     s.recordExam(widget.kind, sc.on20);
   }

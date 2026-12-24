@@ -4,6 +4,7 @@ import 'package:coach_core/coach_core.dart';
 import 'package:electro_coach/screens/exam_screen.dart';
 import 'package:electro_coach/screens/exercise_screen.dart';
 import 'package:electro_coach/screens/home_shell.dart';
+import 'package:electro_coach/screens/lesson_screen.dart';
 import 'package:electro_coach/screens/notion_screen.dart';
 import 'package:electro_coach/screens/settings_screen.dart';
 import 'package:electro_coach/state/app_state.dart';
@@ -37,6 +38,27 @@ void main() {
     s.progress.recordAttempt(ex, 1, true);
     s.progress.recordAttempt(ex, 2, true);
     s.progress.recordAttempt(s.library.exercise('X-NC-04-a')!, 1, true);
+    // et un peu de jeu : série, XP de la semaine, notions validées, succès
+    final now = DateTime.now();
+    final g = s.game;
+    for (var i = 4; i >= 1; i--) {
+      final day = now.subtract(Duration(days: i));
+      g.addXp([22, 15, 31, 18][i - 1], day);
+      g.markActive(day);
+    }
+    g.addXp(12, now);
+    g.markActive(now);
+    g.bestStreak = 9;
+    g.lessonsDone = 11;
+    g.perfectLessons = 4;
+    final ns = s.path('Mathématiques').notions;
+    for (var i = 0; i < 4; i++) {
+      for (var k = 0; k < 4 - i; k++) {
+        g.levelUp(ns[i].id);
+      }
+    }
+    g.loseHeart(now);
+    g.checkAchievements(now);
   });
 
   testWidgets('01-accueil', (t) => shot(t, '01-accueil', phone, const HomeShell(), s));
@@ -66,6 +88,32 @@ void main() {
         await t.tap(find.text('Progression').last);
       }));
   testWidgets('08-reglages', (t) => shot(t, '08-reglages', phone, const SettingsScreen(), s));
+  testWidgets('14-lecon', (t) {
+    final plan = buildLesson(s.library, s.library.byId['S-EL-10']!, 2, 4);
+    return shot(t, '14-lecon', phone, LessonScreen(plan: plan), s);
+  });
+  testWidgets('15-lecon-erreur', (t) {
+    final plan = buildLesson(s.library, s.library.byId['S-EL-14']!, 1, 3);
+    return shot(t, '15-lecon-erreur', phone, LessonScreen(plan: plan), s, before: (t) async {
+      await t.enterText(find.byKey(const Key('lesson-input')), '0,0012');
+      await t.tap(find.byKey(const Key('lesson-check')));
+      await t.pumpAndSettle();
+      final more = find.text('Voir le calcul détaillé');
+      if (more.evaluate().isNotEmpty) await t.tap(more);
+    });
+  });
+  testWidgets('16-bilan', (t) {
+    final plan = buildLesson(s.library, s.library.byId['M-NC-01']!, 1, 2);
+    final session = LessonSession(plan, startedAt: DateTime.now().subtract(const Duration(minutes: 3, seconds: 12)));
+    while (!session.finished) {
+      final it = session.current;
+      final v = it.inst.expected[it.question.id]!;
+      session.answer(it.question.kind == 'choice' ? '${v.re.round()}' : formatExpected(it.question, v));
+      session.next();
+    }
+    final r = completeLesson(s.game, session, DateTime.now(), path: s.path('Mathématiques'));
+    return shot(t, '16-bilan', phone, LessonResultScreen(result: r, session: session, endedAt: DateTime.now()), s);
+  });
   testWidgets('09-windows-cours', (t) => shot(t, '09-windows-cours', desktop, NotionScreen(notion: s.library.byId['S-EL-10']!), s));
   testWidgets('10-accueil-clair', (t) => shot(t, '10-accueil-clair', phone, const HomeShell(), s, b: Brightness.light));
   testWidgets('11-examen-blanc', (t) => shot(t, '11-examen-blanc', phone, const ExamHomeScreen(), s));

@@ -242,6 +242,7 @@ class LessonSession {
   Verdict answer(String input) {
     final it = current;
     final v = check(it.question, it.inst.expected[it.question.id]!, input);
+    if (v.invalid) return v; // saisie mal formée : on laisse corriger sans pénalité
     last = v;
     if (v.correct) {
       combo++;

@@ -159,6 +159,22 @@ void main() {
       expect(s.xp, GameRules.lessonXp + 5);
       expect(s.progress, 1);
     });
+    test('saisie illisible : ni erreur ni vie perdue', () {
+      final plan = buildLesson(lib, lib.byId['S-EL-14']!, 1, 3);
+      final s = LessonSession(plan);
+      while (s.current.question.kind == 'choice') {
+        s.answer(_answer(s.current));
+        s.next();
+      }
+      final before = s.pos;
+      final v = s.answer('3 ++* (');
+      expect(v.invalid, isTrue);
+      expect(s.answered, isFalse);
+      expect(s.errors, 0);
+      expect(s.pos, before);
+      expect(s.answer('').invalid, isTrue);
+      expect(s.answer(_answer(s.current)).correct, isTrue);
+    });
     test('leçon parfaite et test de passage', () {
       final s = LessonSession(buildLesson(lib, lib.byId['M-CN-01']!, 1, 2));
       while (!s.finished) {

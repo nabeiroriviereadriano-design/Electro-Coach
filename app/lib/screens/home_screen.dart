@@ -4,9 +4,10 @@ import 'package:flutter/material.dart';
 import '../state/app_state.dart';
 import '../theme.dart';
 import '../widgets/common.dart';
+import '../widgets/game_widgets.dart';
 import '../widgets/update_banner.dart';
 import 'exam_screen.dart';
-import 'notion_screen.dart';
+import 'path_screen.dart';
 import 'settings_screen.dart';
 import 'subjects_screen.dart';
 
@@ -21,8 +22,18 @@ class HomeScreen extends StatelessWidget {
     final lib = s.library;
     final yearNotions = s.notionsOfYear(s.year);
     final mastery = s.progress.masteryOf(yearNotions, lib);
-    final next = s.progress.nextNotion(lib, s.parcours);
     final solved = s.progress.solvedCount();
+    final g = s.game;
+    final now = s.clock();
+    // notion à travailler : matière de la dernière notion vue, sinon l'autre
+    final lastSubject = s.progress.lastNotion == null ? null : lib.byId[s.progress.lastNotion!]?.subject;
+    final order = [if (lastSubject != null) lastSubject, ...Library.subjects.where((x) => x != lastSubject)];
+    Notion? found;
+    for (final subject in order) {
+      found = s.path(subject).current(g);
+      if (found != null) break;
+    }
+    final next = found;
     return PageBody(children: [
       Row(children: [
         const DotTitle('Accueil', size: 26),
@@ -35,8 +46,31 @@ class HomeScreen extends StatelessWidget {
           onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SettingsScreen())),
         ),
       ]),
-      const SizedBox(height: 14),
+      const SizedBox(height: 4),
+      const GameStatusBar(),
+      const SizedBox(height: 10),
       UpdateBanner(updater: s.updater),
+      AppCard(
+        child: Row(children: [
+          DailyGoalRing(xp: g.todayXp(now), goal: g.dailyGoalXp),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(g.goalReached(now) ? 'Objectif du jour atteint' : 'Objectif du jour', style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15.5)),
+              const SizedBox(height: 2),
+              Text('${g.todayXp(now)} / ${g.dailyGoalXp} XP · ${DailyGoal.byXp(g.dailyGoalXp).label}', style: TextStyle(color: n.mid, fontSize: 13)),
+              const SizedBox(height: 6),
+              Text(
+                g.activeToday(now)
+                    ? 'Série de ${g.currentStreak(now)} jour(s) assurée aujourd\'hui.'
+                    : (g.currentStreak(now) > 0 ? 'Une leçon aujourd\'hui pour garder ta série de ${g.currentStreak(now)} jour(s).' : 'Une leçon par jour lance ta série.'),
+                style: TextStyle(color: g.activeToday(now) ? GameColors.flame : n.mid, fontSize: 12.5),
+              ),
+            ]),
+          ),
+        ]),
+      ),
+      const SizedBox(height: 12),
       AppCard(
         child: Row(children: [
           ProgressRing(value: mastery, size: 112, caption: s.year == 1 ? 'maîtrise\n1re année' : 'maîtrise\n2e année'),
@@ -55,7 +89,7 @@ class HomeScreen extends StatelessWidget {
       if (next != null)
         AppCard(
           highlight: true,
-          onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => NotionScreen(notion: next))),
+          onTap: () => startLesson(context, s.lessonFor(next), title: next.title),
           child: Row(children: [
             Container(
               width: 44,
@@ -70,11 +104,32 @@ class HomeScreen extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text(next.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: n.mid, fontSize: 13)),
                 const SizedBox(height: 8),
-                ThinBar(value: s.progress.mastery(next.id)),
+                Row(children: [
+                  LevelDots(level: g.levelOf(next.id), size: 8),
+                  const SizedBox(width: 6),
+                  Text(g.levelOf(next.id) == 0 ? 'Leçon de niveau 1' : 'Leçon de niveau ${g.levelOf(next.id) + 1}',
+                      style: TextStyle(color: n.mid, fontSize: 12)),
+                ]),
               ]),
             ),
           ]),
         ),
+      const SizedBox(height: 12),
+      AppCard(
+        onTap: () => startLesson(context, s.practicePlan(), title: 'Entraînement'),
+        child: Row(children: [
+          const Icon(Icons.fitness_center_rounded, size: 26),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const Text('Entraînement', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 15.5)),
+              Text(g.mistakes.isEmpty ? 'Révise tes notions fragiles' : '${g.mistakes.length} erreur(s) à retravailler',
+                  style: TextStyle(color: n.mid, fontSize: 13)),
+            ]),
+          ),
+          Icon(Icons.chevron_right, color: n.mid),
+        ]),
+      ),
       const SectionLabel('Matières'),
       Row(children: [
         for (final subject in Library.subjects) ...[

@@ -1,0 +1,3480 @@
+{
+ "id": "sciences-complements-2",
+ "courses": [],
+ "examples": [],
+ "exercises": [
+  {
+   "id": "X-SE-01-c",
+   "notions": [
+    "S-SE-01"
+   ],
+   "title": "Part des renouvelables",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "nu": {
+     "unit": "",
+     "values": [
+      320,
+      360,
+      380
+     ]
+    },
+    "hy": {
+     "unit": "",
+     "values": [
+      50,
+      60,
+      70
+     ]
+    },
+    "eo": {
+     "unit": "",
+     "values": [
+      35,
+      40,
+      50
+     ]
+    },
+    "so": {
+     "unit": "",
+     "values": [
+      15,
+      20,
+      25
+     ]
+    },
+    "fo": {
+     "unit": "",
+     "values": [
+      30,
+      40,
+      55
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "table",
+     "rows": [
+      [
+       "Source",
+       "Nucléaire",
+       "Hydraulique",
+       "Éolien",
+       "Solaire",
+       "Fossile"
+      ],
+      [
+       "Production (TWh)",
+       "[[nu]]",
+       "[[hy]]",
+       "[[eo]]",
+       "[[so]]",
+       "[[fo]]"
+      ]
+     ]
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Part des sources renouvelables (%) ?",
+     "answer": "100*(hy + eo + so)/(nu + hy + eo + so + fo)",
+     "unit": "%",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "L'énergie nucléaire est une source :",
+     "choices": [
+      "non renouvelable, non fossile",
+      "renouvelable",
+      "fossile"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Renouvelables : hydraulique, éolien, solaire.",
+   "method": "Part = production renouvelable / production totale.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Renouvelables : [[=hy+eo+so]] TWh sur [[=nu+hy+eo+so+fo]] TWh, soit [[=100*(hy+eo+so)/(nu+hy+eo+so+fo):3]] %."
+    }
+   ]
+  },
+  {
+   "id": "X-SE-01-d",
+   "notions": [
+    "S-SE-01"
+   ],
+   "title": "Énergie primaire d'une centrale thermique",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "Ee": {
+     "unit": "",
+     "values": [
+      1,
+      5,
+      8
+     ]
+    },
+    "eta": {
+     "unit": "",
+     "values": [
+      33,
+      38,
+      45
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une centrale thermique de rendement [[eta]] % produit [[Ee]] TWh d'électricité."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Énergie primaire consommée (TWh) ?",
+     "answer": "Ee/(eta/100)",
+     "unit": "TWh",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Énergie dissipée en chaleur (TWh) ?",
+     "answer": "Ee/(eta/100) - Ee",
+     "unit": "TWh",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Énergie primaire = énergie électrique / rendement.",
+   "method": "Le reste est évacué (condenseur, fumées).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$E_p = [[Ee]]/[[=eta/100]] \\approx$ [[=Ee/(eta/100):3|TWh]] ; pertes ≈ [[=Ee/(eta/100)-Ee:3]] TWh."
+    }
+   ]
+  },
+  {
+   "id": "X-SE-01-e",
+   "notions": [
+    "S-SE-01"
+   ],
+   "title": "Champ photovoltaïque",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "S": {
+     "unit": "",
+     "values": [
+      20,
+      50,
+      120
+     ]
+    },
+    "eta": {
+     "unit": "",
+     "values": [
+      18,
+      20,
+      22
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un champ de panneaux de [[S]] m² (rendement [[eta]] %) reçoit un éclairement de 1000 W/m²."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Puissance électrique produite (kW) ?",
+     "answer": "S*1000*eta/100/1000",
+     "unit": "kW",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Forme d'énergie primaire exploitée :",
+     "choices": [
+      "le rayonnement solaire",
+      "l'énergie chimique",
+      "l'énergie nucléaire"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "P = E × S × η.",
+   "method": "Éclairement × surface × rendement.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P = 1000 \\times [[S]] \\times [[=eta/100]] =$ [[=S*eta/100:3|kW]]."
+    }
+   ]
+  },
+  {
+   "id": "X-SE-02-c",
+   "notions": [
+    "S-SE-02"
+   ],
+   "title": "Facteur de charge d'une éolienne",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "Pn": {
+     "unit": "",
+     "values": [
+      2,
+      3,
+      4.2
+     ]
+    },
+    "Ea": {
+     "unit": "",
+     "values": [
+      4.5,
+      6,
+      9
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une éolienne de [[Pn]] MW a produit [[Ea]] GWh en un an."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Facteur de charge (%) ?",
+     "answer": "100*Ea*1000/(Pn*8760)",
+     "unit": "%",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Fc = énergie produite / (puissance nominale × 8760 h).",
+   "method": "Attention aux unités : GWh → MWh.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$F_c = \\dfrac{[[=Ea*1000]]}{[[Pn]] \\times 8760} \\approx$ [[=100*Ea*1000/(Pn*8760):3]] %."
+    }
+   ]
+  },
+  {
+   "id": "X-SE-02-d",
+   "notions": [
+    "S-SE-02"
+   ],
+   "title": "Production à partir du facteur de charge",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "Pn": {
+     "unit": "",
+     "values": [
+      100,
+      250,
+      500
+     ]
+    },
+    "fc": {
+     "unit": "",
+     "values": [
+      13,
+      15,
+      18
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une centrale solaire de [[Pn]] MW a un facteur de charge de [[fc]] %."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Production annuelle (GWh) ?",
+     "answer": "Pn*8760*fc/100/1000",
+     "unit": "GWh",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "E = Pn × 8760 × Fc.",
+   "method": "Puis MWh → GWh.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$E = [[Pn]] \\times 8760 \\times [[=fc/100]] \\approx$ [[=Pn*8760*fc/100/1000:3|GWh]]."
+    }
+   ]
+  },
+  {
+   "id": "X-SE-02-e",
+   "notions": [
+    "S-SE-02"
+   ],
+   "title": "Comparer deux moyens de production",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "Pr": {
+     "unit": "",
+     "values": [
+      900,
+      1300
+     ]
+    },
+    "fn": {
+     "unit": "",
+     "values": [
+      70,
+      75
+     ]
+    },
+    "Pe": {
+     "unit": "",
+     "values": [
+      3,
+      5
+     ]
+    },
+    "fe": {
+     "unit": "",
+     "values": [
+      23,
+      25,
+      35
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un réacteur de [[Pr]] MW (facteur de charge [[fn]] %) est comparé à des éoliennes de [[Pe]] MW (facteur de charge [[fe]] %)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Nombre d'éoliennes produisant la même énergie annuelle ?",
+     "answer": "Pr*fn/(Pe*fe)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Comparer Pn × Fc.",
+   "method": "N = (P_r F_r)/(P_e F_e).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$N = \\dfrac{[[Pr]] \\times [[fn]]}{[[Pe]] \\times [[fe]]} \\approx$ [[=Pr*fn/(Pe*fe):3]] éoliennes."
+    }
+   ]
+  },
+  {
+   "id": "X-SE-03-c",
+   "notions": [
+    "S-SE-03"
+   ],
+   "title": "Part d'une filière",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "tot": {
+     "unit": "",
+     "values": [
+      450,
+      480,
+      520
+     ]
+    },
+    "nu": {
+     "unit": "",
+     "values": [
+      280,
+      320,
+      360
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une année, la production d'électricité d'un pays est de [[tot]] TWh dont [[nu]] TWh d'origine nucléaire."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Part du nucléaire (%) ?",
+     "answer": "100*nu/tot",
+     "unit": "%",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Part = filière / total.",
+   "method": "Exprimer en pourcentage.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "[[=100*nu/tot:3]] %."
+    }
+   ]
+  },
+  {
+   "id": "X-SE-03-d",
+   "notions": [
+    "S-SE-03"
+   ],
+   "title": "Évolution d'une production",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      25,
+      35,
+      40
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      38,
+      47,
+      51
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "La production éolienne passe de [[a]] TWh à [[b]] TWh en cinq ans."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Taux d'évolution (%) ?",
+     "answer": "100*(b - a)/a",
+     "unit": "%",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Taux annuel moyen (%) ?",
+     "answer": "100*((b/a)^(1/5) - 1)",
+     "unit": "%",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Taux moyen : (b/a)^(1/n) − 1.",
+   "method": "Coefficient multiplicateur global puis moyen.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Évolution : [[=100*(b-a)/a:3]] % ; taux annuel moyen ≈ [[=100*((b/a)^(1/5)-1):3]] %."
+    }
+   ]
+  },
+  {
+   "id": "X-SE-03-e",
+   "notions": [
+    "S-SE-03"
+   ],
+   "title": "Consommation par habitant",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "C": {
+     "unit": "",
+     "values": [
+      440,
+      470,
+      500
+     ]
+    },
+    "N": {
+     "unit": "",
+     "values": [
+      65,
+      68
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un pays de [[N]] millions d'habitants consomme [[C]] TWh d'électricité par an."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Consommation par habitant (MWh) ?",
+     "answer": "C*1e6/(N*1e6)",
+     "unit": "MWh",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "1 TWh = 10⁶ MWh.",
+   "method": "Diviser la consommation par la population.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$[[C]] \\times 10^6 / ([[N]] \\times 10^6) \\approx$ [[=C/N:3]] MWh par habitant."
+    }
+   ]
+  },
+  {
+   "id": "X-TF-01-c",
+   "notions": [
+    "S-TR-01"
+   ],
+   "title": "Bilan d'énergie d'un système",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "W": {
+     "unit": "",
+     "values": [
+      800,
+      1500,
+      3000
+     ]
+    },
+    "Q": {
+     "unit": "",
+     "values": [
+      -600,
+      -200,
+      500
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un système reçoit un travail électrique $W = [[W]]$ J et échange $Q = [[Q]]$ J de chaleur (positif s'il est reçu)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Variation d'énergie du système (J) ?",
+     "answer": "W + Q",
+     "unit": "J",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Si $Q < 0$, le système :",
+     "choices": [
+      "cède de la chaleur au milieu extérieur",
+      "reçoit de la chaleur",
+      "ne change pas d'énergie"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Conservation : ΔE = W + Q.",
+   "method": "Convention : reçu > 0.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\Delta E = [[W]] + ([[Q]]) = [[=W+Q]]$ J."
+    }
+   ]
+  },
+  {
+   "id": "X-TF-01-d",
+   "notions": [
+    "S-TR-01"
+   ],
+   "title": "Chute libre et conservation",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "h": {
+     "unit": "",
+     "values": [
+      2,
+      5,
+      12,
+      20
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un objet tombe sans frottement d'une hauteur de [[h]] m sans vitesse initiale ($g = 9{,}81$ N/kg)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Vitesse à l'arrivée (m/s) ?",
+     "answer": "sqrt(2*9.81*h)",
+     "unit": "m/s",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Ep perdue = Ec gagnée.",
+   "method": "m g h = ½ m v².",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$v = \\sqrt{2 \\times 9{,}81 \\times [[h]]} \\approx$ [[=sqrt(2*9.81*h):3|m/s]]."
+    }
+   ]
+  },
+  {
+   "id": "X-TF-01-e",
+   "notions": [
+    "S-TR-01"
+   ],
+   "title": "Échauffement des freins",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "m": {
+     "unit": "",
+     "values": [
+      1000,
+      1400
+     ]
+    },
+    "v": {
+     "unit": "",
+     "values": [
+      50,
+      90
+     ]
+    },
+    "md": {
+     "unit": "",
+     "values": [
+      8,
+      12
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une voiture de [[m]] kg roulant à [[v]] km/h freine jusqu'à l'arrêt. Toute l'énergie cinétique chauffe [[md]] kg de disques en acier ($c = 460$ J·kg⁻¹·K⁻¹)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Énergie dissipée (kJ) ?",
+     "answer": "0.5*m*(v/3.6)^2/1000",
+     "unit": "kJ",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Élévation de température des disques (°C) ?",
+     "answer": "0.5*m*(v/3.6)^2/(md*460)",
+     "unit": "°C",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Ec → énergie thermique : Ec = m_d c Δθ.",
+   "method": "Δθ = Ec/(m_d c).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$E_c \\approx$ [[=0.5*m*(v/3.6)^2/1000:3|kJ]] ; $\\Delta\\theta \\approx$ [[=0.5*m*(v/3.6)^2/(md*460):3]] °C."
+    }
+   ]
+  },
+  {
+   "id": "X-TF-02-c",
+   "notions": [
+    "S-TR-02"
+   ],
+   "title": "Convection autour d'un radiateur",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "h": {
+     "unit": "",
+     "values": [
+      8,
+      10,
+      12
+     ]
+    },
+    "S": {
+     "unit": "",
+     "values": [
+      1.2,
+      2,
+      3
+     ]
+    },
+    "dt": {
+     "unit": "",
+     "values": [
+      30,
+      40,
+      50
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un radiateur de surface [[S]] m² est à [[dt]] °C au-dessus de l'air ambiant ; coefficient d'échange $h = [[h]]$ W·m⁻²·K⁻¹."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Flux convectif $\\Phi = h S \\Delta\\theta$ (W) ?",
+     "answer": "h*S*dt",
+     "unit": "W",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Ce radiateur chauffe l'air de la pièce surtout par :",
+     "choices": [
+      "convection",
+      "conduction",
+      "rayonnement"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Φ = h S Δθ.",
+   "method": "Transfert entre une paroi et un fluide en mouvement.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\Phi = [[h]] \\times [[S]] \\times [[dt]] =$ [[=h*S*dt:3|W]]."
+    }
+   ]
+  },
+  {
+   "id": "X-TF-02-d",
+   "notions": [
+    "S-TR-02"
+   ],
+   "title": "Identifier le mode de transfert",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "h": {
+     "unit": "",
+     "values": [
+      20,
+      50,
+      100
+     ]
+    },
+    "S": {
+     "unit": "",
+     "values": [
+      0.05,
+      0.1,
+      0.2
+     ]
+    },
+    "dt": {
+     "unit": "",
+     "values": [
+      20,
+      35
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un dissipateur ventilé de surface [[S]] m² est à [[dt]] °C au-dessus de l'air ; $h = [[h]]$ W·m⁻²·K⁻¹."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Le Soleil chauffe la Terre par :",
+     "choices": [
+      "rayonnement",
+      "conduction",
+      "convection"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Flux évacué par le dissipateur (W) ?",
+     "answer": "h*S*dt",
+     "unit": "W",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "La ventilation augmente h (convection forcée).",
+   "method": "Φ = h S Δθ.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\Phi = [[h]] \\times [[S]] \\times [[dt]] =$ [[=h*S*dt:3|W]]."
+    }
+   ]
+  },
+  {
+   "id": "X-TF-02-e",
+   "notions": [
+    "S-TR-02"
+   ],
+   "title": "Conduction dans une plaque",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "lam": {
+     "unit": "",
+     "values": [
+      0.04,
+      0.8,
+      50
+     ]
+    },
+    "S": {
+     "unit": "",
+     "values": [
+      1,
+      2
+     ]
+    },
+    "ep": {
+     "unit": "",
+     "values": [
+      2,
+      5,
+      10
+     ]
+    },
+    "dt": {
+     "unit": "",
+     "values": [
+      10,
+      20
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une plaque de conductivité $\\lambda = [[lam]]$ W·m⁻¹·K⁻¹, de surface [[S]] m² et d'épaisseur [[ep]] cm a ses faces à [[dt]] °C d'écart."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Flux conduit (W) ?",
+     "answer": "lam*S*dt/(ep/100)",
+     "unit": "W",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Dans un solide immobile, la chaleur se propage par :",
+     "choices": [
+      "conduction",
+      "convection",
+      "rayonnement uniquement"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Φ = λ S Δθ / e.",
+   "method": "Épaisseur en m.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\Phi = \\dfrac{[[lam]] \\times [[S]] \\times [[dt]]}{[[=ep/100]]} \\approx$ [[=lam*S*dt/(ep/100):3|W]]."
+    }
+   ]
+  },
+  {
+   "id": "X-TF-03-c",
+   "notions": [
+    "S-TR-03"
+   ],
+   "title": "Résistance thermique d'une paroi",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "lam": {
+     "unit": "",
+     "values": [
+      0.035,
+      0.04
+     ]
+    },
+    "ep": {
+     "unit": "",
+     "values": [
+      10,
+      15,
+      20
+     ]
+    },
+    "S": {
+     "unit": "",
+     "values": [
+      10,
+      25
+     ]
+    },
+    "dt": {
+     "unit": "",
+     "values": [
+      15,
+      20,
+      25
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un isolant ($\\lambda = [[lam]]$ W·m⁻¹·K⁻¹) de [[ep]] cm couvre [[S]] m² ; écart de température [[dt]] °C."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Résistance thermique $R_{th} = \\dfrac{e}{\\lambda S}$ (K/W) ?",
+     "answer": "(ep/100)/(lam*S)",
+     "unit": "K/W",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Flux thermique (W) ?",
+     "answer": "dt*lam*S/(ep/100)",
+     "unit": "W",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Φ = Δθ / R_th.",
+   "method": "Analogie avec la loi d'Ohm.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$R_{th} \\approx$ [[=(ep/100)/(lam*S):3]] K/W ; $\\Phi \\approx$ [[=dt*lam*S/(ep/100):3|W]]."
+    }
+   ]
+  },
+  {
+   "id": "X-TF-03-d",
+   "notions": [
+    "S-TR-03"
+   ],
+   "title": "Paroi à deux couches",
+   "difficulty": 3,
+   "validated": false,
+   "params": {
+    "e1": {
+     "unit": "",
+     "values": [
+      20,
+      30
+     ]
+    },
+    "e2": {
+     "unit": "",
+     "values": [
+      8,
+      10,
+      12
+     ]
+    },
+    "S": {
+     "unit": "",
+     "values": [
+      1
+     ]
+    },
+    "dt": {
+     "unit": "",
+     "values": [
+      20,
+      25
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un mur de 1 m² comporte [[e1]] cm de béton ($\\lambda_1 = 1{,}75$ W·m⁻¹·K⁻¹) et [[e2]] cm de laine minérale ($\\lambda_2 = 0{,}04$). Écart : [[dt]] °C."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Résistance thermique totale (K/W) ?",
+     "answer": "(e1/100)/1.75 + (e2/100)/0.04",
+     "unit": "K/W",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Flux (W) ?",
+     "answer": "dt/((e1/100)/1.75 + (e2/100)/0.04)",
+     "unit": "W",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Couches en série : les résistances s'ajoutent.",
+   "method": "R = R₁ + R₂ puis Φ = Δθ/R.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$R = [[=(e1/100)/1.75:3]] + [[=(e2/100)/0.04:3]] \\approx$ [[=(e1/100)/1.75+(e2/100)/0.04:3]] K/W ; $\\Phi \\approx$ [[=dt/((e1/100)/1.75+(e2/100)/0.04):3|W]]."
+    }
+   ]
+  },
+  {
+   "id": "X-TF-03-e",
+   "notions": [
+    "S-TR-03"
+   ],
+   "title": "Déperditions par un vitrage",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "U": {
+     "unit": "",
+     "values": [
+      1.1,
+      2.8,
+      5.8
+     ]
+    },
+    "S": {
+     "unit": "",
+     "values": [
+      2,
+      4,
+      6
+     ]
+    },
+    "dt": {
+     "unit": "",
+     "values": [
+      15,
+      20
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un vitrage de [[S]] m² a un coefficient $U = [[U]]$ W·m⁻²·K⁻¹ ; écart intérieur/extérieur : [[dt]] °C."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Flux perdu (W) ?",
+     "answer": "U*S*dt",
+     "unit": "W",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Énergie perdue en 24 h (kWh) ?",
+     "answer": "U*S*dt*24/1000",
+     "unit": "kWh",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Φ = U S Δθ.",
+   "method": "E = Φ × 24 h.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\Phi = [[U]] \\times [[S]] \\times [[dt]] \\approx$ [[=U*S*dt:3|W]] ; $E \\approx$ [[=U*S*dt*24/1000:3|kWh]]."
+    }
+   ]
+  },
+  {
+   "id": "X-TF-04-c",
+   "notions": [
+    "S-TR-04"
+   ],
+   "title": "Loi de Stefan",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "eps": {
+     "unit": "",
+     "values": [
+      0.8,
+      0.9,
+      0.95
+     ]
+    },
+    "S": {
+     "unit": "",
+     "values": [
+      0.5,
+      1,
+      2
+     ]
+    },
+    "t": {
+     "unit": "",
+     "values": [
+      50,
+      100,
+      300
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une surface de [[S]] m² (émissivité [[eps]]) est à [[t]] °C. $\\sigma = 5{,}67 \\times 10^{-8}$ W·m⁻²·K⁻⁴."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Puissance rayonnée (W) ?",
+     "answer": "eps*5.67e-8*S*(t + 273.15)^4",
+     "unit": "W",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "P = ε σ S T⁴ avec T en kelvins.",
+   "method": "Convertir °C → K d'abord.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P = [[eps]] \\times 5{,}67 \\times 10^{-8} \\times [[S]] \\times [[=t+273.15]]^4 \\approx$ [[=eps*5.67e-8*S*(t+273.15)^4:3|W]]."
+    }
+   ]
+  },
+  {
+   "id": "X-TF-04-d",
+   "notions": [
+    "S-TR-04"
+   ],
+   "title": "Effet de la température sur le rayonnement",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "t1": {
+     "unit": "",
+     "values": [
+      27,
+      77
+     ]
+    },
+    "t2": {
+     "unit": "",
+     "values": [
+      327,
+      427,
+      627
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "La température d'un corps passe de [[t1]] °C à [[t2]] °C."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Rapport des puissances rayonnées $P_2/P_1$ ?",
+     "answer": "((t2 + 273.15)/(t1 + 273.15))^4",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "La puissance rayonnée est proportionnelle à :",
+     "choices": [
+      "$T^4$ (T en kelvins)",
+      "$\\theta$ en °C",
+      "$T^2$"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "P ∝ T⁴ avec T absolue.",
+   "method": "Rapport (T₂/T₁)⁴.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\left(\\dfrac{[[=t2+273.15]]}{[[=t1+273.15]]}\\right)^4 \\approx$ [[=((t2+273.15)/(t1+273.15))^4:3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-TF-04-e",
+   "notions": [
+    "S-TR-04"
+   ],
+   "title": "Loi de Wien et caméra thermique",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "t": {
+     "unit": "",
+     "values": [
+      20,
+      37,
+      500,
+      1500
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un objet est à [[t]] °C. Loi de Wien : $\\lambda_{max} T = 2{,}898 \\times 10^{-3}$ m·K."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Longueur d'onde du maximum d'émission (µm) ?",
+     "answer": "2.898e-3/(t + 273.15)*1e6",
+     "unit": "µm",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Une caméra thermique pour objets à température ambiante travaille dans :",
+     "choices": [
+      "l'infrarouge",
+      "l'ultraviolet",
+      "le visible"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "λ_max = 2,898 × 10⁻³ / T.",
+   "method": "T en kelvins ; m → µm.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\lambda_{max} = \\dfrac{2{,}898 \\times 10^{-3}}{[[=t+273.15]]} \\approx$ [[=2.898e-3/(t+273.15)*1e6:3]] µm."
+    }
+   ]
+  },
+  {
+   "id": "X-TF-05-c",
+   "notions": [
+    "S-TR-05"
+   ],
+   "title": "Rendement d'un alternateur",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "Pm": {
+     "unit": "",
+     "values": [
+      50,
+      120,
+      300
+     ]
+    },
+    "eta": {
+     "unit": "",
+     "values": [
+      92,
+      95,
+      97
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un alternateur reçoit [[Pm]] kW mécaniques ; son rendement est de [[eta]] %."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Puissance électrique fournie (kW) ?",
+     "answer": "Pm*eta/100",
+     "unit": "kW",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Conversion réalisée :",
+     "choices": [
+      "mécanique → électrique",
+      "électrique → mécanique",
+      "chimique → électrique"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Pu = η Pa.",
+   "method": "Le générateur reçoit de l'énergie mécanique.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P_u = [[Pm]] \\times [[=eta/100]] =$ [[=Pm*eta/100:3|kW]]."
+    }
+   ]
+  },
+  {
+   "id": "X-TF-05-d",
+   "notions": [
+    "S-TR-05"
+   ],
+   "title": "Rendement d'une chaîne de conversion",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "e1": {
+     "unit": "",
+     "values": [
+      95,
+      97
+     ]
+    },
+    "e2": {
+     "unit": "",
+     "values": [
+      90,
+      92,
+      94
+     ]
+    },
+    "e3": {
+     "unit": "",
+     "values": [
+      80,
+      85,
+      92
+     ]
+    },
+    "Pa": {
+     "unit": "",
+     "values": [
+      10,
+      22
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une chaîne variateur ([[e1]] %) → moteur ([[e2]] %) → réducteur ([[e3]] %) absorbe [[Pa]] kW."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Rendement global (%) ?",
+     "answer": "e1*e2*e3/1e4",
+     "unit": "%",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Puissance utile en sortie (kW) ?",
+     "answer": "Pa*e1*e2*e3/1e6",
+     "unit": "kW",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Les rendements en cascade se multiplient.",
+   "method": "η = η₁ η₂ η₃.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\eta = [[=e1/100]] \\times [[=e2/100]] \\times [[=e3/100]] \\approx$ [[=e1*e2*e3/1e6:3]] ; $P_u \\approx$ [[=Pa*e1*e2*e3/1e6:3|kW]]."
+    }
+   ]
+  },
+  {
+   "id": "X-TF-05-e",
+   "notions": [
+    "S-TR-05"
+   ],
+   "title": "Charge d'une batterie",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "Pc": {
+     "unit": "",
+     "values": [
+      3.7,
+      7.4,
+      11
+     ]
+    },
+    "eta": {
+     "unit": "",
+     "values": [
+      85,
+      90
+     ]
+    },
+    "t": {
+     "unit": "",
+     "values": [
+      2,
+      4,
+      6
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une borne charge un véhicule sous [[Pc]] kW pendant [[t]] h ; le rendement de charge est de [[eta]] %."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "En charge, la batterie convertit l'énergie :",
+     "choices": [
+      "électrique en énergie chimique",
+      "chimique en énergie électrique",
+      "thermique en énergie électrique"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Énergie perdue pendant la charge (kWh) ?",
+     "answer": "Pc*t*(1 - eta/100)",
+     "unit": "kWh",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Pertes = (1 − η) × énergie absorbée.",
+   "method": "E = P t.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Absorbé : [[=Pc*t:3]] kWh ; pertes ≈ [[=Pc*t*(1-eta/100):3|kWh]]."
+    }
+   ]
+  },
+  {
+   "id": "X-TF-06-c",
+   "notions": [
+    "S-TR-06"
+   ],
+   "title": "Station de pompage (STEP)",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "V": {
+     "unit": "",
+     "values": [
+      1000000.0,
+      5000000.0
+     ]
+    },
+    "h": {
+     "unit": "",
+     "values": [
+      200,
+      400,
+      600
+     ]
+    },
+    "ep": {
+     "unit": "",
+     "values": [
+      85,
+      88
+     ]
+    },
+    "et": {
+     "unit": "",
+     "values": [
+      88,
+      90
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une STEP pompe [[V]] m³ d'eau à [[h]] m (rendement de pompage [[ep]] %) puis la turbine (rendement [[et]] %). $g = 9{,}81$ N/kg."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Énergie potentielle stockée (MWh) ?",
+     "answer": "1000*V*9.81*h/3.6e9",
+     "unit": "MWh",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Rendement du cycle complet (%) ?",
+     "answer": "ep*et/100",
+     "unit": "%",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Ep = ρ V g h.",
+   "method": "Cycle : η = η_pompe × η_turbine.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$E_p \\approx$ [[=1000*V*9.81*h/3.6e9:3]] MWh ; $\\eta \\approx$ [[=ep*et/100:3]] %."
+    }
+   ]
+  },
+  {
+   "id": "X-TF-06-d",
+   "notions": [
+    "S-TR-06"
+   ],
+   "title": "Autonomie d'un stockage par batterie",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "Q": {
+     "unit": "",
+     "values": [
+      100,
+      200
+     ]
+    },
+    "U": {
+     "unit": "",
+     "values": [
+      12,
+      24,
+      48
+     ]
+    },
+    "c": {
+     "unit": "",
+     "values": [
+      1.2,
+      2.5,
+      4
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un parc de batteries de [[Q]] Ah sous [[U]] V alimente un site isolé consommant [[c]] kWh par jour."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Énergie stockée (kWh) ?",
+     "answer": "Q*U/1000",
+     "unit": "kWh",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Autonomie (jours) ?",
+     "answer": "Q*U/1000/c",
+     "unit": "jours",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "E (Wh) = Q (Ah) × U (V).",
+   "method": "Autonomie = énergie stockée / consommation journalière.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$E = [[Q]] \\times [[U]] = [[=Q*U]]$ Wh ; autonomie ≈ [[=Q*U/1000/c:3]] jours."
+    }
+   ]
+  },
+  {
+   "id": "X-TF-06-e",
+   "notions": [
+    "S-TR-06"
+   ],
+   "title": "Durée d'une réserve",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "R": {
+     "unit": "",
+     "values": [
+      1700000000000.0,
+      2400000000000.0
+     ]
+    },
+    "c": {
+     "unit": "",
+     "values": [
+      35000000000.0,
+      38000000000.0,
+      42000000000.0
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Les réserves prouvées d'une ressource sont estimées à [[R]] barils ; la consommation mondiale est de [[c]] barils par an."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Durée des réserves au rythme actuel (années) ?",
+     "answer": "R/c",
+     "unit": "ans",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Durée = réserve / consommation annuelle.",
+   "method": "Ordre de grandeur, à consommation constante.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$[[R]] / [[c]] \\approx$ [[=R/c:3]] ans."
+    }
+   ]
+  },
+  {
+   "id": "X-TF-07-c",
+   "notions": [
+    "S-TR-07"
+   ],
+   "title": "COP d'une pompe à chaleur",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "W": {
+     "unit": "",
+     "values": [
+      2,
+      3,
+      5
+     ]
+    },
+    "cop": {
+     "unit": "",
+     "values": [
+      3,
+      3.5,
+      4.2
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une pompe à chaleur absorbe [[W]] kW électriques ; son COP vaut [[cop]]."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Puissance thermique fournie (kW) ?",
+     "answer": "W*cop",
+     "unit": "kW",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Puissance prélevée à la source froide (kW) ?",
+     "answer": "W*cop - W",
+     "unit": "kW",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "COP = Q_chaud / W.",
+   "method": "Conservation : Q_chaud = W + Q_froid.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$Q_c = [[cop]] \\times [[W]] = [[=W*cop]]$ kW ; $Q_f = [[=W*cop-W]]$ kW."
+    }
+   ]
+  },
+  {
+   "id": "X-TF-07-d",
+   "notions": [
+    "S-TR-07"
+   ],
+   "title": "Bilan d'un moteur et d'un réducteur",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "Pa": {
+     "unit": "",
+     "values": [
+      5,
+      11,
+      18.5
+     ]
+    },
+    "em": {
+     "unit": "",
+     "values": [
+      88,
+      91
+     ]
+    },
+    "er": {
+     "unit": "",
+     "values": [
+      90,
+      96
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un moteur ([[em]] %) absorbe [[Pa]] kW et entraîne un réducteur ([[er]] %)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Puissance utile en sortie du réducteur (kW) ?",
+     "answer": "Pa*em*er/1e4",
+     "unit": "kW",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Pertes totales (kW) ?",
+     "answer": "Pa - Pa*em*er/1e4",
+     "unit": "kW",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "η = η_m × η_r.",
+   "method": "Pertes = Pa − Pu.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P_u \\approx$ [[=Pa*em*er/1e4:3|kW]] ; pertes ≈ [[=Pa-Pa*em*er/1e4:3|kW]]."
+    }
+   ]
+  },
+  {
+   "id": "X-TF-07-e",
+   "notions": [
+    "S-TR-07"
+   ],
+   "title": "Autonomie d'un véhicule électrique",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "B": {
+     "unit": "",
+     "values": [
+      40,
+      52,
+      77
+     ]
+    },
+    "c": {
+     "unit": "",
+     "values": [
+      14,
+      16,
+      18
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un véhicule a une batterie utile de [[B]] kWh et consomme [[c]] kWh/100 km."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Autonomie (km) ?",
+     "answer": "100*B/c",
+     "unit": "km",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Autonomie = énergie / consommation par km.",
+   "method": "B / (c/100).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\dfrac{[[B]]}{[[c]]} \\times 100 \\approx$ [[=100*B/c:3]] km."
+    }
+   ]
+  },
+  {
+   "id": "X-TF-08-c",
+   "notions": [
+    "S-TR-08"
+   ],
+   "title": "Puissance d'un treuil",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "F": {
+     "unit": "",
+     "values": [
+      2000,
+      5000,
+      8000
+     ]
+    },
+    "v": {
+     "unit": "",
+     "values": [
+      0.2,
+      0.5,
+      1
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un treuil soulève une charge avec une force de [[F]] N à [[v]] m/s."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Puissance mécanique (kW) ?",
+     "answer": "F*v/1000",
+     "unit": "kW",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "P = F × v.",
+   "method": "Effort × vitesse en translation.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P = [[F]] \\times [[v]] =$ [[=F*v/1000:3|kW]]."
+    }
+   ]
+  },
+  {
+   "id": "X-TF-08-d",
+   "notions": [
+    "S-TR-08"
+   ],
+   "title": "Couple et vitesse de rotation",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "Cm": {
+     "unit": "",
+     "values": [
+      25,
+      70,
+      140
+     ]
+    },
+    "n": {
+     "unit": "",
+     "values": [
+      1450,
+      2900,
+      960
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un moteur fournit un couple de [[Cm]] N·m à [[n]] tr/min."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Puissance utile (kW) ?",
+     "answer": "Cm*2*pi*n/60/1000",
+     "unit": "kW",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "P = C × Ω.",
+   "method": "Ω = 2πn/60.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P = [[Cm]] \\times 2\\pi \\times [[n]]/60 \\approx$ [[=Cm*2*pi*n/60/1000:3|kW]]."
+    }
+   ]
+  },
+  {
+   "id": "X-TF-08-e",
+   "notions": [
+    "S-TR-08"
+   ],
+   "title": "Durée de fonctionnement",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "E": {
+     "unit": "",
+     "values": [
+      2,
+      5,
+      12
+     ]
+    },
+    "Pw": {
+     "unit": "",
+     "values": [
+      400,
+      750,
+      1500
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un appareil de [[Pw]] W dispose de [[E]] kWh."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Durée de fonctionnement (h) ?",
+     "answer": "E*1000/Pw",
+     "unit": "h",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "t = E/P.",
+   "method": "Mêmes unités : Wh et W.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$t = [[=E*1000]]/[[Pw]] \\approx$ [[=E*1000/Pw:3|h]]."
+    }
+   ]
+  },
+  {
+   "id": "X-DY-01-c",
+   "notions": [
+    "S-DY-01"
+   ],
+   "title": "Équation d'un circuit RC",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "R": {
+     "unit": "kΩ",
+     "values": [
+      1,
+      4.7,
+      10
+     ]
+    },
+    "Cc": {
+     "unit": "F",
+     "values": [
+      1e-05,
+      4.7e-05,
+      0.0001
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un condensateur $C =$ [[Cc]] se charge à travers $R =$ [[R]] sous une tension $E$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Équation vérifiée par $u_C$ :",
+     "choices": [
+      "$RC\\dfrac{du_C}{dt} + u_C = E$",
+      "$RC\\, u_C + \\dfrac{du_C}{dt} = E$",
+      "$\\dfrac{du_C}{dt} = RC E$"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Constante de temps $\\tau = RC$ (ms) ?",
+     "answer": "R*1000*Cc*1000",
+     "unit": "ms",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Loi des mailles : E = R i + u_C avec i = C du_C/dt.",
+   "method": "Mettre sous la forme τ ds/dt + s = K e.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\tau = [[R]] \\times [[Cc]] \\approx$ [[=R*1000*Cc*1000:3]] ms."
+    }
+   ]
+  },
+  {
+   "id": "X-DY-01-d",
+   "notions": [
+    "S-DY-01"
+   ],
+   "title": "Modèle thermique d'un four",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "Rth": {
+     "unit": "",
+     "values": [
+      0.05,
+      0.1,
+      0.2
+     ]
+    },
+    "Cth": {
+     "unit": "",
+     "values": [
+      20000.0,
+      50000.0,
+      100000.0
+     ]
+    },
+    "Pw": {
+     "unit": "",
+     "values": [
+      500,
+      1000,
+      2000
+     ]
+    },
+    "te": {
+     "unit": "",
+     "values": [
+      20
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un four suit $C_{th}\\dfrac{d\\theta}{dt} + \\dfrac{\\theta - \\theta_e}{R_{th}} = P$ avec $R_{th} = [[Rth]]$ K/W, $C_{th} = [[Cth]]$ J/K, $P = [[Pw]]$ W, $\\theta_e = [[te]]$ °C."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Constante de temps (min) ?",
+     "answer": "Rth*Cth/60",
+     "unit": "min",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Température en régime permanent (°C) ?",
+     "answer": "te + Rth*Pw",
+     "unit": "°C",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "τ = R_th C_th ; en régime permanent, dθ/dt = 0.",
+   "method": "θ∞ = θe + R_th P.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\tau = [[=Rth*Cth]]$ s ≈ [[=Rth*Cth/60:3]] min ; $\\theta_\\infty = [[te]] + [[=Rth*Pw]] =$ [[=te+Rth*Pw:3]] °C."
+    }
+   ]
+  },
+  {
+   "id": "X-DY-01-e",
+   "notions": [
+    "S-DY-01"
+   ],
+   "title": "Démarrage d'un arbre en rotation",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "J": {
+     "unit": "",
+     "values": [
+      0.05,
+      0.2,
+      0.5
+     ]
+    },
+    "f": {
+     "unit": "",
+     "values": [
+      0.01,
+      0.02,
+      0.05
+     ]
+    },
+    "Cm": {
+     "unit": "",
+     "values": [
+      2,
+      5,
+      10
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un arbre d'inertie $J = [[J]]$ kg·m² soumis à un couple moteur constant $C = [[Cm]]$ N·m et à un frottement visqueux $f\\Omega$ ($f = [[f]]$ N·m·s/rad) vérifie $J\\dfrac{d\\Omega}{dt} + f\\Omega = C$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Constante de temps $J/f$ (s) ?",
+     "answer": "J/f",
+     "unit": "s",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Vitesse finale $C/f$ (rad/s) ?",
+     "answer": "Cm/f",
+     "unit": "rad/s",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Diviser par f pour faire apparaître τ.",
+   "method": "τ = J/f ; Ω∞ = C/f.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\tau = [[J]]/[[f]] =$ [[=J/f:3|s]] ; $\\Omega_\\infty =$ [[=Cm/f:3|rad/s]]."
+    }
+   ]
+  },
+  {
+   "id": "X-DY-02-c",
+   "notions": [
+    "S-DY-02"
+   ],
+   "title": "Régime permanent d'un premier ordre",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "K": {
+     "unit": "",
+     "values": [
+      0.5,
+      2,
+      4
+     ]
+    },
+    "E0": {
+     "unit": "",
+     "values": [
+      5,
+      10,
+      24
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un système du premier ordre de gain statique $K = [[K]]$ reçoit un échelon d'amplitude [[E0]]."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur finale de la sortie ?",
+     "answer": "K*E0",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Un système est stable si :",
+     "choices": [
+      "sa sortie reste bornée pour une entrée bornée",
+      "sa sortie oscille sans fin",
+      "sa sortie croît sans limite"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "s∞ = K × E₀.",
+   "method": "En régime permanent, les dérivées sont nulles.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$s_\\infty = [[K]] \\times [[E0]] = [[=K*E0]]$."
+    }
+   ]
+  },
+  {
+   "id": "X-DY-02-d",
+   "notions": [
+    "S-DY-02"
+   ],
+   "title": "Signe du coefficient et stabilité",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      -2,
+      -0.5,
+      0.5,
+      3
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      4,
+      6
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un système vérifie $\\dfrac{ds}{dt} + a\\, s = [[b]]$ avec $a = [[a]]$. La solution libre est en $e^{-a t}$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Le système est-il stable ?",
+     "choices": [
+      "Oui",
+      "Non"
+     ],
+     "correct": 0,
+     "correctExpr": "1 - (gt(a, 0))"
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Valeur d'équilibre $b/a$ (atteinte seulement si le système est stable) ?",
+     "answer": "b/a",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Stable si l'exponentielle décroît, donc si a > 0.",
+   "method": "Étudier le signe de l'exposant.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "L'équilibre vaut $[[b]]/[[a]] \\approx$ [[=b/a:3]] ; il n'est atteint que si $a > 0$."
+    }
+   ]
+  },
+  {
+   "id": "X-DY-02-e",
+   "notions": [
+    "S-DY-02"
+   ],
+   "title": "Dépassement d'un second ordre",
+   "difficulty": 3,
+   "validated": false,
+   "params": {
+    "z": {
+     "unit": "",
+     "values": [
+      0.2,
+      0.4,
+      0.6,
+      0.7
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un système du second ordre a un coefficient d'amortissement $m = [[z]]$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Premier dépassement $D = 100\\, e^{-\\pi m/\\sqrt{1 - m^2}}$ (%) ?",
+     "answer": "100*exp(-pi*z/sqrt(1 - z^2))",
+     "unit": "%",
+     "tolerance": 0.02,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Augmenter l'amortissement :",
+     "choices": [
+      "réduit le dépassement",
+      "augmente le dépassement",
+      "ne change rien"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "D diminue quand m augmente.",
+   "method": "Formule du premier dépassement.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$D \\approx$ [[=100*exp(-pi*z/sqrt(1-z^2)):3]] %."
+    }
+   ]
+  },
+  {
+   "id": "X-DY-03-c",
+   "notions": [
+    "S-DY-03"
+   ],
+   "title": "Temps de réponse à 5 %",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "tau": {
+     "unit": "",
+     "values": [
+      0.5,
+      2,
+      12,
+      45
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un système du premier ordre a une constante de temps $\\tau = [[tau]]$ s."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Temps de réponse à 5 % (s) ?",
+     "answer": "3*tau",
+     "unit": "s",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "t₅% ≈ 3τ.",
+   "method": "À 3τ, la sortie atteint 95 % de sa variation.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$t_{5\\%} = 3 \\times [[tau]] = [[=3*tau]]$ s."
+    }
+   ]
+  },
+  {
+   "id": "X-DY-03-d",
+   "notions": [
+    "S-DY-03"
+   ],
+   "title": "Valeur à t = τ",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "K": {
+     "unit": "",
+     "values": [
+      1,
+      2.5,
+      5
+     ]
+    },
+    "E0": {
+     "unit": "",
+     "values": [
+      2,
+      10,
+      20
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un premier ordre de gain $K = [[K]]$ part de 0 et reçoit un échelon [[E0]]."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Sortie à $t = \\tau$ ?",
+     "answer": "K*E0*(1 - exp(-1))",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "À $t = \\tau$, la sortie a parcouru :",
+     "choices": [
+      "63 % de sa variation",
+      "95 % de sa variation",
+      "50 % de sa variation"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "1 − e⁻¹ ≈ 0,632.",
+   "method": "s(τ) = 0,632 K E₀.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$s(\\tau) \\approx 0{,}632 \\times [[=K*E0]] \\approx$ [[=K*E0*(1-exp(-1)):3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-DY-03-e",
+   "notions": [
+    "S-DY-03"
+   ],
+   "title": "Réponse à un instant donné",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "K": {
+     "unit": "",
+     "values": [
+      2,
+      4
+     ]
+    },
+    "E0": {
+     "unit": "",
+     "values": [
+      5,
+      12
+     ]
+    },
+    "tau": {
+     "unit": "",
+     "values": [
+      3,
+      8
+     ]
+    },
+    "t": {
+     "unit": "",
+     "values": [
+      2,
+      5,
+      10
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "$s(t) = K E_0 (1 - e^{-t/\\tau})$ avec $K = [[K]]$, $E_0 = [[E0]]$, $\\tau = [[tau]]$ s."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Sortie à $t = [[t]]$ s ?",
+     "answer": "K*E0*(1 - exp(-t/tau))",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Remplacer t dans l'expression.",
+   "method": "Calculatrice : exp(−t/τ).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$s([[t]]) = [[=K*E0]](1 - e^{-[[t]]/[[tau]]}) \\approx$ [[=K*E0*(1-exp(-t/tau)):3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-DY-04-c",
+   "notions": [
+    "S-DY-04"
+   ],
+   "title": "Identifier un premier ordre",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "de": {
+     "unit": "",
+     "values": [
+      10,
+      20
+     ]
+    },
+    "ds": {
+     "unit": "",
+     "values": [
+      15,
+      40,
+      60
+     ]
+    },
+    "t63": {
+     "unit": "",
+     "values": [
+      4,
+      9,
+      25
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un échelon d'entrée de [[de]] % provoque une variation finale de la sortie de [[ds]] °C ; la sortie atteint 63 % de sa variation à [[t63]] s."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Gain statique (°C/%) ?",
+     "answer": "ds/de",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Constante de temps (s) ?",
+     "answer": "t63",
+     "unit": "s",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "K = Δs/Δe ; τ = instant à 63 %.",
+   "method": "Lecture de la réponse indicielle.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$K = [[ds]]/[[de]] =$ [[=ds/de:3]] °C/% ; $\\tau = [[t63]]$ s."
+    }
+   ]
+  },
+  {
+   "id": "X-DY-04-d",
+   "notions": [
+    "S-DY-04"
+   ],
+   "title": "Méthode de Broïda",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "t1": {
+     "unit": "",
+     "values": [
+      12,
+      20,
+      30
+     ]
+    },
+    "dt": {
+     "unit": "",
+     "values": [
+      6,
+      10,
+      15
+     ]
+    }
+   },
+   "vars": {
+    "t2": "t1 + dt"
+   },
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Réponse indicielle : 28 % de la variation à $t_1 = [[t1]]$ s, 40 % à $t_2 = [[=t2]]$ s."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Constante de temps $\\tau = 5{,}5(t_2 - t_1)$ (s) ?",
+     "answer": "5.5*(t2 - t1)",
+     "unit": "s",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Retard $T = 2{,}8 t_1 - 1{,}8 t_2$ (s) ?",
+     "answer": "2.8*t1 - 1.8*t2",
+     "unit": "s",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Formules de Broïda.",
+   "method": "Modèle K e^{−Tp}/(1 + τp).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\tau = 5{,}5 \\times [[dt]] = [[=5.5*dt]]$ s ; $T = [[=2.8*t1]] - [[=1.8*t2]] =$ [[=2.8*t1-1.8*t2:3]] s."
+    }
+   ]
+  },
+  {
+   "id": "X-DY-04-e",
+   "notions": [
+    "S-DY-04"
+   ],
+   "title": "Gain statique avec unités",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "dp": {
+     "unit": "",
+     "values": [
+      0.5,
+      1,
+      2
+     ]
+    },
+    "dth": {
+     "unit": "",
+     "values": [
+      8,
+      15,
+      30
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Augmenter la puissance de chauffe de [[dp]] kW fait monter la température d'équilibre de [[dth]] °C."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Gain statique (°C/kW) ?",
+     "answer": "dth/dp",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "K = Δθ/ΔP.",
+   "method": "Le gain porte l'unité sortie/entrée.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$K = [[dth]]/[[dp]] =$ [[=dth/dp:3]] °C/kW."
+    }
+   ]
+  },
+  {
+   "id": "X-DY-05-c",
+   "notions": [
+    "S-DY-05"
+   ],
+   "title": "Caractéristique statique linéaire",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      0.8,
+      1.5,
+      2
+     ]
+    },
+    "b": {
+     "unit": "",
+     "values": [
+      5,
+      10,
+      20
+     ]
+    },
+    "s": {
+     "unit": "",
+     "values": [
+      50,
+      80,
+      120
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "La caractéristique statique d'un procédé est $s = [[a]]\\, e + [[b]]$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Commande $e$ pour obtenir $s = [[s]]$ ?",
+     "answer": "(s - b)/a",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Inverser la relation affine.",
+   "method": "e = (s − b)/a.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$e = ([[s]] - [[b]])/[[a]] \\approx$ [[=(s-b)/a:3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-DY-05-d",
+   "notions": [
+    "S-DY-05"
+   ],
+   "title": "Point de fonctionnement moteur-charge",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "C0": {
+     "unit": "",
+     "values": [
+      60,
+      80,
+      100
+     ]
+    },
+    "k1": {
+     "unit": "",
+     "values": [
+      0.04,
+      0.05
+     ]
+    },
+    "Cr": {
+     "unit": "",
+     "values": [
+      10,
+      20
+     ]
+    },
+    "k2": {
+     "unit": "",
+     "values": [
+      0.01,
+      0.02
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Couple moteur : $C_m = [[C0]] - [[k1]]\\, n$ ; couple résistant : $C_r = [[Cr]] + [[k2]]\\, n$ ($n$ en tr/min)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Vitesse au point de fonctionnement (tr/min) ?",
+     "answer": "(C0 - Cr)/(k1 + k2)",
+     "unit": "tr/min",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Couple au point de fonctionnement (N·m) ?",
+     "answer": "Cr + k2*(C0 - Cr)/(k1 + k2)",
+     "unit": "N·m",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Régime permanent : C_m = C_r.",
+   "method": "Résoudre l'égalité des deux droites.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$n = \\dfrac{[[C0]] - [[Cr]]}{[[=k1+k2]]} \\approx$ [[=(C0-Cr)/(k1+k2):4]] tr/min ; $C \\approx$ [[=Cr+k2*(C0-Cr)/(k1+k2):3]] N·m."
+    }
+   ]
+  },
+  {
+   "id": "X-DY-05-e",
+   "notions": [
+    "S-DY-05"
+   ],
+   "title": "Effet d'une perturbation",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "C0": {
+     "unit": "",
+     "values": [
+      60,
+      80
+     ]
+    },
+    "k1": {
+     "unit": "",
+     "values": [
+      0.04,
+      0.05
+     ]
+    },
+    "Cr": {
+     "unit": "",
+     "values": [
+      10,
+      20
+     ]
+    },
+    "dC": {
+     "unit": "",
+     "values": [
+      5,
+      10,
+      15
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Couple moteur : $C_m = [[C0]] - [[k1]]\\, n$. La charge, d'abord constante à [[Cr]] N·m, augmente de [[dC]] N·m."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Vitesse avant perturbation (tr/min) ?",
+     "answer": "(C0 - Cr)/k1",
+     "unit": "tr/min",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Baisse de vitesse (tr/min) ?",
+     "answer": "dC/k1",
+     "unit": "tr/min",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Le point de fonctionnement glisse sur la caractéristique du moteur.",
+   "method": "Δn = ΔC/k₁.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$n_1 = ([[C0]] - [[Cr]])/[[k1]] \\approx$ [[=(C0-Cr)/k1:4]] tr/min ; baisse de [[=dC/k1:3]] tr/min."
+    }
+   ]
+  },
+  {
+   "id": "X-DY-06-c",
+   "notions": [
+    "S-DY-06"
+   ],
+   "title": "Gain d'un passe-bas du premier ordre",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "fc": {
+     "unit": "",
+     "values": [
+      100,
+      500,
+      1000
+     ]
+    },
+    "r": {
+     "unit": "",
+     "values": [
+      0.5,
+      1,
+      2,
+      10
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un filtre passe-bas du premier ordre a une fréquence de coupure $f_c = [[fc]]$ Hz et un gain statique de 1."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Gain en dB à $f = [[=r*fc]]$ Hz ?",
+     "answer": "-10*log(1 + r^2)",
+     "unit": "dB",
+     "tolerance": 0.02,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Au-delà de $f_c$, la pente asymptotique vaut :",
+     "choices": [
+      "−20 dB par décade",
+      "−40 dB par décade",
+      "+20 dB par décade"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "G_dB = −10 log(1 + (f/f_c)²).",
+   "method": "À f = f_c : −3 dB.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$G \\approx -10\\log(1 + [[r]]^2) \\approx$ [[=-10*log(1+r^2):3]] dB."
+    }
+   ]
+  },
+  {
+   "id": "X-DY-06-d",
+   "notions": [
+    "S-DY-06"
+   ],
+   "title": "Phase d'un premier ordre",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "r": {
+     "unit": "",
+     "values": [
+      0.1,
+      0.5,
+      1,
+      3,
+      10
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Pour $H = \\dfrac{1}{1 + j f/f_c}$, on se place à $f = [[r]]\\, f_c$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Déphasage (°) ?",
+     "answer": "-deg(atan(r))",
+     "unit": "°",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "φ = −arctan(f/f_c).",
+   "method": "Argument d'un quotient.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\varphi = -\\arctan([[r]]) \\approx$ [[=-deg(atan(r)):3]]°."
+    }
+   ]
+  },
+  {
+   "id": "X-DY-06-e",
+   "notions": [
+    "S-DY-06"
+   ],
+   "title": "Gain linéaire et décibels",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "K": {
+     "unit": "",
+     "values": [
+      0.1,
+      2,
+      10,
+      50
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un système a un gain statique $K = [[K]]$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Gain en dB ?",
+     "answer": "20*log(K)",
+     "unit": "dB",
+     "tolerance": 0.02,
+     "sig": 3
+    }
+   ],
+   "hint": "G_dB = 20 log K.",
+   "method": "Un gain < 1 donne un nombre de dB négatif.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$20\\log [[K]] \\approx$ [[=20*log(K):3]] dB."
+    }
+   ]
+  },
+  {
+   "id": "X-DY-07-c",
+   "notions": [
+    "S-DY-07"
+   ],
+   "title": "Marge de phase",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "ph": {
+     "unit": "",
+     "values": [
+      -120,
+      -135,
+      -150,
+      -170
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "À la fréquence où le gain de la boucle ouverte vaut 0 dB, son déphasage est de [[ph]]°."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Marge de phase (°) ?",
+     "answer": "180 + ph",
+     "unit": "°",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "La marge est-elle suffisante (au moins 45°) ?",
+     "choices": [
+      "Oui",
+      "Non"
+     ],
+     "correct": 0,
+     "correctExpr": "1 - (gt(180 + ph, 44.99))"
+    }
+   ],
+   "hint": "Mφ = 180° + φ(f₀dB).",
+   "method": "On vise usuellement 45° à 60°.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$M_\\varphi = 180 + ([[ph]]) = [[=180+ph]]$°."
+    }
+   ]
+  },
+  {
+   "id": "X-DY-07-d",
+   "notions": [
+    "S-DY-07"
+   ],
+   "title": "Erreur statique en boucle fermée",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "K": {
+     "unit": "",
+     "values": [
+      1,
+      4,
+      9,
+      19
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un procédé du premier ordre de gain $K = [[K]]$ (correcteur compris) est bouclé avec un retour unitaire."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Gain statique en boucle fermée ?",
+     "answer": "K/(1 + K)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Erreur statique relative (%) ?",
+     "answer": "100/(1 + K)",
+     "unit": "%",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "K_bf = K/(1 + K) ; ε = 1/(1 + K).",
+   "method": "Une action intégrale annulerait cette erreur.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$K_{bf} = [[K]]/[[=1+K]] \\approx$ [[=K/(1+K):3]] ; $\\varepsilon \\approx$ [[=100/(1+K):3]] %."
+    }
+   ]
+  },
+  {
+   "id": "X-DY-07-e",
+   "notions": [
+    "S-DY-07"
+   ],
+   "title": "Rapidité en boucle fermée",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "tau": {
+     "unit": "",
+     "values": [
+      10,
+      30,
+      60
+     ]
+    },
+    "K": {
+     "unit": "",
+     "values": [
+      2,
+      4,
+      9
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un procédé de constante de temps $\\tau = [[tau]]$ s et de gain $K = [[K]]$ est bouclé (retour unitaire)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Constante de temps en boucle fermée $\\tau/(1 + K)$ (s) ?",
+     "answer": "tau/(1 + K)",
+     "unit": "s",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Boucler le système avec un gain élevé le rend :",
+     "choices": [
+      "plus rapide",
+      "plus lent",
+      "instable dans tous les cas"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "τ_bf = τ/(1 + K).",
+   "method": "Le bouclage accélère un premier ordre.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\tau_{bf} = [[tau]]/[[=1+K]] \\approx$ [[=tau/(1+K):3|s]]."
+    }
+   ]
+  }
+ ]
+}

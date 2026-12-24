@@ -1,0 +1,2268 @@
+{
+ "id": "sciences-complements-5",
+ "courses": [],
+ "examples": [],
+ "exercises": [
+  {
+   "id": "X-QE-01-c",
+   "notions": [
+    "S-QE-01"
+   ],
+   "title": "Effet du facteur de puissance sur le courant",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "Pw": {
+     "unit": "",
+     "values": [
+      20,
+      50,
+      100
+     ]
+    },
+    "c1": {
+     "unit": "",
+     "values": [
+      0.6,
+      0.7
+     ]
+    },
+    "c2": {
+     "unit": "",
+     "values": [
+      0.93,
+      0.95
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une usine absorbe [[Pw]] kW sous 400 V triphasé. On relève son facteur de puissance de [[c1]] à [[c2]]."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Courant en ligne avant (A) ?",
+     "answer": "Pw*1000/(sqrt(3)*400*c1)",
+     "unit": "A",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Courant en ligne après (A) ?",
+     "answer": "Pw*1000/(sqrt(3)*400*c2)",
+     "unit": "A",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "I = P/(√3 U cos φ).",
+   "method": "À puissance active égale, le courant baisse quand cos φ augmente.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "Avant : [[=Pw*1000/(sqrt(3)*400*c1):3]] A ; après : [[=Pw*1000/(sqrt(3)*400*c2):3]] A."
+    }
+   ]
+  },
+  {
+   "id": "X-QE-01-d",
+   "notions": [
+    "S-QE-01"
+   ],
+   "title": "Contrôle de tan φ",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "P0": {
+     "unit": "",
+     "values": [
+      100,
+      250,
+      400
+     ]
+    },
+    "Q0": {
+     "unit": "",
+     "values": [
+      30,
+      80,
+      150
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Sur un mois, une installation consomme [[P0]] MWh d'énergie active et [[Q0]] Mvarh d'énergie réactive. Le contrat tolère $\\tan\\varphi \\le 0{,}4$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "$\\tan\\varphi$ moyenne ?",
+     "answer": "Q0/P0",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "L'installation respecte-t-elle la limite ?",
+     "choices": [
+      "Oui",
+      "Non"
+     ],
+     "correct": 0,
+     "correctExpr": "1 - (lt(Q0/P0, 0.4 + 1e-9))"
+    }
+   ],
+   "hint": "tan φ = énergie réactive / énergie active.",
+   "method": "Au-delà, l'énergie réactive est facturée.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\tan\\varphi = [[Q0]]/[[P0]] \\approx$ [[=Q0/P0:3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-QE-01-e",
+   "notions": [
+    "S-QE-01"
+   ],
+   "title": "Gain sur les pertes en ligne",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "c1": {
+     "unit": "",
+     "values": [
+      0.65,
+      0.7,
+      0.8
+     ]
+    },
+    "c2": {
+     "unit": "",
+     "values": [
+      0.93,
+      0.96
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Le facteur de puissance d'une installation passe de [[c1]] à [[c2]] à puissance active constante."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Baisse relative des pertes Joule en ligne (%) ?",
+     "answer": "100*(1 - (c1/c2)^2)",
+     "unit": "%",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Pertes ∝ I² ∝ 1/cos² φ.",
+   "method": "P₂/P₁ = (cos φ₁/cos φ₂)².",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$1 - ([[c1]]/[[c2]])^2 \\approx$ [[=100*(1-(c1/c2)^2):3]] %."
+    }
+   ]
+  },
+  {
+   "id": "X-QE-02-c",
+   "notions": [
+    "S-QE-02"
+   ],
+   "title": "Puissance réactive à compenser",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "Pw": {
+     "unit": "",
+     "values": [
+      50,
+      120,
+      300
+     ]
+    },
+    "c1": {
+     "unit": "",
+     "values": [
+      0.7,
+      0.75,
+      0.8
+     ]
+    },
+    "c2": {
+     "unit": "",
+     "values": [
+      0.93,
+      0.95
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On veut relever le facteur de puissance d'une charge de [[Pw]] kW de [[c1]] à [[c2]]."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Puissance réactive des condensateurs (kvar) ?",
+     "answer": "Pw*(tan(acos(c1)) - tan(acos(c2)))",
+     "unit": "kvar",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Q_c = P (tan φ₁ − tan φ₂).",
+   "method": "tan φ = tan(arccos(cos φ)).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$Q_c = [[Pw]](\\tan\\varphi_1 - \\tan\\varphi_2) \\approx$ [[=Pw*(tan(acos(c1))-tan(acos(c2))):3]] kvar."
+    }
+   ]
+  },
+  {
+   "id": "X-QE-02-d",
+   "notions": [
+    "S-QE-02"
+   ],
+   "title": "Condensateur en monophasé",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "Qc": {
+     "unit": "",
+     "values": [
+      500,
+      1500,
+      3000
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Il faut fournir [[Qc]] var à une charge monophasée 230 V, 50 Hz."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Capacité nécessaire (µF) ?",
+     "answer": "Qc/(230^2*2*pi*50)*1e6",
+     "unit": "µF",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Q_c = C ω U².",
+   "method": "C = Q_c/(ω U²).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$C = \\dfrac{[[Qc]]}{230^2 \\times 100\\pi} \\approx$ [[=Qc/(230^2*2*pi*50)*1e6:3]] µF."
+    }
+   ]
+  },
+  {
+   "id": "X-QE-02-e",
+   "notions": [
+    "S-QE-02"
+   ],
+   "title": "Batterie triphasée en triangle",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "Qc": {
+     "unit": "",
+     "values": [
+      20,
+      50,
+      100
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une batterie de condensateurs couplée en triangle sur 400 V, 50 Hz doit fournir [[Qc]] kvar."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Capacité de chaque condensateur (µF) ?",
+     "answer": "Qc*1000/(3*400^2*2*pi*50)*1e6",
+     "unit": "µF",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "On préfère souvent le couplage triangle car :",
+     "choices": [
+      "la capacité nécessaire est trois fois plus faible",
+      "il supprime les harmoniques",
+      "il ne demande aucun condensateur"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Q_c = 3 C ω U² en triangle.",
+   "method": "Chaque condensateur est sous la tension composée.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$C = \\dfrac{[[=Qc*1000]]}{3 \\times 400^2 \\times 100\\pi} \\approx$ [[=Qc*1000/(3*400^2*2*pi*50)*1e6:3]] µF."
+    }
+   ]
+  },
+  {
+   "id": "X-QE-03-c",
+   "notions": [
+    "S-QE-03"
+   ],
+   "title": "Filtre accordé sur un harmonique",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "L": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      5
+     ]
+    },
+    "n": {
+     "unit": "",
+     "values": [
+      5,
+      7,
+      11
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On réalise un filtre LC série accordé sur l'harmonique [[n]] d'un réseau 50 Hz avec une inductance de [[L]] mH."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Capacité nécessaire (µF) ?",
+     "answer": "1/(L/1000*(2*pi*n*50)^2)*1e6",
+     "unit": "µF",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Accord : LC(2π f_n)² = 1.",
+   "method": "C = 1/(L ω_n²).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$C = \\dfrac{1}{[[=L/1000]] \\times (2\\pi \\times [[=n*50]])^2} \\approx$ [[=1/(L/1000*(2*pi*n*50)^2)*1e6:3]] µF."
+    }
+   ]
+  },
+  {
+   "id": "X-QE-03-d",
+   "notions": [
+    "S-QE-03"
+   ],
+   "title": "Inductance de ligne et harmoniques",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "X1": {
+     "unit": "",
+     "values": [
+      0.1,
+      0.2,
+      0.5
+     ]
+    },
+    "n": {
+     "unit": "",
+     "values": [
+      5,
+      7,
+      11,
+      13
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une inductance de ligne a une réactance de [[X1]] Ω à 50 Hz."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Réactance pour l'harmonique [[n]] (Ω) ?",
+     "answer": "n*X1",
+     "unit": "Ω",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Une inductance de ligne en amont d'un variateur :",
+     "choices": [
+      "atténue les courants harmoniques",
+      "augmente le THD",
+      "relève le facteur de puissance à 1"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "X_n = n X₁.",
+   "method": "La réactance croît avec la fréquence.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$X_{[[n]]} = [[n]] \\times [[X1]] = [[=n*X1]]$ Ω."
+    }
+   ]
+  },
+  {
+   "id": "X-QE-03-e",
+   "notions": [
+    "S-QE-03"
+   ],
+   "title": "Rang d'accord d'un filtre",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "L": {
+     "unit": "",
+     "values": [
+      2,
+      4
+     ]
+    },
+    "Cc": {
+     "unit": "",
+     "values": [
+      100,
+      200,
+      400
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un filtre LC série a $L = [[L]]$ mH et $C = [[Cc]]$ µF ; réseau 50 Hz."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Fréquence d'accord (Hz) ?",
+     "answer": "1/(2*pi*sqrt(L/1000*Cc*1e-6))",
+     "unit": "Hz",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Rang correspondant ?",
+     "answer": "1/(2*pi*sqrt(L/1000*Cc*1e-6))/50",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "f_r = 1/(2π√(LC)).",
+   "method": "Rang = f_r/50.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$f_r \\approx$ [[=1/(2*pi*sqrt(L/1000*Cc*1e-6)):3|Hz]] soit le rang [[=1/(2*pi*sqrt(L/1000*Cc*1e-6))/50:3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-QE-04-c",
+   "notions": [
+    "S-QE-04"
+   ],
+   "title": "Bobine de lissage d'un hacheur",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "E0": {
+     "unit": "",
+     "values": [
+      48,
+      200,
+      600
+     ]
+    },
+    "f": {
+     "unit": "",
+     "values": [
+      5,
+      10,
+      20
+     ]
+    },
+    "dI": {
+     "unit": "",
+     "values": [
+      0.5,
+      1,
+      2
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Hacheur série : $E = [[E0]]$ V, fréquence [[f]] kHz. On veut une ondulation de courant d'au plus [[dI]] A."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Inductance minimale $L = \\dfrac{E}{4 f \\Delta I}$ (mH) ?",
+     "answer": "E0/(4*f*1000*dI)*1000",
+     "unit": "mH",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Ondulation maximale à α = 0,5.",
+   "method": "Dimensionner au pire cas.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$L = \\dfrac{[[E0]]}{4 \\times [[=f*1000]] \\times [[dI]]} \\approx$ [[=E0/(4*f*1000*dI)*1000:3]] mH."
+    }
+   ]
+  },
+  {
+   "id": "X-QE-04-d",
+   "notions": [
+    "S-QE-04"
+   ],
+   "title": "Ondulation d'un redresseur filtré",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "I": {
+     "unit": "",
+     "values": [
+      0.5,
+      1,
+      2
+     ]
+    },
+    "Cc": {
+     "unit": "",
+     "values": [
+      1000,
+      2200,
+      4700
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un pont de Graëtz (réseau 50 Hz) suivi d'un condensateur de [[Cc]] µF alimente une charge de [[I]] A."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Ondulation crête à crête $\\Delta U \\approx \\dfrac{I}{2 f C}$ (V) ?",
+     "answer": "I/(2*50*Cc*1e-6)",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Le condensateur se recharge 100 fois par seconde.",
+   "method": "ΔU ≈ I/(2fC).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\Delta U \\approx \\dfrac{[[I]]}{100 \\times [[Cc]] \\times 10^{-6}} \\approx$ [[=I/(2*50*Cc*1e-6):3|V]]."
+    }
+   ]
+  },
+  {
+   "id": "X-QE-04-e",
+   "notions": [
+    "S-QE-04"
+   ],
+   "title": "Choisir le condensateur de filtrage",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "I": {
+     "unit": "",
+     "values": [
+      0.2,
+      1,
+      3
+     ]
+    },
+    "dU": {
+     "unit": "",
+     "values": [
+      0.5,
+      1,
+      2
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Après un redressement double alternance (50 Hz), on veut une ondulation inférieure à [[dU]] V pour un courant de [[I]] A."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Capacité minimale (µF) ?",
+     "answer": "I/(2*50*dU)*1e6",
+     "unit": "µF",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "En continu, on filtre la tension avec :",
+     "choices": [
+      "un condensateur en parallèle",
+      "une bobine en parallèle",
+      "une résistance en série"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "C = I/(2 f ΔU).",
+   "method": "Le courant est lissé par une bobine en série.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$C = \\dfrac{[[I]]}{100 \\times [[dU]]} \\approx$ [[=I/(2*50*dU)*1e6:3]] µF."
+    }
+   ]
+  },
+  {
+   "id": "X-QE-05-c",
+   "notions": [
+    "S-QE-05"
+   ],
+   "title": "Couplages électromagnétiques",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "f": {
+     "unit": "",
+     "values": [
+      10000000.0,
+      100000000.0,
+      1000000000.0
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une perturbation électromagnétique de [[f]] Hz est émise par un convertisseur."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Une perturbation transmise par les câbles d'alimentation est dite :",
+     "choices": [
+      "conduite",
+      "rayonnée",
+      "thermique"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Longueur d'onde (m) ?",
+     "answer": "3e8/f",
+     "unit": "m",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "numeric",
+     "prompt": "Longueur d'un câble se comportant en antenne quart d'onde (m) ?",
+     "answer": "3e8/f/4",
+     "unit": "m",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "λ = c/f.",
+   "method": "Un conducteur de longueur λ/4 rayonne efficacement.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\lambda \\approx$ [[=3e8/f:3|m]] ; $\\lambda/4 \\approx$ [[=3e8/f/4:3|m]]."
+    }
+   ]
+  },
+  {
+   "id": "X-QE-05-d",
+   "notions": [
+    "S-QE-05"
+   ],
+   "title": "Atténuation d'un blindage",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "A": {
+     "unit": "",
+     "values": [
+      20,
+      40,
+      60
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un câble blindé atténue une perturbation de [[A]] dB."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Facteur de réduction de la tension perturbatrice ?",
+     "answer": "10^(A/20)",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Pour être efficace en haute fréquence, le blindage est relié à la masse :",
+     "choices": [
+      "aux deux extrémités, par une liaison courte",
+      "par un long fil en tire-bouchon",
+      "jamais"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "A = 20 log(U₁/U₂).",
+   "method": "U₁/U₂ = 10^{A/20}.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$10^{[[A]]/20} = [[=10^(A/20)]]$."
+    }
+   ]
+  },
+  {
+   "id": "X-QE-05-e",
+   "notions": [
+    "S-QE-05"
+   ],
+   "title": "Efficacité d'un filtre CEM",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "U1": {
+     "unit": "",
+     "values": [
+      2,
+      5,
+      10
+     ]
+    },
+    "U2": {
+     "unit": "",
+     "values": [
+      0.01,
+      0.05,
+      0.2
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Avant filtre, la tension parasite vaut [[U1]] V ; après filtre, [[U2]] V."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Atténuation du filtre (dB) ?",
+     "answer": "20*log(U1/U2)",
+     "unit": "dB",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Une bonne pratique d'installation :",
+     "choices": [
+      "séparer les câbles de puissance et de signal",
+      "regrouper tous les câbles dans un même chemin",
+      "supprimer les masses"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "A = 20 log(U₁/U₂).",
+   "method": "Rapport de tensions en dB.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$A = 20\\log([[U1]]/[[U2]]) \\approx$ [[=20*log(U1/U2):3]] dB."
+    }
+   ]
+  },
+  {
+   "id": "X-MA-01-c",
+   "notions": [
+    "S-CV-01"
+   ],
+   "title": "Vitesse de synchronisme",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "f": {
+     "unit": "",
+     "values": [
+      50,
+      60
+     ]
+    },
+    "p": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un moteur à champ tournant à [[p]] paire(s) de pôles est alimenté à [[f]] Hz."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Vitesse de synchronisme (tr/min) ?",
+     "answer": "60*f/p",
+     "unit": "tr/min",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "n_s = 60 f/p.",
+   "method": "p = nombre de paires de pôles.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$n_s = 60 \\times [[f]]/[[p]] = [[=60*f/p]]$ tr/min."
+    }
+   ]
+  },
+  {
+   "id": "X-MA-01-d",
+   "notions": [
+    "S-CV-01"
+   ],
+   "title": "Quadrants de fonctionnement",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "Cm": {
+     "unit": "",
+     "values": [
+      50,
+      -50,
+      120
+     ]
+    },
+    "n": {
+     "unit": "",
+     "values": [
+      1500,
+      -1500,
+      1000
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une machine tourne à [[n]] tr/min en exerçant un couple de [[Cm]] N·m (signes comptés dans un même sens)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Puissance mécanique fournie par la machine (kW) ?",
+     "answer": "Cm*2*pi*n/60/1000",
+     "unit": "kW",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "La machine fonctionne-t-elle en moteur ?",
+     "choices": [
+      "Oui",
+      "Non"
+     ],
+     "correct": 0,
+     "correctExpr": "1 - (gt(Cm*n, 0))"
+    },
+    {
+     "id": "q3",
+     "kind": "choice",
+     "prompt": "Couple et vitesse de signes opposés signifient :",
+     "choices": [
+      "un fonctionnement en frein (génératrice)",
+      "un fonctionnement en moteur",
+      "une machine à l'arrêt"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "P = C Ω : positive en moteur.",
+   "method": "Quadrants 1 et 3 : moteur ; 2 et 4 : frein.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P = [[Cm]] \\times 2\\pi \\times [[n]]/60 \\approx$ [[=Cm*2*pi*n/60/1000:3]] kW."
+    }
+   ]
+  },
+  {
+   "id": "X-MA-01-e",
+   "notions": [
+    "S-CV-01"
+   ],
+   "title": "Nombre de pôles",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "ns": {
+     "unit": "",
+     "values": [
+      3000,
+      1500,
+      1000,
+      750
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un moteur asynchrone alimenté à 50 Hz a une vitesse de synchronisme de [[ns]] tr/min."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Nombre de paires de pôles ?",
+     "answer": "3000/ns",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Nombre de pôles ?",
+     "answer": "6000/ns",
+     "unit": "",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "p = 60 f / n_s.",
+   "method": "Nombre de pôles = 2p.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$p = 3000/[[ns]] = [[=3000/ns]]$, soit [[=6000/ns]] pôles."
+    }
+   ]
+  },
+  {
+   "id": "X-MA-02-c",
+   "notions": [
+    "S-CV-02"
+   ],
+   "title": "Lire la plaque d'un moteur asynchrone",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "Pu": {
+     "unit": "",
+     "values": [
+      4,
+      7.5,
+      15
+     ]
+    },
+    "I": {
+     "unit": "",
+     "values": [
+      8.2,
+      14.8,
+      28.5
+     ]
+    },
+    "c": {
+     "unit": "",
+     "values": [
+      0.82,
+      0.84,
+      0.86
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Plaque : 400 V Δ / 690 V Y ; [[Pu]] kW ; [[I]] A (Δ) ; $\\cos\\varphi = [[c]]$. Réseau : 400 V."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Sur un réseau 400 V, on couple ce moteur en :",
+     "choices": [
+      "triangle",
+      "étoile",
+      "zigzag"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Puissance absorbée (kW) ?",
+     "answer": "sqrt(3)*400*I*c/1000",
+     "unit": "kW",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "numeric",
+     "prompt": "Rendement (%) ?",
+     "answer": "100*Pu/(sqrt(3)*400*I*c/1000)",
+     "unit": "%",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Chaque enroulement supporte 400 V.",
+   "method": "P_a = √3 U I cos φ ; η = P_u/P_a.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P_a \\approx$ [[=sqrt(3)*400*I*c/1000:3]] kW ; $\\eta \\approx$ [[=100*Pu/(sqrt(3)*400*I*c/1000):3]] %."
+    }
+   ]
+  },
+  {
+   "id": "X-MA-02-d",
+   "notions": [
+    "S-CV-02"
+   ],
+   "title": "Couple nominal",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "Pu": {
+     "unit": "",
+     "values": [
+      1.5,
+      5.5,
+      11,
+      22
+     ]
+    },
+    "n": {
+     "unit": "",
+     "values": [
+      1440,
+      2910,
+      965
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Plaque : [[Pu]] kW à [[n]] tr/min."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Couple utile nominal (N·m) ?",
+     "answer": "Pu*1000/(2*pi*n/60)",
+     "unit": "N·m",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "C = P/Ω.",
+   "method": "Ω = 2πn/60.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$C_n = \\dfrac{[[=Pu*1000]]}{2\\pi \\times [[n]]/60} \\approx$ [[=Pu*1000/(2*pi*n/60):3]] N·m."
+    }
+   ]
+  },
+  {
+   "id": "X-MA-02-e",
+   "notions": [
+    "S-CV-02"
+   ],
+   "title": "Glissement nominal",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "n": {
+     "unit": "",
+     "values": [
+      1420,
+      1450,
+      1470
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un moteur 4 pôles (50 Hz) a une vitesse nominale de [[n]] tr/min."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Glissement (%) ?",
+     "answer": "100*(1500 - n)/1500",
+     "unit": "%",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "g = (n_s − n)/n_s.",
+   "method": "4 pôles : n_s = 1500 tr/min.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$g = (1500 - [[n]])/1500 \\approx$ [[=100*(1500-n)/1500:3]] %."
+    }
+   ]
+  },
+  {
+   "id": "X-MA-03-c",
+   "notions": [
+    "S-CV-03"
+   ],
+   "title": "Rendement par les pertes",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "Pu": {
+     "unit": "",
+     "values": [
+      5,
+      11,
+      30
+     ]
+    },
+    "pt": {
+     "unit": "",
+     "values": [
+      0.5,
+      1.2,
+      2.5
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un moteur fournit [[Pu]] kW ; ses pertes totales valent [[pt]] kW."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Rendement (%) ?",
+     "answer": "100*Pu/(Pu + pt)",
+     "unit": "%",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "η = Pu/(Pu + pertes).",
+   "method": "Méthode des pertes séparées.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\eta = [[Pu]]/[[=Pu+pt]] \\approx$ [[=100*Pu/(Pu+pt):3]] %."
+    }
+   ]
+  },
+  {
+   "id": "X-MA-03-d",
+   "notions": [
+    "S-CV-03"
+   ],
+   "title": "Bilan d'un moteur asynchrone",
+   "difficulty": 3,
+   "validated": false,
+   "params": {
+    "Pa": {
+     "unit": "",
+     "values": [
+      10,
+      20
+     ]
+    },
+    "pjs": {
+     "unit": "",
+     "values": [
+      0.4,
+      0.6
+     ]
+    },
+    "pfs": {
+     "unit": "",
+     "values": [
+      0.2,
+      0.3
+     ]
+    },
+    "g": {
+     "unit": "",
+     "values": [
+      3,
+      4,
+      5
+     ]
+    },
+    "pm": {
+     "unit": "",
+     "values": [
+      0.1,
+      0.2
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Moteur asynchrone : $P_a = [[Pa]]$ kW, pertes Joule stator [[pjs]] kW, pertes fer stator [[pfs]] kW, glissement [[g]] %, pertes mécaniques [[pm]] kW."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Puissance transmise au rotor (kW) ?",
+     "answer": "Pa - pjs - pfs",
+     "unit": "kW",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Pertes Joule rotor (kW) ?",
+     "answer": "g/100*(Pa - pjs - pfs)",
+     "unit": "kW",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "numeric",
+     "prompt": "Puissance utile (kW) ?",
+     "answer": "(1 - g/100)*(Pa - pjs - pfs) - pm",
+     "unit": "kW",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "P_jr = g P_tr.",
+   "method": "Arbre des puissances.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P_{tr} = [[=Pa-pjs-pfs]]$ kW ; $P_{jr} \\approx$ [[=g/100*(Pa-pjs-pfs):3]] kW ; $P_u \\approx$ [[=(1-g/100)*(Pa-pjs-pfs)-pm:3]] kW."
+    }
+   ]
+  },
+  {
+   "id": "X-MA-03-e",
+   "notions": [
+    "S-CV-03"
+   ],
+   "title": "Bilan d'un moteur à courant continu",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "U": {
+     "unit": "",
+     "values": [
+      220,
+      440
+     ]
+    },
+    "I": {
+     "unit": "",
+     "values": [
+      10,
+      25
+     ]
+    },
+    "R": {
+     "unit": "",
+     "values": [
+      0.5,
+      1
+     ]
+    },
+    "pc": {
+     "unit": "",
+     "values": [
+      150,
+      300
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "MCC à excitation indépendante (excitation non comptée) : $U = [[U]]$ V, $I = [[I]]$ A, $R = [[R]]$ Ω, pertes collectives [[pc]] W."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Puissance absorbée par l'induit (W) ?",
+     "answer": "U*I",
+     "unit": "W",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Puissance utile (W) ?",
+     "answer": "U*I - R*I^2 - pc",
+     "unit": "W",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "P_u = U I − R I² − p_c.",
+   "method": "Pertes Joule induit + pertes collectives.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P_a = [[=U*I]]$ W ; $P_u = [[=U*I]] - [[=R*I^2]] - [[pc]] = [[=U*I-R*I^2-pc]]$ W."
+    }
+   ]
+  },
+  {
+   "id": "X-MA-04-c",
+   "notions": [
+    "S-CV-04"
+   ],
+   "title": "Vitesse d'un moteur à courant continu",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "U": {
+     "unit": "",
+     "values": [
+      220,
+      240
+     ]
+    },
+    "R": {
+     "unit": "",
+     "values": [
+      0.5,
+      1,
+      2
+     ]
+    },
+    "I": {
+     "unit": "",
+     "values": [
+      10,
+      20
+     ]
+    },
+    "k": {
+     "unit": "",
+     "values": [
+      1.2,
+      1.5,
+      2
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "MCC à excitation constante : $U = [[U]]$ V, $R = [[R]]$ Ω, $I = [[I]]$ A, $E = k\\Omega$ avec $k = [[k]]$ V·s/rad."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "F.é.m. (V) ?",
+     "answer": "U - R*I",
+     "unit": "V",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Vitesse (tr/min) ?",
+     "answer": "(U - R*I)/k*60/(2*pi)",
+     "unit": "tr/min",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "U = E + R I.",
+   "method": "Ω = E/k.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$E = [[=U-R*I]]$ V ; $n = \\dfrac{[[=U-R*I]]}{[[k]]} \\times \\dfrac{60}{2\\pi} \\approx$ [[=(U-R*I)/k*60/(2*pi):4]] tr/min."
+    }
+   ]
+  },
+  {
+   "id": "X-MA-04-d",
+   "notions": [
+    "S-CV-04"
+   ],
+   "title": "Couple d'un moteur à courant continu",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "k": {
+     "unit": "",
+     "values": [
+      1,
+      1.5,
+      2.2
+     ]
+    },
+    "I": {
+     "unit": "",
+     "values": [
+      5,
+      12,
+      30
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un MCC à flux constant ($k = [[k]]$ N·m/A) absorbe [[I]] A."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Couple électromagnétique (N·m) ?",
+     "answer": "k*I",
+     "unit": "N·m",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "À flux constant, le couple est proportionnel :",
+     "choices": [
+      "au courant d'induit",
+      "à la tension",
+      "à la vitesse"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "C = k I.",
+   "method": "Même constante k que pour E = k Ω.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$C = [[k]] \\times [[I]] = [[=k*I]]$ N·m."
+    }
+   ]
+  },
+  {
+   "id": "X-MA-04-e",
+   "notions": [
+    "S-CV-04"
+   ],
+   "title": "F.é.m. et vitesse",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "E1": {
+     "unit": "",
+     "values": [
+      180,
+      220
+     ]
+    },
+    "n1": {
+     "unit": "",
+     "values": [
+      1500,
+      2000
+     ]
+    },
+    "n2": {
+     "unit": "",
+     "values": [
+      600,
+      1000,
+      1200
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "À flux constant, un MCC a une f.é.m. de [[E1]] V à [[n1]] tr/min."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "F.é.m. à [[n2]] tr/min (V) ?",
+     "answer": "E1*n2/n1",
+     "unit": "V",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "E est proportionnelle à la vitesse.",
+   "method": "E₂ = E₁ n₂/n₁.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$E_2 = [[E1]] \\times [[n2]]/[[n1]] = [[=E1*n2/n1]]$ V."
+    }
+   ]
+  },
+  {
+   "id": "X-MA-05-c",
+   "notions": [
+    "S-CV-05"
+   ],
+   "title": "Démarrage direct d'un MCC",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "U": {
+     "unit": "",
+     "values": [
+      220,
+      440
+     ]
+    },
+    "R": {
+     "unit": "",
+     "values": [
+      0.4,
+      0.8
+     ]
+    },
+    "k": {
+     "unit": "",
+     "values": [
+      1.5,
+      2
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un MCC ($R = [[R]]$ Ω, $k = [[k]]$) est mis directement sous [[U]] V à l'arrêt."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Courant de démarrage (A) ?",
+     "answer": "U/R",
+     "unit": "A",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Couple de démarrage (N·m) ?",
+     "answer": "k*U/R",
+     "unit": "N·m",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "À l'arrêt, E = 0.",
+   "method": "I_d = U/R ; C_d = k I_d.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$I_d = [[U]]/[[R]] = [[=U/R]]$ A ; $C_d = [[=k*U/R]]$ N·m."
+    }
+   ]
+  },
+  {
+   "id": "X-MA-05-d",
+   "notions": [
+    "S-CV-05"
+   ],
+   "title": "Point de fonctionnement d'un moteur asynchrone",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "a": {
+     "unit": "",
+     "values": [
+      0.5,
+      0.8,
+      1.2
+     ]
+    },
+    "Cr": {
+     "unit": "",
+     "values": [
+      20,
+      30,
+      40
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Dans sa zone utile, le couple d'un moteur (n_s = 1500 tr/min) vaut $C = [[a]](1500 - n)$. Il entraîne une charge à couple constant de [[Cr]] N·m."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Vitesse de fonctionnement (tr/min) ?",
+     "answer": "1500 - Cr/a",
+     "unit": "tr/min",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "Régime permanent : C = C_r.",
+   "method": "n = n_s − C_r/a.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$n = 1500 - [[Cr]]/[[a]] \\approx$ [[=1500-Cr/a:4]] tr/min."
+    }
+   ]
+  },
+  {
+   "id": "X-MA-05-e",
+   "notions": [
+    "S-CV-05"
+   ],
+   "title": "Rhéostat de démarrage",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "U": {
+     "unit": "",
+     "values": [
+      220,
+      440
+     ]
+    },
+    "R": {
+     "unit": "",
+     "values": [
+      0.5,
+      1
+     ]
+    },
+    "In": {
+     "unit": "",
+     "values": [
+      20,
+      40
+     ]
+    },
+    "x": {
+     "unit": "",
+     "values": [
+      1.5,
+      2
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Pour un MCC ($R = [[R]]$ Ω, $U = [[U]]$ V), on limite le courant de démarrage à [[x]] fois le courant nominal [[In]] A."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Résistance additionnelle (Ω) ?",
+     "answer": "U/(x*In) - R",
+     "unit": "Ω",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "I_d = U/(R + R_h).",
+   "method": "R_h = U/I_d − R.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$R_h = \\dfrac{[[U]]}{[[=x*In]]} - [[R]] \\approx$ [[=U/(x*In)-R:3|Ω]]."
+    }
+   ]
+  },
+  {
+   "id": "X-MA-06-c",
+   "notions": [
+    "S-CV-06"
+   ],
+   "title": "Loi U/f constant",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "f": {
+     "unit": "",
+     "values": [
+      10,
+      25,
+      35,
+      45
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un variateur alimente un moteur 400 V / 50 Hz en respectant $U/f$ constant."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Tension appliquée à [[f]] Hz (V) ?",
+     "answer": "400*f/50",
+     "unit": "V",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Garder U/f constant permet de conserver :",
+     "choices": [
+      "le flux, donc le couple disponible",
+      "la vitesse",
+      "la fréquence"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "U/f = 400/50 = 8 V/Hz.",
+   "method": "U = 8 f.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$U = 8 \\times [[f]] = [[=8*f]]$ V."
+    }
+   ]
+  },
+  {
+   "id": "X-MA-06-d",
+   "notions": [
+    "S-CV-06"
+   ],
+   "title": "Vitesse sous variateur",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "f": {
+     "unit": "",
+     "values": [
+      20,
+      30,
+      40
+     ]
+    },
+    "dn": {
+     "unit": "",
+     "values": [
+      40,
+      50
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Moteur 4 pôles sous U/f constant ; à couple constant, l'écart entre vitesse de synchronisme et vitesse réelle reste de [[dn]] tr/min."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Vitesse de synchronisme à [[f]] Hz (tr/min) ?",
+     "answer": "60*f/2",
+     "unit": "tr/min",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Vitesse du moteur (tr/min) ?",
+     "answer": "30*f - dn",
+     "unit": "tr/min",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "Les caractéristiques se translatent parallèlement.",
+   "method": "n = n_s − Δn.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$n_s = [[=30*f]]$ tr/min ; $n = [[=30*f-dn]]$ tr/min."
+    }
+   ]
+  },
+  {
+   "id": "X-MA-06-e",
+   "notions": [
+    "S-CV-06"
+   ],
+   "title": "Fréquence pour une vitesse donnée",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "n": {
+     "unit": "",
+     "values": [
+      600,
+      900,
+      1200
+     ]
+    },
+    "dn": {
+     "unit": "",
+     "values": [
+      30,
+      45
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un moteur 4 pôles sous U/f constant présente un écart de vitesse constant de [[dn]] tr/min. On souhaite [[n]] tr/min."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Fréquence à régler (Hz) ?",
+     "answer": "2*(n + dn)/60",
+     "unit": "Hz",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "n_s = n + Δn puis f = p n_s/60.",
+   "method": "p = 2.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$f = 2 \\times [[=n+dn]]/60 \\approx$ [[=2*(n+dn)/60:3|Hz]]."
+    }
+   ]
+  },
+  {
+   "id": "X-MA-07-c",
+   "notions": [
+    "S-CV-07"
+   ],
+   "title": "Fréquence d'un alternateur",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "p": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      6,
+      24
+     ]
+    },
+    "n": {
+     "unit": "",
+     "values": [
+      3000,
+      3600,
+      1500,
+      1800,
+      500,
+      600,
+      125,
+      150
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [
+    "p*n/60 > 45",
+    "p*n/60 < 65"
+   ],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un alternateur à [[p]] paire(s) de pôles tourne à [[n]] tr/min."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Fréquence produite (Hz) ?",
+     "answer": "p*n/60",
+     "unit": "Hz",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "f = p n/60.",
+   "method": "Relation de synchronisme.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$f = [[p]] \\times [[n]]/60 = [[=p*n/60:3]]$ Hz."
+    }
+   ]
+  },
+  {
+   "id": "X-MA-07-d",
+   "notions": [
+    "S-CV-07"
+   ],
+   "title": "Modèle de Behn-Eschenburg",
+   "difficulty": 3,
+   "validated": false,
+   "params": {
+    "V": {
+     "unit": "",
+     "values": [
+      230,
+      400
+     ]
+    },
+    "X": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      4
+     ]
+    },
+    "I": {
+     "unit": "",
+     "values": [
+      20,
+      50
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un alternateur (une phase : $\\underline E = \\underline V + jX\\underline I$, $X = [[X]]$ Ω) débite [[I]] A sous $V = [[V]]$ V sur une charge résistive ($\\underline I$ en phase avec $\\underline V$)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "F.é.m. à vide nécessaire $E$ (V) ?",
+     "answer": "sqrt(V^2 + (X*I)^2)",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Angle interne entre $\\underline E$ et $\\underline V$ (°) ?",
+     "answer": "deg(atan(X*I/V))",
+     "unit": "°",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "V et XI sont en quadrature.",
+   "method": "E = √(V² + (XI)²).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$E = \\sqrt{[[V]]^2 + [[=X*I]]^2} \\approx$ [[=sqrt(V^2+(X*I)^2):4|V]] ; $\\delta \\approx$ [[=deg(atan(X*I/V)):3]]°."
+    }
+   ]
+  },
+  {
+   "id": "X-MA-07-e",
+   "notions": [
+    "S-CV-07"
+   ],
+   "title": "Moteur synchrone",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "p": {
+     "unit": "",
+     "values": [
+      2,
+      3,
+      4
+     ]
+    },
+    "Pu": {
+     "unit": "",
+     "values": [
+      30,
+      75,
+      200
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un moteur synchrone à [[p]] paires de pôles, alimenté à 50 Hz, fournit [[Pu]] kW."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Vitesse (tr/min) ?",
+     "answer": "3000/p",
+     "unit": "tr/min",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Couple utile (N·m) ?",
+     "answer": "Pu*1000/(2*pi*50/p)",
+     "unit": "N·m",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "choice",
+     "prompt": "La vitesse d'un moteur synchrone :",
+     "choices": [
+      "est imposée par la fréquence, quel que soit le couple",
+      "diminue quand le couple augmente",
+      "dépend de la tension seulement"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "n = 60 f/p ; C = P/Ω.",
+   "method": "Ω = 2π f/p.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$n = [[=3000/p:4]]$ tr/min ; $C \\approx$ [[=Pu*1000/(2*pi*50/p):3]] N·m."
+    }
+   ]
+  }
+ ]
+}

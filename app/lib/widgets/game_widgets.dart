@@ -160,7 +160,7 @@ class WeekChart extends StatelessWidget {
               if (values[i] > 0) Text('${values[i]}', style: TextStyle(fontSize: 10.5, color: n.mid, fontFamily: kFontMono)),
               const SizedBox(height: 2),
               Container(
-                height: maxV == 0 ? 2 : math.max(2, (height - 34) * values[i] / maxV),
+                height: maxV == 0 ? 2 : math.max(2, (height - 52) * values[i] / maxV),
                 margin: const EdgeInsets.symmetric(horizontal: 5),
                 decoration: BoxDecoration(
                   color: values[i] >= goal && goal > 0 ? GameColors.gold : (i == 6 ? NColors.red : n.fg.withValues(alpha: 0.55)),

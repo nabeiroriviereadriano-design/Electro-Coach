@@ -1,0 +1,3221 @@
+{
+ "id": "sciences-complements-4",
+ "courses": [],
+ "examples": [],
+ "exercises": [
+  {
+   "id": "X-EM-01-c",
+   "notions": [
+    "S-EM-01"
+   ],
+   "title": "Champ entre deux plaques",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "U": {
+     "unit": "",
+     "values": [
+      1,
+      5,
+      20
+     ]
+    },
+    "d": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      10
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Deux électrodes planes distantes de [[d]] mm sont soumises à [[U]] kV. Rigidité diélectrique de l'air : environ 3 kV/mm."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Champ électrique (kV/mm) ?",
+     "answer": "U/d",
+     "unit": "kV/mm",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Y a-t-il risque d'amorçage dans l'air ?",
+     "choices": [
+      "Oui",
+      "Non"
+     ],
+     "correct": 0,
+     "correctExpr": "1 - (gt(U/d, 3))"
+    }
+   ],
+   "hint": "E = U/d entre plaques parallèles.",
+   "method": "Comparer E à la rigidité diélectrique.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$E = [[U]]/[[d]] =$ [[=U/d:3]] kV/mm."
+    }
+   ]
+  },
+  {
+   "id": "X-EM-01-d",
+   "notions": [
+    "S-EM-01"
+   ],
+   "title": "Épaisseur d'isolant",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "U": {
+     "unit": "",
+     "values": [
+      20,
+      63,
+      90
+     ]
+    },
+    "Ed": {
+     "unit": "",
+     "values": [
+      15,
+      20,
+      25
+     ]
+    },
+    "k": {
+     "unit": "",
+     "values": [
+      2,
+      3
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un isolant a une rigidité diélectrique de [[Ed]] kV/mm. Il doit tenir [[U]] kV avec un coefficient de sécurité de [[k]]."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Épaisseur minimale (mm) ?",
+     "answer": "k*U/Ed",
+     "unit": "mm",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "e = k U / E_d.",
+   "method": "On dimensionne pour k fois la tension.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$e = [[k]] \\times [[U]]/[[Ed]] \\approx$ [[=k*U/Ed:3]] mm."
+    }
+   ]
+  },
+  {
+   "id": "X-EM-01-e",
+   "notions": [
+    "S-EM-01"
+   ],
+   "title": "Force électrique sur une charge",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "q": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      5
+     ]
+    },
+    "Ev": {
+     "unit": "",
+     "values": [
+      1000,
+      5000,
+      20000
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une charge de [[q]] µC est placée dans un champ uniforme de [[Ev]] V/m."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Force subie (mN) ?",
+     "answer": "q*1e-6*Ev*1000",
+     "unit": "mN",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Pour une charge positive, la force est :",
+     "choices": [
+      "dans le sens du champ",
+      "opposée au champ",
+      "perpendiculaire au champ"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "F = q E.",
+   "method": "µC → C.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$F = [[q]] \\times 10^{-6} \\times [[Ev]] =$ [[=q*1e-6*Ev*1000:3]] mN."
+    }
+   ]
+  },
+  {
+   "id": "X-EM-02-c",
+   "notions": [
+    "S-EM-02"
+   ],
+   "title": "Champ dans un solénoïde",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "N": {
+     "unit": "",
+     "values": [
+      200,
+      500,
+      1000
+     ]
+    },
+    "I": {
+     "unit": "",
+     "values": [
+      0.5,
+      2,
+      5
+     ]
+    },
+    "L": {
+     "unit": "",
+     "values": [
+      20,
+      40
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un solénoïde long de [[L]] cm comporte [[N]] spires parcourues par [[I]] A. $\\mu_0 = 4\\pi \\times 10^{-7}$ H/m."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Champ magnétique au centre (mT) ?",
+     "answer": "4*pi*1e-7*N*I/(L/100)*1000",
+     "unit": "mT",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "B = μ₀ N I / L.",
+   "method": "L en mètres.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$B = 4\\pi \\times 10^{-7} \\times \\dfrac{[[N]] \\times [[I]]}{[[=L/100]]} \\approx$ [[=4*pi*1e-7*N*I/(L/100)*1000:3]] mT."
+    }
+   ]
+  },
+  {
+   "id": "X-EM-02-d",
+   "notions": [
+    "S-EM-02"
+   ],
+   "title": "Champ autour d'un câble",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "I": {
+     "unit": "",
+     "values": [
+      100,
+      400,
+      1000
+     ]
+    },
+    "r": {
+     "unit": "",
+     "values": [
+      5,
+      20,
+      100
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un câble rectiligne transporte [[I]] A. On se place à [[r]] cm de son axe."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Champ magnétique (µT) ?",
+     "answer": "4*pi*1e-7*I/(2*pi*r/100)*1e6",
+     "unit": "µT",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "B = μ₀ I / (2π r).",
+   "method": "Le champ décroît en 1/r.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$B = \\dfrac{4\\pi \\times 10^{-7} \\times [[I]]}{2\\pi \\times [[=r/100]]} \\approx$ [[=4*pi*1e-7*I/(2*pi*r/100)*1e6:3]] µT."
+    }
+   ]
+  },
+  {
+   "id": "X-EM-02-e",
+   "notions": [
+    "S-EM-02"
+   ],
+   "title": "Ordres de grandeur du champ magnétique",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "B": {
+     "unit": "",
+     "values": [
+      0.1,
+      0.5,
+      1.2
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un aimant au néodyme produit [[B]] T près de sa surface."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Ordre de grandeur du champ magnétique terrestre :",
+     "choices": [
+      "50 µT",
+      "50 mT",
+      "5 T"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Combien de fois le champ terrestre (50 µT) ?",
+     "answer": "B/50e-6",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Champ terrestre ≈ 5 × 10⁻⁵ T.",
+   "method": "Rapport des deux champs.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$[[B]]/(5 \\times 10^{-5}) \\approx$ [[=B/50e-6:3]] fois."
+    }
+   ]
+  },
+  {
+   "id": "X-EM-03-c",
+   "notions": [
+    "S-EM-03"
+   ],
+   "title": "Excitation et induction dans un noyau",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "N": {
+     "unit": "",
+     "values": [
+      100,
+      300,
+      500
+     ]
+    },
+    "I": {
+     "unit": "",
+     "values": [
+      0.2,
+      0.5,
+      1
+     ]
+    },
+    "l": {
+     "unit": "",
+     "values": [
+      20,
+      30,
+      50
+     ]
+    },
+    "mur": {
+     "unit": "",
+     "values": [
+      1000,
+      2000,
+      4000
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un circuit magnétique de longueur moyenne [[l]] cm porte [[N]] spires parcourues par [[I]] A ; perméabilité relative $\\mu_r = [[mur]]$ (zone linéaire)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Excitation $H = NI/l$ (A/m) ?",
+     "answer": "N*I/(l/100)",
+     "unit": "A/m",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Induction $B = \\mu_0 \\mu_r H$ (T) ?",
+     "answer": "4*pi*1e-7*mur*N*I/(l/100)",
+     "unit": "T",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "H = NI/l puis B = μ₀ μ_r H.",
+   "method": "Valable hors saturation.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$H \\approx$ [[=N*I/(l/100):3]] A/m ; $B \\approx$ [[=4*pi*1e-7*mur*N*I/(l/100):3|T]]."
+    }
+   ]
+  },
+  {
+   "id": "X-EM-03-d",
+   "notions": [
+    "S-EM-03"
+   ],
+   "title": "Pertes fer d'une tôle",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "p": {
+     "unit": "",
+     "values": [
+      1.1,
+      1.5,
+      2.3
+     ]
+    },
+    "m": {
+     "unit": "",
+     "values": [
+      50,
+      120,
+      400
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une tôle magnétique présente des pertes de [[p]] W/kg à 1,5 T et 50 Hz. Le circuit magnétique pèse [[m]] kg."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Pertes fer (W) ?",
+     "answer": "p*m",
+     "unit": "W",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Pour un transformateur, on choisit un matériau :",
+     "choices": [
+      "magnétique doux (cycle étroit)",
+      "magnétique dur (cycle large)",
+      "non magnétique"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Pertes = pertes massiques × masse.",
+   "method": "Un cycle étroit limite les pertes par hystérésis.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P_{fer} = [[p]] \\times [[m]] =$ [[=p*m:3|W]]."
+    }
+   ]
+  },
+  {
+   "id": "X-EM-03-e",
+   "notions": [
+    "S-EM-03"
+   ],
+   "title": "Pertes par hystérésis et fréquence",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "Ph": {
+     "unit": "",
+     "values": [
+      40,
+      80,
+      150
+     ]
+    },
+    "f2": {
+     "unit": "",
+     "values": [
+      60,
+      100,
+      400
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "À 50 Hz et induction maximale fixée, les pertes par hystérésis d'un noyau valent [[Ph]] W. Elles sont proportionnelles à la fréquence."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Pertes par hystérésis à [[f2]] Hz (W) ?",
+     "answer": "Ph*f2/50",
+     "unit": "W",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Les courants de Foucault sont réduits en :",
+     "choices": [
+      "feuilletant le circuit magnétique",
+      "augmentant l'épaisseur des tôles",
+      "supprimant l'isolation des tôles"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "P_h ∝ f à B_max constant.",
+   "method": "Règle de trois.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P_h = [[Ph]] \\times [[f2]]/50 =$ [[=Ph*f2/50:3|W]]."
+    }
+   ]
+  },
+  {
+   "id": "X-EM-04-c",
+   "notions": [
+    "S-EM-04"
+   ],
+   "title": "Loi de Faraday",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "N": {
+     "unit": "",
+     "values": [
+      50,
+      200,
+      500
+     ]
+    },
+    "dP": {
+     "unit": "",
+     "values": [
+      2,
+      5,
+      10
+     ]
+    },
+    "dt": {
+     "unit": "",
+     "values": [
+      5,
+      10,
+      50
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Le flux à travers chaque spire d'une bobine de [[N]] spires varie de [[dP]] mWb en [[dt]] ms."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur absolue de la f.é.m. induite (V) ?",
+     "answer": "N*dP/1000/(dt/1000)",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "|e| = N |ΔΦ|/Δt.",
+   "method": "mWb → Wb ; ms → s.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$|e| = [[N]] \\times \\dfrac{[[=dP/1000]]}{[[=dt/1000]]} \\approx$ [[=N*dP/1000/(dt/1000):3|V]]."
+    }
+   ]
+  },
+  {
+   "id": "X-EM-04-d",
+   "notions": [
+    "S-EM-04"
+   ],
+   "title": "Conducteur en mouvement",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "B": {
+     "unit": "",
+     "values": [
+      0.5,
+      0.8,
+      1.2
+     ]
+    },
+    "l": {
+     "unit": "",
+     "values": [
+      0.1,
+      0.3,
+      0.5
+     ]
+    },
+    "v": {
+     "unit": "",
+     "values": [
+      2,
+      5,
+      20
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une barre conductrice de [[l]] m se déplace à [[v]] m/s perpendiculairement à un champ de [[B]] T."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "F.é.m. induite (V) ?",
+     "answer": "B*l*v",
+     "unit": "V",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "e = B l v.",
+   "method": "Barre, vitesse et champ perpendiculaires deux à deux.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$e = [[B]] \\times [[l]] \\times [[v]] =$ [[=B*l*v:3|V]]."
+    }
+   ]
+  },
+  {
+   "id": "X-EM-04-e",
+   "notions": [
+    "S-EM-04"
+   ],
+   "title": "Flux et loi de Lenz",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "B": {
+     "unit": "",
+     "values": [
+      0.2,
+      0.5,
+      1
+     ]
+    },
+    "S": {
+     "unit": "",
+     "values": [
+      10,
+      50,
+      100
+     ]
+    },
+    "a": {
+     "unit": "",
+     "values": [
+      0,
+      30,
+      60
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une spire de [[S]] cm² est placée dans un champ uniforme de [[B]] T ; l'angle entre le champ et la normale à la spire vaut [[a]]°."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Flux magnétique (mWb) ?",
+     "answer": "B*S*1e-4*cos(rad(a))*1000",
+     "unit": "mWb",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "D'après la loi de Lenz, le courant induit :",
+     "choices": [
+      "s'oppose à la variation qui lui donne naissance",
+      "renforce toujours le champ",
+      "est toujours nul"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Φ = B S cos θ.",
+   "method": "S en m².",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\Phi = [[B]] \\times [[=S*1e-4]] \\times \\cos [[a]]° \\approx$ [[=B*S*1e-4*cos(rad(a))*1000:3]] mWb."
+    }
+   ]
+  },
+  {
+   "id": "X-EM-05-c",
+   "notions": [
+    "S-EM-05"
+   ],
+   "title": "L'expérience d'Œrsted (1820)",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "I": {
+     "unit": "",
+     "values": [
+      5,
+      10,
+      20
+     ]
+    },
+    "r": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      5
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "En 1820, Œrsted observe qu'un fil parcouru par un courant dévie une aiguille aimantée. On reprend l'expérience avec [[I]] A, l'aiguille étant à [[r]] cm du fil."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Œrsted a montré que :",
+     "choices": [
+      "un courant électrique crée un champ magnétique",
+      "un aimant crée un courant continu",
+      "la lumière est une onde"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Champ créé au niveau de l'aiguille $B = \\mu_0 I/(2\\pi r)$ (µT) ?",
+     "answer": "2e-7*I/(r/100)*1e6",
+     "unit": "µT",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "μ₀/(2π) = 2 × 10⁻⁷.",
+   "method": "Comparer au champ terrestre (≈ 50 µT).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$B = 2 \\times 10^{-7} \\times [[I]]/[[=r/100]] \\approx$ [[=2e-7*I/(r/100)*1e6:3]] µT."
+    }
+   ]
+  },
+  {
+   "id": "X-EM-05-d",
+   "notions": [
+    "S-EM-05"
+   ],
+   "title": "Faraday et l'induction (1831)",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "N": {
+     "unit": "",
+     "values": [
+      100,
+      300
+     ]
+    },
+    "dP": {
+     "unit": "",
+     "values": [
+      1,
+      4,
+      8
+     ]
+    },
+    "dt": {
+     "unit": "",
+     "values": [
+      10,
+      20
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "En 1831, Faraday découvre qu'un flux variable fait naître une tension dans une bobine. Une bobine de [[N]] spires voit son flux varier de [[dP]] mWb en [[dt]] ms."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "La découverte de Faraday est à la base :",
+     "choices": [
+      "des alternateurs et des transformateurs",
+      "des piles électrochimiques",
+      "des diodes"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Tension induite (V) ?",
+     "answer": "N*dP/dt",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "|e| = N ΔΦ/Δt.",
+   "method": "mWb/ms = Wb/s.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$|e| = [[N]] \\times [[dP]]/[[dt]] =$ [[=N*dP/dt:3|V]]."
+    }
+   ]
+  },
+  {
+   "id": "X-EM-05-e",
+   "notions": [
+    "S-EM-05"
+   ],
+   "title": "Maxwell et les ondes électromagnétiques",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "f": {
+     "unit": "",
+     "values": [
+      50,
+      100000000.0,
+      2400000000.0
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Vers 1865, Maxwell prédit l'existence d'ondes électromagnétiques se propageant à la vitesse de la lumière ($c = 3 \\times 10^8$ m/s). On considère une onde de [[f]] Hz."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Les équations de Maxwell unifient :",
+     "choices": [
+      "l'électricité, le magnétisme et la lumière",
+      "la mécanique et la chimie",
+      "la thermique et l'acoustique"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Longueur d'onde (m) ?",
+     "answer": "3e8/f",
+     "unit": "m",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "λ = c/f.",
+   "method": "Hertz confirmera ces ondes expérimentalement en 1888.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\lambda = 3 \\times 10^8/[[f]] \\approx$ [[=3e8/f:3|m]]."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-01-c",
+   "notions": [
+    "S-MO-01"
+   ],
+   "title": "Bilan d'un hacheur parfait",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "Ue": {
+     "unit": "",
+     "values": [
+      48,
+      300,
+      540
+     ]
+    },
+    "Us": {
+     "unit": "",
+     "values": [
+      12,
+      120,
+      220
+     ]
+    },
+    "Is": {
+     "unit": "",
+     "values": [
+      5,
+      10,
+      20
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [
+    "Us < Ue"
+   ],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un hacheur supposé parfait est alimenté sous [[Ue]] V ; il fournit [[Is]] A sous [[Us]] V."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Un hacheur réalise une conversion :",
+     "choices": [
+      "continu → continu",
+      "alternatif → continu",
+      "continu → alternatif"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Courant moyen absorbé (A) ?",
+     "answer": "Us*Is/Ue",
+     "unit": "A",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Convertisseur parfait : P_entrée = P_sortie.",
+   "method": "U_e I_e = U_s I_s.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$I_e = \\dfrac{[[Us]] \\times [[Is]]}{[[Ue]]} \\approx$ [[=Us*Is/Ue:3|A]]."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-01-d",
+   "notions": [
+    "S-MO-01"
+   ],
+   "title": "Bilan d'un onduleur",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "E0": {
+     "unit": "",
+     "values": [
+      48,
+      400,
+      600
+     ]
+    },
+    "Ps": {
+     "unit": "",
+     "values": [
+      1,
+      5,
+      10
+     ]
+    },
+    "eta": {
+     "unit": "",
+     "values": [
+      95,
+      97
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un onduleur alimenté sous [[E0]] V fournit [[Ps]] kW à une charge alternative ; rendement [[eta]] %."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "Un onduleur convertit :",
+     "choices": [
+      "du continu en alternatif",
+      "de l'alternatif en continu",
+      "du continu en continu"
+     ],
+     "correct": 0
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Courant moyen absorbé côté continu (A) ?",
+     "answer": "Ps*1000/(eta/100)/E0",
+     "unit": "A",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "P_e = P_s/η = E I.",
+   "method": "I = P_e/E.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P_e \\approx$ [[=Ps*1000/(eta/100):3|W]] ; $I \\approx$ [[=Ps*1000/(eta/100)/E0:3|A]]."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-01-e",
+   "notions": [
+    "S-MO-01"
+   ],
+   "title": "Freinage avec renvoi d'énergie",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "Cf": {
+     "unit": "",
+     "values": [
+      20,
+      50,
+      100
+     ]
+    },
+    "n": {
+     "unit": "",
+     "values": [
+      1000,
+      1500,
+      3000
+     ]
+    },
+    "eta": {
+     "unit": "",
+     "values": [
+      85,
+      90
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Pendant un freinage, un moteur exerce un couple de [[Cf]] N·m à [[n]] tr/min. La chaîne moteur + variateur a un rendement de [[eta]] % et est réversible."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Puissance mécanique de freinage (kW) ?",
+     "answer": "Cf*2*pi*n/60/1000",
+     "unit": "kW",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Puissance renvoyée vers le réseau (kW) ?",
+     "answer": "Cf*2*pi*n/60/1000*eta/100",
+     "unit": "kW",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q3",
+     "kind": "choice",
+     "prompt": "Pour renvoyer l'énergie, le convertisseur doit être réversible :",
+     "choices": [
+      "en puissance (courant ou tension)",
+      "en fréquence seulement",
+      "en couleur"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "P = C Ω.",
+   "method": "Une partie de l'énergie est perdue dans la chaîne.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P \\approx$ [[=Cf*2*pi*n/60/1000:3|kW]] ; renvoyé ≈ [[=Cf*2*pi*n/60/1000*eta/100:3|kW]]."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-02-c",
+   "notions": [
+    "S-MO-02"
+   ],
+   "title": "État d'une diode",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "VA": {
+     "unit": "",
+     "values": [
+      5,
+      12,
+      0.3,
+      -3
+     ]
+    },
+    "VK": {
+     "unit": "",
+     "values": [
+      0,
+      4,
+      2
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une diode (seuil 0,7 V) a son anode au potentiel [[VA]] V et sa cathode au potentiel [[VK]] V (avant conduction)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "choice",
+     "prompt": "La diode est-elle passante ?",
+     "choices": [
+      "Oui",
+      "Non"
+     ],
+     "correct": 0,
+     "correctExpr": "1 - (gt(VA - VK, 0.7))"
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Une diode bloquée se comporte comme :",
+     "choices": [
+      "un interrupteur ouvert",
+      "un interrupteur fermé",
+      "une source de courant"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Passante si V_A − V_K dépasse le seuil.",
+   "method": "Comparer V_AK au seuil.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$V_{AK} = [[VA]] - ([[VK]]) = [[=VA-VK]]$ V."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-02-d",
+   "notions": [
+    "S-MO-02"
+   ],
+   "title": "Pertes en conduction d'une diode",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "us": {
+     "unit": "",
+     "values": [
+      0.7,
+      1,
+      1.2
+     ]
+    },
+    "rd": {
+     "unit": "",
+     "values": [
+      5,
+      10,
+      20
+     ]
+    },
+    "Im": {
+     "unit": "",
+     "values": [
+      5,
+      10,
+      20
+     ]
+    },
+    "Ie": {
+     "unit": "",
+     "values": [
+      8,
+      15,
+      30
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [
+    "Ie > Im"
+   ],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une diode (seuil [[us]] V, résistance dynamique [[rd]] mΩ) conduit un courant de valeur moyenne [[Im]] A et de valeur efficace [[Ie]] A."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Pertes en conduction $P = U_s I_{moy} + r_d I_{eff}^2$ (W) ?",
+     "answer": "us*Im + rd/1000*Ie^2",
+     "unit": "W",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Modèle seuil + résistance.",
+   "method": "Deux termes : seuil × moyenne, résistance × efficace².",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P = [[us]] \\times [[Im]] + [[=rd/1000]] \\times [[Ie]]^2 \\approx$ [[=us*Im+rd/1000*Ie^2:3|W]]."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-02-e",
+   "notions": [
+    "S-MO-02"
+   ],
+   "title": "Pertes par commutation d'un IGBT",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "Eon": {
+     "unit": "",
+     "values": [
+      1,
+      2.5,
+      5
+     ]
+    },
+    "Eoff": {
+     "unit": "",
+     "values": [
+      1.5,
+      3,
+      6
+     ]
+    },
+    "f": {
+     "unit": "",
+     "values": [
+      4,
+      8,
+      16
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un IGBT dissipe [[Eon]] mJ à la fermeture et [[Eoff]] mJ à l'ouverture ; il commute à [[f]] kHz."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Pertes par commutation (W) ?",
+     "answer": "(Eon + Eoff)*f",
+     "unit": "W",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Un IGBT est un interrupteur :",
+     "choices": [
+      "commandable à la fermeture et à l'ouverture",
+      "non commandable",
+      "commandable seulement à la fermeture"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "P = f × (E_on + E_off).",
+   "method": "mJ × kHz = W.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P = ([[Eon]] + [[Eoff]]) \\times [[f]] =$ [[=(Eon+Eoff)*f:3|W]]."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-03-c",
+   "notions": [
+    "S-MO-03"
+   ],
+   "title": "Pont de Graëtz monophasé",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "V": {
+     "unit": "",
+     "values": [
+      24,
+      48,
+      230
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un pont de Graëtz à diodes est alimenté par une tension sinusoïdale de [[V]] V efficaces (charge résistive, conduction continue)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur moyenne de la tension redressée (V) ?",
+     "answer": "2*sqrt(2)*V/pi",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "U_moy = 2V√2/π ≈ 0,9 V.",
+   "method": "Redressement double alternance.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$U_{moy} = \\dfrac{2\\sqrt2 \\times [[V]]}{\\pi} \\approx$ [[=2*sqrt(2)*V/pi:3|V]]."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-03-d",
+   "notions": [
+    "S-MO-03"
+   ],
+   "title": "Réglage d'un hacheur série",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "E0": {
+     "unit": "",
+     "values": [
+      48,
+      300,
+      600
+     ]
+    },
+    "Um": {
+     "unit": "",
+     "values": [
+      12,
+      90,
+      220
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [
+    "Um < E0"
+   ],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un hacheur série alimenté sous [[E0]] V doit fournir une tension moyenne de [[Um]] V."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Rapport cyclique nécessaire ?",
+     "answer": "Um/E0",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "⟨u⟩ = α E.",
+   "method": "α = ⟨u⟩/E.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\alpha = [[Um]]/[[E0]] \\approx$ [[=Um/E0:3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-03-e",
+   "notions": [
+    "S-MO-03"
+   ],
+   "title": "Pont de Graëtz triphasé",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "U": {
+     "unit": "",
+     "values": [
+      230,
+      400,
+      690
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un pont PD3 à diodes est alimenté par un réseau triphasé de tension composée [[U]] V."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Tension moyenne redressée (V) ?",
+     "answer": "3*sqrt(2)*U/pi",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "U_moy = 3U√2/π ≈ 1,35 U.",
+   "method": "Six impulsions par période.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$U_{moy} \\approx 1{,}35 \\times [[U]] \\approx$ [[=3*sqrt(2)*U/pi:3|V]]."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-04-c",
+   "notions": [
+    "S-MO-04"
+   ],
+   "title": "Ondulation du courant d'un hacheur",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "E0": {
+     "unit": "",
+     "values": [
+      48,
+      200,
+      400
+     ]
+    },
+    "L": {
+     "unit": "",
+     "values": [
+      1,
+      5,
+      10
+     ]
+    },
+    "f": {
+     "unit": "",
+     "values": [
+      5,
+      10,
+      20
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Hacheur série : $E = [[E0]]$ V, $L = [[L]]$ mH, fréquence de découpage [[f]] kHz."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Ondulation maximale $\\Delta I = \\dfrac{E}{4 L f}$ (A) ?",
+     "answer": "E0/(4*L/1000*f*1000)",
+     "unit": "A",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "L'ondulation est maximale pour :",
+     "choices": [
+      "α = 0,5",
+      "α = 0",
+      "α = 1"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "ΔI = α(1 − α)E/(L f), maximal à α = 0,5.",
+   "method": "Augmenter L ou f réduit l'ondulation.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\Delta I_{max} = \\dfrac{[[E0]]}{4 \\times [[=L/1000]] \\times [[=f*1000]]} \\approx$ [[=E0/(4*L/1000*f*1000):3|A]]."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-04-d",
+   "notions": [
+    "S-MO-04"
+   ],
+   "title": "Taux d'ondulation d'une tension",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "Um": {
+     "unit": "",
+     "values": [
+      24,
+      310,
+      540
+     ]
+    },
+    "dU": {
+     "unit": "",
+     "values": [
+      0.5,
+      5,
+      12
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une tension redressée filtrée a une valeur moyenne de [[Um]] V et une ondulation crête à crête de [[dU]] V."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Taux d'ondulation $\\Delta U / U_{moy}$ (%) ?",
+     "answer": "100*dU/Um",
+     "unit": "%",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Rapport de l'ondulation à la moyenne.",
+   "method": "Exprimer en %.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$[[dU]]/[[Um]] \\approx$ [[=100*dU/Um:3]] %."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-04-e",
+   "notions": [
+    "S-MO-04"
+   ],
+   "title": "Signal de commande MLI",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "f": {
+     "unit": "",
+     "values": [
+      2,
+      10,
+      20
+     ]
+    },
+    "a": {
+     "unit": "",
+     "values": [
+      0.2,
+      0.35,
+      0.6
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Le signal de commande d'un transistor a une fréquence de [[f]] kHz et un rapport cyclique de [[a]]."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Période (µs) ?",
+     "answer": "1000/f",
+     "unit": "µs",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Durée de conduction (µs) ?",
+     "answer": "a*1000/f",
+     "unit": "µs",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "t_on = α T.",
+   "method": "T = 1/f.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$T = [[=1000/f:3]]$ µs ; $t_{on} = [[=a*1000/f:3]]$ µs."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-05-c",
+   "notions": [
+    "S-MO-05"
+   ],
+   "title": "Rapport de transformation",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "U1": {
+     "unit": "",
+     "values": [
+      230,
+      400,
+      20000
+     ]
+    },
+    "m": {
+     "unit": "",
+     "values": [
+      0.05,
+      0.1,
+      0.02
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un transformateur monophasé de rapport $m = [[m]]$ est alimenté sous [[U1]] V."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Tension secondaire à vide (V) ?",
+     "answer": "m*U1",
+     "unit": "V",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Le rapport de transformation vaut aussi :",
+     "choices": [
+      "N₂/N₁",
+      "N₁/N₂",
+      "I₂/I₁"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "m = U₂₀/U₁ = N₂/N₁.",
+   "method": "U₂₀ = m U₁.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$U_{20} = [[m]] \\times [[U1]] = [[=m*U1]]$ V."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-05-d",
+   "notions": [
+    "S-MO-05"
+   ],
+   "title": "Courants d'un transformateur parfait",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "S": {
+     "unit": "",
+     "values": [
+      1,
+      5,
+      25
+     ]
+    },
+    "U1": {
+     "unit": "",
+     "values": [
+      230,
+      400
+     ]
+    },
+    "U2": {
+     "unit": "",
+     "values": [
+      24,
+      48,
+      115
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un transformateur parfait de [[S]] kVA, [[U1]] V / [[U2]] V fonctionne à pleine charge."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Courant secondaire nominal (A) ?",
+     "answer": "S*1000/U2",
+     "unit": "A",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Courant primaire (A) ?",
+     "answer": "S*1000/U1",
+     "unit": "A",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "S = U I des deux côtés.",
+   "method": "I₁/I₂ = m.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$I_2 \\approx$ [[=S*1000/U2:3|A]] ; $I_1 \\approx$ [[=S*1000/U1:3|A]]."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-05-e",
+   "notions": [
+    "S-MO-05"
+   ],
+   "title": "Rendement d'un transformateur",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "P2": {
+     "unit": "",
+     "values": [
+      8,
+      20,
+      50
+     ]
+    },
+    "Pf": {
+     "unit": "",
+     "values": [
+      0.1,
+      0.2,
+      0.5
+     ]
+    },
+    "Pc": {
+     "unit": "",
+     "values": [
+      0.2,
+      0.4,
+      0.9
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un transformateur fournit [[P2]] kW ; pertes fer [[Pf]] kW, pertes Joule [[Pc]] kW."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Rendement (%) ?",
+     "answer": "100*P2/(P2 + Pf + Pc)",
+     "unit": "%",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Les pertes fer se mesurent lors de l'essai :",
+     "choices": [
+      "à vide",
+      "en court-circuit",
+      "en charge nominale"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "η = P₂/(P₂ + pertes).",
+   "method": "Pertes fer : essai à vide ; pertes Joule : essai en court-circuit.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\eta = \\dfrac{[[P2]]}{[[=P2+Pf+Pc]]} \\approx$ [[=100*P2/(P2+Pf+Pc):4]] %."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-06-c",
+   "notions": [
+    "S-MO-06"
+   ],
+   "title": "Chute de tension (Kapp)",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "Rs": {
+     "unit": "",
+     "values": [
+      0.05,
+      0.1,
+      0.2
+     ]
+    },
+    "Xs": {
+     "unit": "",
+     "values": [
+      0.1,
+      0.2,
+      0.4
+     ]
+    },
+    "I2": {
+     "unit": "",
+     "values": [
+      20,
+      50
+     ]
+    },
+    "c": {
+     "unit": "",
+     "values": [
+      0.8,
+      0.9
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Modèle ramené au secondaire : $R_s = [[Rs]]$ Ω, $X_s = [[Xs]]$ Ω, $U_{20} = 230$ V. Charge : [[I2]] A, $\\cos\\varphi = [[c]]$ (inductif)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Chute de tension $\\Delta U \\approx R_s I_2 \\cos\\varphi + X_s I_2 \\sin\\varphi$ (V) ?",
+     "answer": "Rs*I2*c + Xs*I2*sqrt(1 - c^2)",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Tension secondaire en charge (V) ?",
+     "answer": "230 - (Rs*I2*c + Xs*I2*sqrt(1 - c^2))",
+     "unit": "V",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "Formule approchée de Kapp.",
+   "method": "sin φ = √(1 − cos² φ).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\Delta U \\approx$ [[=Rs*I2*c+Xs*I2*sqrt(1-c^2):3|V]] ; $U_2 \\approx$ [[=230-(Rs*I2*c+Xs*I2*sqrt(1-c^2)):4|V]]."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-06-d",
+   "notions": [
+    "S-MO-06"
+   ],
+   "title": "Essai en court-circuit",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "m": {
+     "unit": "",
+     "values": [
+      0.1,
+      0.2
+     ]
+    },
+    "U1cc": {
+     "unit": "",
+     "values": [
+      12,
+      20,
+      30
+     ]
+    },
+    "I2cc": {
+     "unit": "",
+     "values": [
+      20,
+      40
+     ]
+    },
+    "P1cc": {
+     "unit": "",
+     "values": [
+      80,
+      150,
+      300
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Essai en court-circuit d'un transformateur ($m = [[m]]$) : $U_{1cc} = [[U1cc]]$ V, $I_{2cc} = [[I2cc]]$ A, $P_{1cc} = [[P1cc]]$ W."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Impédance $Z_s = m U_{1cc}/I_{2cc}$ (Ω) ?",
+     "answer": "m*U1cc/I2cc",
+     "unit": "Ω",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Résistance $R_s = P_{1cc}/I_{2cc}^2$ (Ω) ?",
+     "answer": "P1cc/I2cc^2",
+     "unit": "Ω",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "En court-circuit, la puissance absorbée correspond aux pertes Joule.",
+   "method": "Z_s puis R_s.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$Z_s \\approx$ [[=m*U1cc/I2cc:3|Ω]] ; $R_s \\approx$ [[=P1cc/I2cc^2:3|Ω]]."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-06-e",
+   "notions": [
+    "S-MO-06"
+   ],
+   "title": "Réactance de fuite",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "Zs": {
+     "unit": "",
+     "values": [
+      0.25,
+      0.4,
+      0.6
+     ]
+    },
+    "Rs": {
+     "unit": "",
+     "values": [
+      0.05,
+      0.1,
+      0.15
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Pour un transformateur ramené au secondaire : $Z_s = [[Zs]]$ Ω et $R_s = [[Rs]]$ Ω."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Réactance $X_s$ (Ω) ?",
+     "answer": "sqrt(Zs^2 - Rs^2)",
+     "unit": "Ω",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Z_s² = R_s² + X_s².",
+   "method": "Triangle de l'impédance.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$X_s = \\sqrt{[[Zs]]^2 - [[Rs]]^2} \\approx$ [[=sqrt(Zs^2-Rs^2):3|Ω]]."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-07-c",
+   "notions": [
+    "S-MO-07"
+   ],
+   "title": "Indice horaire",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "h": {
+     "unit": "",
+     "values": [
+      1,
+      5,
+      6,
+      11
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un transformateur triphasé a un indice horaire de [[h]]."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Déphasage entre tensions homologues primaire et secondaire (°) ?",
+     "answer": "30*h",
+     "unit": "°",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Dans « Dyn11 », la lettre « y » indique :",
+     "choices": [
+      "un secondaire couplé en étoile",
+      "un primaire en triangle",
+      "un couplage zigzag"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Chaque heure correspond à 30°.",
+   "method": "φ = 30° × indice.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$[[h]] \\times 30 = [[=30*h]]$°."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-07-d",
+   "notions": [
+    "S-MO-07"
+   ],
+   "title": "Rapport de spires d'un Dy",
+   "difficulty": 3,
+   "validated": false,
+   "params": {
+    "U1": {
+     "unit": "",
+     "values": [
+      20000,
+      15000
+     ]
+    },
+    "U2": {
+     "unit": "",
+     "values": [
+      400,
+      410
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un transformateur Dy : tension composée primaire [[U1]] V, secondaire [[U2]] V."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Tension aux bornes d'un enroulement secondaire (V) ?",
+     "answer": "U2/sqrt(3)",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Rapport de spires $N_2/N_1$ ?",
+     "answer": "U2/sqrt(3)/U1",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Primaire en triangle : enroulement sous U₁ ; secondaire en étoile : sous U₂/√3.",
+   "method": "N₂/N₁ = V₂/U₁.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$V_2 \\approx$ [[=U2/sqrt(3):3|V]] ; $N_2/N_1 \\approx$ [[=U2/sqrt(3)/U1:3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-07-e",
+   "notions": [
+    "S-MO-07"
+   ],
+   "title": "Transformateurs en parallèle",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "S1": {
+     "unit": "",
+     "values": [
+      400,
+      630
+     ]
+    },
+    "S2": {
+     "unit": "",
+     "values": [
+      250,
+      400,
+      630
+     ]
+    },
+    "St": {
+     "unit": "",
+     "values": [
+      500,
+      800
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Deux transformateurs de même indice horaire, même rapport et même tension de court-circuit ($S_1 = [[S1]]$ kVA, $S_2 = [[S2]]$ kVA) alimentent ensemble [[St]] kVA."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Puissance fournie par le premier (kVA) ?",
+     "answer": "St*S1/(S1 + S2)",
+     "unit": "kVA",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Une condition indispensable de mise en parallèle :",
+     "choices": [
+      "même indice horaire",
+      "même masse",
+      "même constructeur"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "À tension de court-circuit égale, la charge se répartit au prorata des puissances nominales.",
+   "method": "S₁' = S_t S₁/(S₁ + S₂).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$S_1' = [[St]] \\times \\dfrac{[[S1]]}{[[=S1+S2]]} \\approx$ [[=St*S1/(S1+S2):3]] kVA."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-08-c",
+   "notions": [
+    "S-MO-08"
+   ],
+   "title": "Énergie du condensateur de bus",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "Cc": {
+     "unit": "",
+     "values": [
+      1,
+      2.2,
+      4.7
+     ]
+    },
+    "U1": {
+     "unit": "",
+     "values": [
+      540,
+      560
+     ]
+    },
+    "U2": {
+     "unit": "",
+     "values": [
+      700,
+      750
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Le bus continu d'un variateur comporte [[Cc]] mF. Au freinage, sa tension monte de [[U1]] V à [[U2]] V."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Énergie absorbée par le condensateur (J) ?",
+     "answer": "0.5*Cc/1000*(U2^2 - U1^2)",
+     "unit": "J",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "ΔW = ½ C (U₂² − U₁²).",
+   "method": "Au-delà, il faut une résistance de freinage.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\Delta W = \\tfrac12 \\times [[=Cc/1000]] \\times ([[U2]]^2 - [[U1]]^2) \\approx$ [[=0.5*Cc/1000*(U2^2-U1^2):3|J]]."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-08-d",
+   "notions": [
+    "S-MO-08"
+   ],
+   "title": "Résistance de freinage",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "U": {
+     "unit": "",
+     "values": [
+      700,
+      750,
+      780
+     ]
+    },
+    "Pf": {
+     "unit": "",
+     "values": [
+      5,
+      10,
+      20
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Le hacheur de freinage d'un variateur connecte une résistance sous [[U]] V ; elle doit dissiper [[Pf]] kW."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur de la résistance (Ω) ?",
+     "answer": "U^2/(Pf*1000)",
+     "unit": "Ω",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "P = U²/R.",
+   "method": "R = U²/P.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$R = [[U]]^2/[[=Pf*1000]] \\approx$ [[=U^2/(Pf*1000):3|Ω]]."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-08-e",
+   "notions": [
+    "S-MO-08"
+   ],
+   "title": "Tension de bus d'un variateur",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "U": {
+     "unit": "",
+     "values": [
+      230,
+      400,
+      480
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un variateur redresse le réseau triphasé [[U]] V par un pont de diodes suivi d'un condensateur."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Tension de bus à vide, proche de la crête $U\\sqrt2$ (V) ?",
+     "answer": "U*sqrt(2)",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Le condensateur de bus sert à :",
+     "choices": [
+      "lisser la tension continue",
+      "augmenter la fréquence",
+      "isoler galvaniquement"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "À vide, le condensateur se charge à la valeur crête de la tension composée.",
+   "method": "U_bus ≈ U√2.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$U_{bus} \\approx [[U]]\\sqrt2 \\approx$ [[=U*sqrt(2):3|V]]."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-09-c",
+   "notions": [
+    "S-MO-09"
+   ],
+   "title": "Intérêt de la haute tension",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "U1": {
+     "unit": "",
+     "values": [
+      20,
+      63
+     ]
+    },
+    "U2": {
+     "unit": "",
+     "values": [
+      225,
+      400
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "On transporte la même puissance, avec le même facteur de puissance et la même ligne, sous [[U1]] kV puis sous [[U2]] kV."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Rapport des pertes Joule $P_1/P_2$ ?",
+     "answer": "(U2/U1)^2",
+     "unit": "",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Les pertes Joule en ligne sont proportionnelles à :",
+     "choices": [
+      "1/U²",
+      "U",
+      "U²"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "I ∝ 1/U et P_J = 3 R I².",
+   "method": "P₁/P₂ = (U₂/U₁)².",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$([[U2]]/[[U1]])^2 \\approx$ [[=(U2/U1)^2:3]]."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-09-d",
+   "notions": [
+    "S-MO-09"
+   ],
+   "title": "Chute de tension d'une ligne RL",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "R": {
+     "unit": "",
+     "values": [
+      0.2,
+      0.5
+     ]
+    },
+    "X": {
+     "unit": "",
+     "values": [
+      0.3,
+      0.6
+     ]
+    },
+    "I": {
+     "unit": "",
+     "values": [
+      50,
+      100
+     ]
+    },
+    "c": {
+     "unit": "",
+     "values": [
+      0.8,
+      0.9
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une ligne monophasée a $R = [[R]]$ Ω et $X = [[X]]$ Ω ; elle transporte [[I]] A avec $\\cos\\varphi = [[c]]$ (inductif)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Chute de tension approchée (V) ?",
+     "answer": "R*I*c + X*I*sqrt(1 - c^2)",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "ΔU ≈ R I cos φ + X I sin φ.",
+   "method": "Même formule que pour Kapp.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\Delta U \\approx$ [[=R*I*c+X*I*sqrt(1-c^2):3|V]]."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-09-e",
+   "notions": [
+    "S-MO-09"
+   ],
+   "title": "Courant en ligne selon la tension",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "Pw": {
+     "unit": "",
+     "values": [
+      50,
+      200,
+      500
+     ]
+    },
+    "U": {
+     "unit": "",
+     "values": [
+      20,
+      63,
+      400
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Une ligne triphasée transporte [[Pw]] MW sous [[U]] kV avec $\\cos\\varphi = 0{,}95$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Courant en ligne (A) ?",
+     "answer": "Pw*1e6/(sqrt(3)*U*1000*0.95)",
+     "unit": "A",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "I = P/(√3 U cos φ).",
+   "method": "Unités SI.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$I = \\dfrac{[[Pw]] \\times 10^6}{\\sqrt3 \\times [[U]] \\times 10^3 \\times 0{,}95} \\approx$ [[=Pw*1e6/(sqrt(3)*U*1000*0.95):3|A]]."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-10-c",
+   "notions": [
+    "S-MO-10"
+   ],
+   "title": "Pont mixte ou PD2 à thyristors",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "V": {
+     "unit": "",
+     "values": [
+      230
+     ]
+    },
+    "a": {
+     "unit": "",
+     "values": [
+      0,
+      30,
+      60,
+      75
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un pont PD2 tout thyristors alimenté sous [[V]] V efficaces débite un courant continu ; angle d'amorçage $\\alpha = [[a]]$°."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Tension moyenne $\\dfrac{2\\sqrt2 V}{\\pi}\\cos\\alpha$ (V) ?",
+     "answer": "2*sqrt(2)*V/pi*cos(rad(a))",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "La tension moyenne est réglée par cos α.",
+   "method": "α = 0 : même valeur qu'un pont de diodes.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$U_{moy} \\approx [[=2*sqrt(2)*V/pi:3]] \\times \\cos [[a]]° \\approx$ [[=2*sqrt(2)*V/pi*cos(rad(a)):3|V]]."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-10-d",
+   "notions": [
+    "S-MO-10"
+   ],
+   "title": "PD3 à thyristors : redresseur ou onduleur",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "U": {
+     "unit": "",
+     "values": [
+      400
+     ]
+    },
+    "a": {
+     "unit": "",
+     "values": [
+      30,
+      60,
+      120,
+      150
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un pont PD3 tout thyristors, réseau [[U]] V, angle d'amorçage $\\alpha = [[a]]$° (conduction continue)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Tension moyenne (V) ?",
+     "answer": "3*sqrt(2)*U/pi*cos(rad(a))",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Le pont fonctionne-t-il en onduleur assisté (énergie renvoyée au réseau) ?",
+     "choices": [
+      "Oui",
+      "Non"
+     ],
+     "correct": 0,
+     "correctExpr": "1 - (gt(a, 90))"
+    }
+   ],
+   "hint": "U_moy = 1,35 U cos α ; négative si α > 90°.",
+   "method": "Avec un courant toujours positif, U < 0 signifie P < 0.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$U_{moy} \\approx 540 \\times \\cos [[a]]° \\approx$ [[=3*sqrt(2)*U/pi*cos(rad(a)):3|V]]."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-10-e",
+   "notions": [
+    "S-MO-10"
+   ],
+   "title": "Angle d'amorçage nécessaire",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "Uc": {
+     "unit": "",
+     "values": [
+      100,
+      250,
+      400
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un pont PD3 tout thyristors sur réseau 400 V ($U_{0} = 1{,}35 \\times 400 = 540$ V) doit fournir [[Uc]] V moyens."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Angle d'amorçage (°) ?",
+     "answer": "deg(acos(Uc/540))",
+     "unit": "°",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "cos α = U_moy/U₀.",
+   "method": "α = arccos(U_moy/U₀).",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\alpha = \\arccos([[Uc]]/540) \\approx$ [[=deg(acos(Uc/540)):3]]°."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-11-c",
+   "notions": [
+    "S-MO-11"
+   ],
+   "title": "Onduleur pleine onde",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "E0": {
+     "unit": "",
+     "values": [
+      48,
+      300,
+      540
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un onduleur en pont commandé en pleine onde délivre une tension rectangulaire $\\pm[[E0]]$ V."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Valeur efficace de la tension (V) ?",
+     "answer": "E0",
+     "unit": "V",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Valeur efficace du fondamental $\\dfrac{4E}{\\pi\\sqrt2}$ (V) ?",
+     "answer": "4*E0/(pi*sqrt(2))",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "Un créneau ±E a pour valeur efficace E.",
+   "method": "Amplitude du fondamental : 4E/π.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$U = [[E0]]$ V ; $U_1 \\approx 0{,}9 \\times [[E0]] \\approx$ [[=4*E0/(pi*sqrt(2)):3|V]]."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-11-d",
+   "notions": [
+    "S-MO-11"
+   ],
+   "title": "Fréquence de sortie d'un onduleur",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "T": {
+     "unit": "",
+     "values": [
+      10,
+      20,
+      40
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Les interrupteurs d'un onduleur changent d'état toutes les [[=T/2]] ms (commande pleine onde, période [[T]] ms)."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Fréquence de la tension de sortie (Hz) ?",
+     "answer": "1000/T",
+     "unit": "Hz",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "La commande MLI permet :",
+     "choices": [
+      "de repousser les harmoniques vers les hautes fréquences",
+      "de supprimer le fondamental",
+      "de rendre la tension continue"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "f = 1/T.",
+   "method": "Les harmoniques élevés sont facilement filtrés par la charge inductive.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$f = 1/[[=T/1000]] = [[=1000/T]]$ Hz."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-11-e",
+   "notions": [
+    "S-MO-11"
+   ],
+   "title": "Onduleur MLI : fondamental",
+   "difficulty": 2,
+   "validated": false,
+   "params": {
+    "E0": {
+     "unit": "",
+     "values": [
+      300,
+      540,
+      650
+     ]
+    },
+    "m": {
+     "unit": "",
+     "values": [
+      0.5,
+      0.8,
+      0.95
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un onduleur monophasé en pont commandé en MLI sinus-triangle (bipolaire) est alimenté sous [[E0]] V ; indice de modulation $m = [[m]]$."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Amplitude du fondamental $m E$ (V) ?",
+     "answer": "m*E0",
+     "unit": "V",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "numeric",
+     "prompt": "Valeur efficace du fondamental (V) ?",
+     "answer": "m*E0/sqrt(2)",
+     "unit": "V",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "En MLI sinus-triangle, l'amplitude du fondamental est proportionnelle à m.",
+   "method": "U₁ = m E/√2.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$\\hat U_1 = [[m]] \\times [[E0]] = [[=m*E0]]$ V ; $U_1 \\approx$ [[=m*E0/sqrt(2):3|V]]."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-12-c",
+   "notions": [
+    "S-MO-12"
+   ],
+   "title": "Gradateur à train d'ondes",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "Pm": {
+     "unit": "",
+     "values": [
+      2,
+      6,
+      12
+     ]
+    },
+    "n": {
+     "unit": "",
+     "values": [
+      2,
+      5,
+      8
+     ]
+    },
+    "N": {
+     "unit": "",
+     "values": [
+      10,
+      20
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [
+    "n < N"
+   ],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un four de [[Pm]] kW est commandé par train d'ondes : [[n]] périodes de conduction sur [[N]]."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Puissance moyenne (kW) ?",
+     "answer": "Pm*n/N",
+     "unit": "kW",
+     "tolerance": 0.005,
+     "sig": 3
+    }
+   ],
+   "hint": "P = P_max × n/N.",
+   "method": "Charge résistive pleine tension pendant n périodes.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P = [[Pm]] \\times [[n]]/[[N]] = [[=Pm*n/N]]$ kW."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-12-d",
+   "notions": [
+    "S-MO-12"
+   ],
+   "title": "Gradateur à angle de phase",
+   "difficulty": 3,
+   "validated": false,
+   "params": {
+    "Pm": {
+     "unit": "",
+     "values": [
+      1,
+      2,
+      3
+     ]
+    },
+    "a": {
+     "unit": "",
+     "values": [
+      30,
+      60,
+      90,
+      120
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un gradateur monophasé à angle de phase alimente une résistance ($P_{max} = [[Pm]]$ kW à pleine onde) avec $\\alpha = [[a]]$°."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Puissance $P = P_{max}\\left(1 - \\dfrac{\\alpha}{\\pi} + \\dfrac{\\sin 2\\alpha}{2\\pi}\\right)$ (kW) ?",
+     "answer": "Pm*(1 - rad(a)/pi + sin(2*rad(a))/(2*pi))",
+     "unit": "kW",
+     "tolerance": 0.01,
+     "sig": 3
+    }
+   ],
+   "hint": "α en radians dans la formule.",
+   "method": "α = 90° → la moitié de la puissance.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$P \\approx$ [[=Pm*(1-rad(a)/pi+sin(2*rad(a))/(2*pi)):3]] kW."
+    }
+   ]
+  },
+  {
+   "id": "X-MO-12-e",
+   "notions": [
+    "S-MO-12"
+   ],
+   "title": "Choix du mode de commande",
+   "difficulty": 1,
+   "validated": false,
+   "params": {
+    "N": {
+     "unit": "",
+     "values": [
+      10,
+      25,
+      50
+     ]
+    }
+   },
+   "vars": {},
+   "constraints": [],
+   "statement": [
+    {
+     "type": "text",
+     "text": "Un gradateur à train d'ondes fonctionne sur un cycle de [[N]] périodes du réseau 50 Hz."
+    }
+   ],
+   "questions": [
+    {
+     "id": "q1",
+     "kind": "numeric",
+     "prompt": "Durée du cycle (s) ?",
+     "answer": "N/50",
+     "unit": "s",
+     "tolerance": 0.005,
+     "sig": 3
+    },
+    {
+     "id": "q2",
+     "kind": "choice",
+     "prompt": "Le train d'ondes convient surtout à :",
+     "choices": [
+      "des charges à forte inertie thermique",
+      "la variation de lumière d'une lampe",
+      "un moteur à vitesse précise"
+     ],
+     "correct": 0
+    }
+   ],
+   "hint": "Une période dure 20 ms.",
+   "method": "Le scintillement interdit le train d'ondes en éclairage.",
+   "solution": [
+    {
+     "type": "text",
+     "text": "$[[N]] \\times 20$ ms $= [[=N/50]]$ s."
+    }
+   ]
+  }
+ ]
+}
